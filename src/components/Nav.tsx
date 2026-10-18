@@ -39,8 +39,7 @@ export function Nav() {
                 location.pathname.startsWith("/programmes") ||
                 location.pathname.startsWith("/students") ||
                 location.pathname.startsWith("/past-programmes") ||
-                location.pathname === "/indialeadership" ||
-                location.pathname === "/ai-for-manufacturers"
+                location.pathname === "/indialeadership"
                   ? "text-forest"
                   : "text-forest/75"
               }`}
@@ -119,15 +118,6 @@ export function Nav() {
                         className="rounded-lg px-4 py-2.5 text-[15px] font-medium text-forest/75 transition-colors hover:bg-forest/5 hover:text-forest"
                       >
                         Global India Leadership Programme
-                      </Link>
-                      <Link
-                        to="/ai-for-manufacturers"
-                        className="rounded-lg px-4 py-2.5 text-[15px] font-medium text-forest/75 transition-colors hover:bg-forest/5 hover:text-forest flex items-center justify-between"
-                      >
-                        <span>AI for Manufacturers</span>
-                        <span className="text-[10px] font-bold tracking-wider uppercase bg-gold/20 text-[#A67C2E] px-2 py-0.5 rounded-full">
-                          Webinar
-                        </span>
                       </Link>
                     </div>
                   </div>
@@ -381,16 +371,6 @@ export function Nav() {
                       className="p-3 text-[14px] font-medium text-forest/80 hover:bg-forest/5 rounded-lg"
                     >
                       Global India Leadership Programme
-                    </Link>
-                    <Link
-                      onClick={() => setIsMobileMenuOpen(false)}
-                      to="/ai-for-manufacturers"
-                      className="p-3 text-[14px] font-medium text-forest/80 hover:bg-forest/5 rounded-lg flex items-center justify-between"
-                    >
-                      <span>AI for Manufacturers</span>
-                      <span className="text-[10px] font-bold tracking-wider uppercase bg-gold/20 text-[#A67C2E] px-2 py-0.5 rounded-full">
-                        Webinar
-                      </span>
                     </Link>
                   </div>
                 </details>
