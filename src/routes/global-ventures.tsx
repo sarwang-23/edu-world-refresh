@@ -365,6 +365,16 @@ const VENTURES = [
     desc: "Enterprise AI, machine learning, big data analytics and intelligent automation solutions that help organisations turn complex data into actionable insight and drive sustainable digital transformation.",
     bgClass: "from-[#16213B] via-[#0D1526] to-[#0A1F11]",
   },
+  {
+    icon: <Bot className="h-5 w-5" />,
+    track: "Venture Track",
+    isVenture: true,
+    slug: "tekurious",
+    name: "TEKURIOUS",
+    tagline: "One AI engine — in the browser and in a robot",
+    desc: "A curriculum-aligned AI study and teaching engine for Indian K–12 and home conversational robot tutors — built for Indian languages, curricula, and affordable price points.",
+    bgClass: "from-[#082E26] via-[#0A231C] to-[#0A1F11]",
+  },
 ];
 
 function OurVentures() {

@@ -32,6 +32,9 @@ import {
   Heart,
   BookOpen,
   Accessibility,
+  Video,
+  Play,
+  Monitor,
 } from "lucide-react";
 import { useState } from "react";
 import { Footer } from "./index";
@@ -525,6 +528,163 @@ export const VENTURES: Record<string, Venture> = {
       },
     ],
   },
+
+  tekurious: {
+    slug: "tekurious",
+    name: "TEKURIOUS",
+    track: "Venture Track",
+    website: "https://tekuriousai.com",
+    tagline: "One AI engine — in the browser and in a robot.",
+    intro:
+      "Tekurious builds a unified, curriculum-aligned AI learning engine for Indian K–12 connecting assessment, personalized practice and teacher-led activities. Students access web and mobile applications with optional home conversational robot tutors, while teachers get an all-in-one suite for lesson planning, activity packs, and diagnostics.",
+    sector: "Artificial Intelligence · EdTech · Educational Robotics",
+    stage: "Seed Fundraising · Class 6–12 Live",
+    origin: "Ghaziabad, UP, India",
+    markets: "India (CBSE, ICSE/ISC, State Boards, JEE & NEET); Private Unaided Schools & Families",
+    logo: (
+      <img
+        src="/tekurious/logo.png"
+        alt="Tekurious Logo"
+        className="w-12 h-12 object-contain drop-shadow-md"
+        loading="lazy"
+      />
+    ),
+    heroImg: "/tekurious/hero_main.jpeg",
+    color: "from-[#03231C] via-[#07362C] to-[#0A4739]",
+    accentColor: "emerald",
+    awards: [
+      "⭐ Shortlisted for WaveX — WAVES 2025 Summit (Mumbai)",
+      "🏆 3rd Prize — Startup Expo, Startup Conclave 2026 (IMS Ghaziabad)",
+      "⭐ Startup Excellence Award — I³ Summit 2026",
+      "🏛️ UP International Trade Show 2024 & Startup Mahakumbh 2025",
+      "🎓 Bharat Shiksha Expo 2025 & SRM Startup Expo",
+    ],
+    problem:
+      "Tablets encourage passivity and fail to adapt to what children got wrong. Private tutoring is prohibitively expensive (₹1,500–₹4,000/subject/month) and inaccessible for most households. Generic AI chatbots lack NCERT syllabus mapping and board exam alignment, while teachers remain overburdened with lesson preparation without unified collaborative tools.",
+    solution:
+      "One learning engine with two front doors: a voice-first robot companion for Playway to Class 5, and a board-aligned web and mobile study partner for Class 6–12. For teachers and schools, Tekurious delivers a comprehensive suite for 1-click lesson planning, printable resources, automated assessment, and classroom learning analytics.",
+    matters:
+      "With 27% of Indian students paying for private coaching and severe foundational reading and math gaps, Tekurious brings personalized tutoring within reach of every family. Deep alignment with Indian curricula, Hindi/English multilingual voice AI, and DPDP-native parental consent compliance establishes a strong regulatory and operational moat.",
+    impact:
+      "The Class 6–12 AI assistant and teacher suite are live on the web across CBSE, JEE and NEET. Targeting 450 paying schools and 30,000 robot tutors in homes by FY29, with pilot milestones aimed at reducing teacher prep time by 30% and delivering a 10-percentage-point gain in learning outcomes.",
+    highlights: [
+      "Live Web Subscription — Class 6–12 AI study assistant and teacher lesson planner live across CBSE, JEE and NEET",
+      "One Engine Across Web & Robots — Unified learning engine powering both software subscriptions and conversational robot tutors",
+      "Curriculum Graph & Error Corpus — Comprehensive prerequisite map (Class 1–12) with every mistake tagged to core concepts",
+      "DPDP-Native Compliance — Built from day one for India's Digital Personal Data Protection mandates with verified parental consent",
+      "Teacher-Led Distribution — Lesson-planning and assessment tools turn teachers into champions, introducing the platform to whole classes",
+    ],
+    progress: [
+      "Shortlisted for WaveX Startup Investor Pitches at WAVES 2025 (Jio World Convention Centre, Mumbai)",
+      "Showcased innovations at UP International Trade Show 2024, Startup Mahakumbh 2025, and Bharat Shiksha Expo 2025",
+      "1,000+ paid users experienced Meta Darshan immersive Ram Mandir VR Darshan",
+      "100+ Smart Learn experiential learning hardware kits sold to customers",
+      "Class 6–12 AI subscription and teacher suite reported live on web at tekuriousai.com",
+      "Conversational robot tutor POC completed with 4 distinct chassis tiers designed",
+      "Secured 3rd Prize at Startup Expo (Startup Conclave 2026, IMS) & Startup Excellence Award at I³ Summit 2026",
+      "Interactive AI & VR workshops conducted at multiple schools with 1,000+ students trained",
+    ],
+    metrics: [
+      { l: "Meta Darshan", v: "1,000+", subtitle: "Paid VR Users", icon: <Users className="h-5 w-5" /> },
+      { l: "Smart Learn", v: "100+", subtitle: "Kits Sold", icon: <Award className="h-5 w-5" /> },
+      { l: "Target Ask", v: "₹25 Cr", subtitle: "2 Tranches", icon: <Target className="h-5 w-5" /> },
+      { l: "FY30 Revenue", v: "₹205 Cr", subtitle: "Target", icon: <TrendingUp className="h-5 w-5" /> },
+      { l: "Robot Hardware", v: "₹8k–₹45k", subtitle: "4 Chassis Tiers", icon: <Bot className="h-5 w-5" /> },
+    ],
+    team: [
+      {
+        name: "Dr. N.K. Teotia",
+        role: "Founder & CEO",
+        bio: "More than 20 years of academic and corporate leadership experience with a PhD in Computer Science. Leading vision, curriculum graph architecture, and institutional partnerships.",
+        img: "/tekurious/founder_nk.png",
+      },
+      {
+        name: "Ms. Shalu",
+        role: "Director",
+        bio: "Master's in Education and expert teacher in Pre-Primary & Primary pedagogy, designing experiential, collaborative learning frameworks for young learners.",
+        img: "/tekurious/founder_shalu.png",
+      },
+      {
+        name: "Dhruv Singh",
+        role: "CTO",
+        bio: "AI, IoT and embedded-AI systems developer with CDAC data analytics expertise, engineering the unified web-and-robot learning engine.",
+      },
+      {
+        name: "Mr. Rachit Mathur & Mr. Suyash Bhatt",
+        role: "Advisors & Mentors",
+        bio: "Advising on venture scaling, commercialization, deep-tech engineering, and school ecosystem partnerships.",
+      },
+    ],
+    seeking: [
+      {
+        icon: <Target className="h-5 w-5" />,
+        t: "Seed Funding (₹25 Cr)",
+        d: "Two milestone-linked tranches to develop the shared engine, launch first robot SKUs, and expand 25-school pilots to Series A readiness.",
+      },
+      {
+        icon: <Users className="h-5 w-5" />,
+        t: "School Pilot Partners",
+        d: "CBSE and private schools in Delhi NCR and UP for a one-term pilot of teacher suite and student app across Class 6–12 with robot talk corners.",
+      },
+      {
+        icon: <Handshake className="h-5 w-5" />,
+        t: "Strategic Partners",
+        d: "Curriculum publishers, school distribution networks, hardware manufacturing partners, and Indian-language speech AI collaborators.",
+      },
+      {
+        icon: <Lightbulb className="h-5 w-5" />,
+        t: "Mentors & Domain Experts",
+        d: "Mentors with expertise in school procurement, consumer robotics, subscription economics, and child-data compliance under DPDP.",
+      },
+      {
+        icon: <Briefcase className="h-5 w-5" />,
+        t: "Talent & Key Hires",
+        d: "Curriculum leads, AI and product engineering specialists, and school sales & customer success leaders.",
+      },
+    ],
+    roadmap: [
+      {
+        period: "Stage 1 (Months 0–3)",
+        phase: "ENGINE & PILOTS",
+        icon: <Rocket className="h-5 w-5" />,
+        items: [
+          "Engine v1 across web, app and robot",
+          "Sign 25 pilot schools across Delhi NCR & UP",
+          "Companion and Tutor robots reach engineering validation",
+        ],
+      },
+      {
+        period: "Stage 2 (Months 4–9)",
+        phase: "VALIDATION",
+        icon: <TrendingUp className="h-5 w-5" />,
+        items: [
+          "Pilots live: app and robots in schools from Q1 FY28",
+          "DPDP consent layer operational before 14 May 2027",
+          "BIS and WPC hardware certifications secured",
+        ],
+      },
+      {
+        period: "Stage 3 (Months 10–18)",
+        phase: "D2C LAUNCH",
+        icon: <Globe className="h-5 w-5" />,
+        items: [
+          "D2C launch with consumer EMI; schools converting to paid",
+          "120 paying schools targeted in FY28",
+          "Launch teacher-creator content programme",
+        ],
+      },
+      {
+        period: "Stage 4 (Months 18–24)",
+        phase: "SCALE & SERIES A",
+        icon: <Target className="h-5 w-5" />,
+        items: [
+          "School chains and channel partner distribution",
+          "Expand support for more Indian regional languages",
+          "450 paying schools and 30,000 robots in homes (FY29 targets)",
+        ],
+      },
+    ],
+  },
 };
 
 export const Route = createFileRoute("/ventures/$slug")({
@@ -675,6 +835,28 @@ function getThemeStyles(slug: string) {
       metricsIcon: "text-teal-500/80",
       avatar: "from-teal-500 to-cyan-600",
     };
+  } else if (slug === "tekurious") {
+    return {
+      text: "text-emerald-600",
+      bg: "bg-emerald-50",
+      border: "border-emerald-100/60",
+      textAccent: "text-emerald-400",
+      gradient: "from-emerald-500 via-teal-500 to-green-400",
+      bgHover: "hover:bg-emerald-600",
+      bgSolid: "bg-emerald-600",
+      shadow: "hover:shadow-emerald-100/60",
+      ring: "ring-emerald-100",
+      iconBorder: "border-emerald-500/20",
+      iconBg: "bg-emerald-500/15",
+      badgeBg: "bg-emerald-500/10",
+      badgeBorder: "border-emerald-500/20",
+      badgeText: "text-emerald-400",
+      darkBg: "bg-[#05211B]",
+      orb1: "bg-emerald-500/15",
+      orb2: "bg-teal-500/15",
+      metricsIcon: "text-emerald-400/80",
+      avatar: "from-emerald-600 to-teal-700",
+    };
   } else {
     return {
       text: "text-blue-600",
@@ -714,7 +896,7 @@ function Hero({ v }: { v: Venture }) {
           className="absolute inset-0 bg-cover bg-center"
           style={{
             backgroundImage: `url(${v.heroImg})`,
-            opacity: isTacto ? 0.18 : v.slug === "carbonsynq" ? 0.15 : 0.22,
+            opacity: isTacto ? 0.18 : v.slug === "carbonsynq" || v.slug === "tekurious" ? 0.16 : 0.22,
           }}
         />
       )}
@@ -723,13 +905,29 @@ function Hero({ v }: { v: Venture }) {
       {/* Gradient overlays */}
       <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/30 to-transparent" />
       <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-black/20" />
-      {/* Glow orbs - themed for Tacto */}
+      {/* Glow orbs - themed for Tacto / CarbonSynq / Tekurious */}
       <>
         <div
-          className={`absolute top-0 left-1/4 sm:left-1/3 w-[500px] sm:w-[600px] h-[500px] sm:h-[600px] blur-[150px] rounded-full pointer-events-none ${isTacto ? "bg-violet-600/20" : v.slug === "carbonsynq" ? "bg-teal-600/20" : "bg-blue-600/15"}`}
+          className={`absolute top-0 left-1/4 sm:left-1/3 w-[500px] sm:w-[600px] h-[500px] sm:h-[600px] blur-[150px] rounded-full pointer-events-none ${
+            isTacto
+              ? "bg-violet-600/20"
+              : v.slug === "carbonsynq"
+                ? "bg-teal-600/20"
+                : v.slug === "tekurious"
+                  ? "bg-emerald-600/20"
+                  : "bg-blue-600/15"
+          }`}
         />
         <div
-          className={`absolute bottom-0 right-0 sm:right-1/4 w-[350px] sm:w-[400px] h-[350px] sm:h-[400px] blur-[120px] rounded-full pointer-events-none ${isTacto ? "bg-teal-500/15" : v.slug === "carbonsynq" ? "bg-cyan-500/15" : "bg-indigo-500/10"}`}
+          className={`absolute bottom-0 right-0 sm:right-1/4 w-[350px] sm:w-[400px] h-[350px] sm:h-[400px] blur-[120px] rounded-full pointer-events-none ${
+            isTacto
+              ? "bg-teal-500/15"
+              : v.slug === "carbonsynq"
+                ? "bg-cyan-500/15"
+                : v.slug === "tekurious"
+                  ? "bg-teal-500/15"
+                  : "bg-indigo-500/10"
+          }`}
         />
         {isTacto && (
           <div className="absolute top-1/2 right-0 w-[300px] h-[300px] bg-indigo-500/10 blur-[100px] rounded-full pointer-events-none" />
@@ -760,7 +958,9 @@ function Hero({ v }: { v: Venture }) {
                     ? "bg-violet-500/15 border-violet-400/25 text-violet-300"
                     : v.slug === "carbonsynq"
                       ? "bg-teal-500/15 border-teal-400/25 text-teal-300"
-                      : "bg-blue-500/15 border-blue-400/25 text-blue-300"
+                      : v.slug === "tekurious"
+                        ? "bg-emerald-500/15 border-emerald-400/25 text-emerald-300"
+                        : "bg-blue-500/15 border-blue-400/25 text-blue-300"
                 }`}
               >
                 {v.track}
@@ -835,7 +1035,15 @@ function Hero({ v }: { v: Venture }) {
           <div className="hidden lg:flex lg:col-span-4 xl:col-span-5 justify-end items-end">
             <div className="relative">
               <div
-                className={`absolute inset-0 rounded-[2.5rem] blur-[60px] scale-110 pointer-events-none ${isTacto ? "bg-violet-500/20" : v.slug === "carbonsynq" ? "bg-teal-500/20" : "bg-blue-500/15"}`}
+                className={`absolute inset-0 rounded-[2.5rem] blur-[60px] scale-110 pointer-events-none ${
+                  isTacto
+                    ? "bg-violet-500/20"
+                    : v.slug === "carbonsynq"
+                      ? "bg-teal-500/20"
+                      : v.slug === "tekurious"
+                        ? "bg-emerald-500/20"
+                        : "bg-blue-500/15"
+                }`}
               />
               <div className="relative bg-white/[0.06] backdrop-blur-2xl border border-white/[0.1] rounded-[2.5rem] p-10 flex flex-col items-center gap-5 shadow-2xl min-w-[230px]">
                 {/* Logo icon container */}
@@ -845,7 +1053,9 @@ function Hero({ v }: { v: Venture }) {
                       ? "bg-gradient-to-br from-violet-500/20 to-indigo-500/10 border-violet-400/20"
                       : v.slug === "carbonsynq"
                         ? "bg-gradient-to-br from-teal-500/20 to-cyan-500/10 border-teal-400/20"
-                        : "bg-gradient-to-br from-white/20 to-white/5 border-white/20"
+                        : v.slug === "tekurious"
+                          ? "bg-gradient-to-br from-emerald-500/20 to-teal-500/10 border-emerald-400/20"
+                          : "bg-gradient-to-br from-white/20 to-white/5 border-white/20"
                   }`}
                 >
                   <div className="scale-[1.1]">{v.logo}</div>
@@ -863,10 +1073,16 @@ function Hero({ v }: { v: Venture }) {
                     <Globe className="h-3.5 w-3.5 shrink-0" />
                     <span>{v.origin}</span>
                   </div>
-                  {(v.slug === "project-tacto" || v.slug === "carbonsynq") && (
+                  {(v.slug === "project-tacto" || v.slug === "carbonsynq" || v.slug === "tekurious") && (
                     <div className="flex items-center gap-2 mt-1">
-                      <span className="px-3 py-1 bg-violet-500/15 border border-violet-400/20 rounded-full text-[10.5px] font-bold text-violet-300">
-                        Open Source Hardware
+                      <span
+                        className={`px-3 py-1 rounded-full text-[10.5px] font-bold ${
+                          v.slug === "tekurious"
+                            ? "bg-emerald-500/15 border border-emerald-400/20 text-emerald-300"
+                            : "bg-violet-500/15 border border-violet-400/20 text-violet-300"
+                        }`}
+                      >
+                        {v.slug === "tekurious" ? "AI & Robotics Engine" : "Open Source Hardware"}
                       </span>
                     </div>
                   )}
@@ -981,7 +1197,7 @@ function MainContent({ v }: { v: Venture }) {
             <SectionHeader
               label="The Opportunity"
               id="the-opportunity"
-              accent={v.slug === "project-tacto" || v.slug === "carbonsynq"}
+              accent={v.slug === "project-tacto" || v.slug === "carbonsynq" || v.slug === "tekurious"}
             />
             <div className="grid sm:grid-cols-2 gap-4">
               {opportunityCards.map((c, i) => (
@@ -1007,7 +1223,7 @@ function MainContent({ v }: { v: Venture }) {
           <div id="progress" className="scroll-mt-52">
             <SectionHeader
               label="Progress to Date"
-              accent={v.slug === "project-tacto" || v.slug === "carbonsynq"}
+              accent={v.slug === "project-tacto" || v.slug === "carbonsynq" || v.slug === "tekurious"}
             />
             <div className={`rounded-2xl overflow-hidden relative shadow-xl ${theme.darkBg}`}>
               {/* Glow orbs */}
@@ -1070,12 +1286,733 @@ function MainContent({ v }: { v: Venture }) {
               </div>
             </div>
           </div>
+        </div>
 
+        {/* ─── RIGHT SIDEBAR ─── */}
+        <div className="w-full mt-2 lg:mt-0 lg:sticky lg:top-[172px] flex flex-col gap-6 lg:gap-8">
+          {/* Quick Actions CTA */}
+          <div
+            className={`rounded-2xl p-8 lg:p-9 text-white relative overflow-hidden shadow-2xl ${
+              v.slug === "project-tacto"
+                ? "bg-[#18082E]"
+                : v.slug === "carbonsynq"
+                  ? "bg-[#042A27]"
+                  : v.slug === "tekurious"
+                    ? "bg-[#06241D]"
+                    : "bg-slate-900"
+            }`}
+          >
+            {v.slug === "project-tacto" || v.slug === "carbonsynq" || v.slug === "tekurious" ? (
+              <>
+                <div
+                  className={`absolute top-0 right-0 w-48 h-48 blur-[80px] rounded-full pointer-events-none ${
+                    v.slug === "project-tacto"
+                      ? "bg-violet-500/15"
+                      : v.slug === "tekurious"
+                        ? "bg-emerald-500/15"
+                        : "bg-teal-500/15"
+                  }`}
+                />
+                <div
+                  className={`absolute bottom-0 left-0 w-36 h-36 blur-[60px] rounded-full pointer-events-none ${
+                    v.slug === "project-tacto"
+                      ? "bg-teal-500/10"
+                      : v.slug === "tekurious"
+                        ? "bg-teal-500/10"
+                        : "bg-cyan-500/15"
+                  }`}
+                />
+              </>
+            ) : (
+              <>
+                <div className="absolute top-0 right-0 w-52 h-52 bg-blue-500/15 blur-[70px] rounded-full pointer-events-none" />
+                <div className="absolute bottom-0 left-0 w-36 h-36 bg-indigo-500/[0.12] blur-[60px] rounded-full pointer-events-none" />
+              </>
+            )}
+            {/* Top accent line */}
+            {(v.slug === "project-tacto" || v.slug === "carbonsynq" || v.slug === "tekurious") && (
+              <div
+                className={`absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r ${theme.gradient}`}
+              />
+            )}
+            <div className="relative z-10">
+              <h3
+                className="text-[18px] font-bold mb-3 leading-tight tracking-tight text-white"
+                id="collaborate"
+              >
+                Collaborate with {v.name.split(" ")[0]}
+              </h3>
+              <p className="text-[13.5px] text-white/80 mb-7 leading-[1.8]">
+                Connect with the founding team to explore pilots, partnerships, and investment
+                opportunities.
+              </p>
+              <div className="flex flex-col gap-3.5">
+                <Link
+                  to="/contact"
+                  search={{ source: v.name }}
+                  className={`w-full flex items-center justify-center gap-2 rounded-xl py-3.5 text-[13.5px] font-bold transition-all shadow-lg hover:shadow-xl hover:-translate-y-0.5 duration-200 ${
+                    v.slug === "project-tacto"
+                      ? "bg-violet-500 hover:bg-violet-400 text-white"
+                      : v.slug === "carbonsynq"
+                        ? "bg-teal-500 hover:bg-teal-400 text-white"
+                        : v.slug === "tekurious"
+                          ? "bg-emerald-500 hover:bg-emerald-400 text-white"
+                          : "bg-white text-slate-900 hover:bg-slate-50"
+                  }`}
+                >
+                  Request Introduction <ArrowUpRight className="h-4 w-4" />
+                </Link>
+                {v.website ? (
+                  <a
+                    href={v.website}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full flex items-center justify-center gap-2 bg-white/[0.07] text-white border border-white/[0.12] rounded-xl py-3.5 text-[13.5px] font-semibold hover:bg-white/[0.12] transition-all"
+                  >
+                    <Globe2 className="h-4 w-4" /> Visit Site
+                  </a>
+                ) : (
+                  <Link
+                    to="/contact"
+                    search={{ source: v.name }}
+                    className="w-full flex items-center justify-center gap-2 bg-white/[0.07] text-white border border-white/[0.12] rounded-xl py-3.5 text-[13.5px] font-semibold hover:bg-white/[0.12] transition-all"
+                  >
+                    <Globe2 className="h-4 w-4" /> Visit Site
+                  </Link>
+                )}
+              </div>
+              <div className="flex items-start gap-2.5 mt-6 pt-5 border-t border-white/[0.1]">
+                <Lock className="h-4 w-4 text-white/50 shrink-0 mt-0.5" />
+                <p className="text-[11.5px] text-white/50 leading-relaxed">
+                  Introductions are subject to relevance and founder approval.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* Venture Highlights */}
+          <div className="bg-white rounded-2xl border border-slate-200 shadow-lg shadow-slate-200/40 overflow-hidden">
+            <div className="p-7 lg:p-8">
+              <div className="flex items-center gap-3 mb-6">
+                <div
+                  className={`w-8 h-8 rounded-lg border flex items-center justify-center shadow-sm ${
+                    v.slug === "project-tacto"
+                      ? "bg-violet-50 border-violet-100 text-violet-500"
+                      : v.slug === "carbonsynq"
+                        ? "bg-teal-50 border-teal-100 text-teal-600"
+                        : v.slug === "tekurious"
+                          ? "bg-emerald-50 border-emerald-100 text-emerald-600"
+                          : "bg-amber-50 border-amber-100 text-amber-500"
+                  }`}
+                >
+                  <Zap className="h-4 w-4" />
+                </div>
+                <h3 className="text-[14.5px] font-bold text-slate-900">Venture Highlights</h3>
+              </div>
+              <div className="space-y-3.5">
+                {v.highlights.map((h, i) => {
+                  const [bold, rest] = h.split(" — ");
+                  return (
+                    <div key={i} className="flex items-start gap-3">
+                      <div
+                        className={`w-4 h-4 rounded-md border flex items-center justify-center shrink-0 mt-0.5 ${
+                          v.slug === "project-tacto"
+                            ? "bg-violet-50 border-violet-100"
+                            : v.slug === "carbonsynq"
+                              ? "bg-teal-50 border-teal-100"
+                              : v.slug === "tekurious"
+                                ? "bg-emerald-50 border-emerald-100"
+                                : "bg-amber-50 border-amber-100"
+                        }`}
+                      >
+                        <CheckCircle2
+                          className={`h-2.5 w-2.5 ${
+                            v.slug === "project-tacto"
+                              ? "text-violet-500"
+                              : v.slug === "carbonsynq"
+                                ? "text-teal-600"
+                                : v.slug === "tekurious"
+                                  ? "text-emerald-600"
+                                  : "text-amber-500"
+                          }`}
+                        />
+                      </div>
+                      <span className="text-[13px] text-slate-600 leading-[1.65]">
+                        {rest ? (
+                          <>
+                            <strong className="font-semibold text-slate-800">{bold}</strong> —{" "}
+                            {rest}
+                          </>
+                        ) : (
+                          h
+                        )}
+                      </span>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+
+          {/* Collaboration Areas */}
+          <div
+            className="bg-white rounded-2xl border border-slate-200 shadow-lg shadow-slate-200/40 overflow-hidden"
+            id="collaboration"
+          >
+            <div className="p-7 lg:p-8">
+              <div className="flex items-center gap-3 mb-6">
+                <div
+                  className={`w-8 h-8 rounded-lg border flex items-center justify-center shadow-sm ${
+                    v.slug === "project-tacto"
+                      ? "bg-violet-50 border-violet-100 text-violet-500"
+                      : v.slug === "carbonsynq"
+                        ? "bg-teal-50 border-teal-100 text-teal-600"
+                        : v.slug === "tekurious"
+                          ? "bg-emerald-50 border-emerald-100 text-emerald-600"
+                          : "bg-blue-50 border-blue-100 text-blue-500"
+                  }`}
+                >
+                  <Handshake className="h-4 w-4" />
+                </div>
+                <h3 className="text-[14.5px] font-bold text-slate-900">Seeking</h3>
+              </div>
+              <div className="space-y-4">
+                {v.seeking.map((s, i) => (
+                  <div key={i} className="flex items-start gap-3.5">
+                    <div
+                      className={`w-8 h-8 rounded-xl border flex items-center justify-center shrink-0 shadow-sm ${
+                        v.slug === "project-tacto"
+                          ? "bg-violet-50/80 border-violet-100 text-violet-600"
+                          : v.slug === "carbonsynq"
+                            ? "bg-teal-50/80 border-teal-100 text-teal-600"
+                            : v.slug === "tekurious"
+                              ? "bg-emerald-50/80 border-emerald-100 text-emerald-600"
+                              : "bg-slate-50 border-slate-100 text-slate-600"
+                      }`}
+                    >
+                      {s.icon}
+                    </div>
+                    <div className="min-w-0">
+                      <h4 className="text-[13.5px] font-bold text-slate-900 leading-tight mb-0.5">
+                        {s.t}
+                      </h4>
+                      <p className="text-[12px] text-slate-500 leading-[1.65]">{s.d}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <Link
+                to="/contact"
+                search={{ source: v.name }}
+                className={`w-full mt-6 border rounded-xl py-3.5 text-[13.5px] font-bold transition-colors inline-flex items-center justify-center gap-2 ${
+                  v.slug === "project-tacto"
+                    ? "bg-violet-50 border-violet-100 text-violet-700 hover:bg-violet-100"
+                    : v.slug === "carbonsynq"
+                      ? "bg-teal-50 border-teal-100 text-teal-700 hover:bg-teal-100"
+                      : v.slug === "tekurious"
+                        ? "bg-emerald-50 border-emerald-100 text-emerald-700 hover:bg-emerald-100"
+                        : "bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100"
+                }`}
+              >
+                Explore All Opportunities <ArrowUpRight className="h-3.5 w-3.5" />
+              </Link>
+            </div>
+          </div>
+        </div>
+      </div>
+      {/* ─── FULL-WIDTH SHOWCASES & ROADMAP ─── */}
+      <div className="mt-16 space-y-16 w-full">
+            {/* Tekurious Specific Milestones & Workshops */}
+            {v.slug === "tekurious" && (
+              <div className="mt-10 space-y-8">
+                <div>
+                  <div className="flex items-center gap-2 mb-2">
+                    <Award className="h-4 w-4 text-emerald-600" />
+                    <span className="text-[11px] font-black uppercase tracking-[0.22em] text-emerald-700">
+                      Field Validation & Recognition
+                    </span>
+                  </div>
+                  <h3 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
+                    Awards, Hardware & School Workshop Milestones
+                  </h3>
+                </div>
+
+                {/* Major Expos & Product Traction Showcase */}
+                <div className="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-300">
+                  <div className="p-6 sm:p-8 bg-gradient-to-r from-emerald-950 via-slate-900 to-[#03231C] text-white">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                      <div>
+                        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-[11px] font-bold text-emerald-300 uppercase tracking-wider mb-2">
+                          <Globe2 className="h-3.5 w-3.5" /> National & International Summits
+                        </div>
+                        <h4 className="text-xl sm:text-2xl font-bold">
+                          Exhibitions, Traction & Summit Accreditations
+                        </h4>
+                      </div>
+                      <div className="flex gap-3">
+                        <div className="px-4 py-2 rounded-xl bg-white/10 border border-white/15 text-center">
+                          <p className="text-xs text-white/70">Meta Darshan</p>
+                          <p className="text-lg font-bold text-amber-300">1,000+ Users</p>
+                        </div>
+                        <div className="px-4 py-2 rounded-xl bg-white/10 border border-white/15 text-center">
+                          <p className="text-xs text-white/70">Smart Learn</p>
+                          <p className="text-lg font-bold text-amber-300">100+ Kits</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="relative aspect-[16/11] sm:aspect-[16/10] overflow-hidden bg-slate-50">
+                    <img
+                      src="/tekurious/showcase_board.jpg"
+                      alt="Tekurious Expos & Summit Highlights"
+                      className="w-full h-full object-contain bg-white"
+                      loading="lazy"
+                    />
+                  </div>
+                  <div className="p-5 bg-slate-50 border-t border-slate-100 grid grid-cols-2 sm:grid-cols-4 gap-4 text-center">
+                    <div>
+                      <p className="text-xs font-bold text-slate-800">WAVES 2025</p>
+                      <p className="text-[11px] text-slate-500">Shortlisted for WaveX</p>
+                    </div>
+                    <div>
+                      <p className="text-xs font-bold text-slate-800">UP Trade Show 2024</p>
+                      <p className="text-[11px] text-slate-500">Innovations Showcase</p>
+                    </div>
+                    <div>
+                      <p className="text-xs font-bold text-slate-800">Startup Mahakumbh</p>
+                      <p className="text-[11px] text-slate-500">Immersive Tech Demo</p>
+                    </div>
+                    <div>
+                      <p className="text-xs font-bold text-slate-800">Bharat Shiksha 2025</p>
+                      <p className="text-[11px] text-slate-500">Education Technology</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="grid sm:grid-cols-2 gap-5">
+                  <div className="group bg-white rounded-2xl border border-slate-200 overflow-hidden hover:shadow-xl hover:border-emerald-200 transition-all duration-300">
+                    <div className="aspect-[16/10] overflow-hidden bg-slate-900 relative">
+                      <img
+                        src="/tekurious/award_trophy.jpeg"
+                        alt="Startup Excellence Award"
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      />
+                      <div className="absolute top-3 left-3 px-3 py-1 bg-black/70 backdrop-blur-md rounded-full text-[11px] font-bold text-amber-300 border border-amber-300/30">
+                        I³ Summit 2026
+                      </div>
+                    </div>
+                    <div className="p-6">
+                      <h4 className="font-bold text-slate-900 text-[16px] mb-1.5 group-hover:text-emerald-700 transition-colors">
+                        Startup Excellence Award
+                      </h4>
+                      <p className="text-[13.5px] text-slate-600 leading-relaxed">
+                        Honoured for technical and pedagogical excellence connecting curriculum-aligned AI software with home and classroom robotic companions.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="group bg-white rounded-2xl border border-slate-200 overflow-hidden hover:shadow-xl hover:border-emerald-200 transition-all duration-300">
+                    <div className="aspect-[16/10] overflow-hidden bg-slate-900 relative">
+                      <img
+                        src="/tekurious/award_certificate.jpeg"
+                        alt="Startup Conclave 2026 Podium"
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      />
+                      <div className="absolute top-3 left-3 px-3 py-1 bg-black/70 backdrop-blur-md rounded-full text-[11px] font-bold text-amber-300 border border-amber-300/30">
+                        Startup Expo · IMS
+                      </div>
+                    </div>
+                    <div className="p-6">
+                      <h4 className="font-bold text-slate-900 text-[16px] mb-1.5 group-hover:text-emerald-700 transition-colors">
+                        Secured 3rd Prize
+                      </h4>
+                      <p className="text-[13.5px] text-slate-600 leading-relaxed">
+                        Awarded 3rd Prize at Startup Conclave 2026 for high-retention unit economics, Hindi/English speech pipeline, and defensible curriculum graphs.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="group bg-white rounded-2xl border border-slate-200 overflow-hidden hover:shadow-xl hover:border-emerald-200 transition-all duration-300">
+                    <div className="aspect-[16/10] overflow-hidden bg-slate-900 relative">
+                      <img
+                        src="/tekurious/workshop_1.jpeg"
+                        alt="Noida International Public School"
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      />
+                      <div className="absolute top-3 left-3 px-3 py-1 bg-black/70 backdrop-blur-md rounded-full text-[11px] font-bold text-emerald-300 border border-emerald-300/30">
+                        Interactive Session
+                      </div>
+                    </div>
+                    <div className="p-6">
+                      <h4 className="font-bold text-slate-900 text-[16px] mb-1.5 group-hover:text-emerald-700 transition-colors">
+                        Noida International Public School
+                      </h4>
+                      <p className="text-[13.5px] text-slate-600 leading-relaxed">
+                        Conducted an interactive AI & VR workshop where students and teachers engaged hands-on with real-time concept practice and technology demonstrations.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="group bg-white rounded-2xl border border-slate-200 overflow-hidden hover:shadow-xl hover:border-emerald-200 transition-all duration-300">
+                    <div className="aspect-[16/10] overflow-hidden bg-slate-900 relative">
+                      <img
+                        src="/tekurious/workshop_2.jpeg"
+                        alt="Vidhaan & Sunder Deep Public Schools"
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      />
+                      <div className="absolute top-3 left-3 px-3 py-1 bg-black/70 backdrop-blur-md rounded-full text-[11px] font-bold text-emerald-300 border border-emerald-300/30">
+                        1,000+ Students Trained
+                      </div>
+                    </div>
+                    <div className="p-6">
+                      <h4 className="font-bold text-slate-900 text-[16px] mb-1.5 group-hover:text-emerald-700 transition-colors">
+                        Vidhaan & Sunder Deep Public Schools
+                      </h4>
+                      <p className="text-[13.5px] text-slate-600 leading-relaxed">
+                        Delivered immersive workshops discovering AI, AR/VR and IoT, empowering students with future-ready skills and generating school adoption interest.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Robot Hardware Tiers Card */}
+                <div className="bg-gradient-to-br from-[#04241E] via-[#07362C] to-[#0A4739] rounded-2xl p-6 sm:p-8 text-white border border-emerald-400/25 shadow-xl relative overflow-hidden">
+                  <div className="absolute -right-20 -bottom-20 w-60 h-60 bg-emerald-400/10 rounded-full blur-3xl pointer-events-none" />
+                  <div className="relative z-10">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-5 border-b border-white/10">
+                      <div>
+                        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-[11px] font-bold text-emerald-300 uppercase tracking-wider mb-2">
+                          <Bot className="h-3.5 w-3.5" /> Product Architecture
+                        </div>
+                        <h4 className="text-xl sm:text-2xl font-bold">Planned Robot Companion Tiers</h4>
+                      </div>
+                      <p className="text-xs text-emerald-100/80 max-w-xs sm:text-right leading-relaxed">
+                        Voice tutors for the home shipping from Q1 FY28, built on the same unified curriculum AI engine.
+                      </p>
+                    </div>
+
+                    <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                      <div className="bg-white/5 border border-white/10 rounded-xl p-4 text-center hover:bg-white/10 transition-colors">
+                        <p className="text-xs text-emerald-200 font-semibold mb-1">Spiritual Static</p>
+                        <p className="text-2xl font-extrabold text-amber-300">₹7,999</p>
+                        <p className="text-[10.5px] text-white/70 mt-1.5">Audio tutor & companion</p>
+                      </div>
+                      <div className="bg-white/5 border border-white/10 rounded-xl p-4 text-center hover:bg-white/10 transition-colors">
+                        <p className="text-xs text-emerald-200 font-semibold mb-1">Spiritual Moving</p>
+                        <p className="text-2xl font-extrabold text-amber-300">₹13,999</p>
+                        <p className="text-[10.5px] text-white/70 mt-1.5">Mobile conversational robot</p>
+                      </div>
+                      <div className="bg-white/5 border border-white/10 rounded-xl p-4 text-center hover:bg-white/10 transition-colors">
+                        <p className="text-xs text-emerald-200 font-semibold mb-1">Single-Screen Edu</p>
+                        <p className="text-2xl font-extrabold text-amber-300">₹24,999</p>
+                        <p className="text-[10.5px] text-white/70 mt-1.5">Interactive display (57% sw)</p>
+                      </div>
+                      <div className="bg-white/5 border border-white/10 rounded-xl p-4 text-center hover:bg-white/10 transition-colors">
+                        <p className="text-xs text-emerald-200 font-semibold mb-1">Dual-Screen Edu</p>
+                        <p className="text-2xl font-extrabold text-amber-300">₹44,999</p>
+                        <p className="text-[10.5px] text-white/70 mt-1.5">Advanced classroom station</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Live Web Platform & Workspaces Showcase */}
+                <div className="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-xl p-6 sm:p-8 space-y-6">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-100">
+                    <div>
+                      <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-[11px] font-bold text-emerald-700 uppercase tracking-wider mb-2">
+                        <Monitor className="h-3.5 w-3.5" /> Live Software Platform
+                      </div>
+                      <h4 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
+                        Web Suites & Role Workspaces (Live at tekuriousai.com)
+                      </h4>
+                      <p className="text-xs sm:text-sm text-slate-600 mt-1 max-w-2xl leading-relaxed">
+                        An AI study system grounded in NCERT curricula, delivering tailored environments for students, teachers, parents, and school administrators.
+                      </p>
+                    </div>
+                    <a
+                      href="https://tekuriousai.com"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-md hover:shadow-lg transition-all shrink-0"
+                    >
+                      Visit tekuriousai.com
+                      <ArrowUpRight className="h-4 w-4" />
+                    </a>
+                  </div>
+
+                  <div className="grid sm:grid-cols-2 gap-6">
+                    {/* Student Dashboard */}
+                    <div className="group rounded-2xl border border-slate-200 hover:border-emerald-300 hover:shadow-lg transition-all duration-300 overflow-hidden bg-slate-50 flex flex-col">
+                      <div className="aspect-[16/10] overflow-hidden bg-slate-900 relative border-b border-slate-100">
+                        <img
+                          src="/tekurious/app/student_dashboard.png"
+                          alt="Student Dashboard with Teku Voice Mentor"
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                          loading="lazy"
+                        />
+                        <div className="absolute top-3 left-3 px-3 py-1 bg-black/75 backdrop-blur-md rounded-full text-[10px] font-bold text-emerald-300 border border-emerald-400/30">
+                          Student Portal · AI Mentor Teku
+                        </div>
+                      </div>
+                      <div className="p-5 flex-1 flex flex-col justify-between bg-white">
+                        <div>
+                          <h5 className="font-bold text-slate-900 text-base mb-1.5 group-hover:text-emerald-700 transition-colors">
+                            Conversational AI Mentor & Practice Pillars
+                          </h5>
+                          <p className="text-[13px] text-slate-600 leading-relaxed">
+                            Voice-first mentor &ldquo;Teku&rdquo; engages students across three learning stages: <em>Understand a topic</em>, <em>Make it stick</em>, and <em>Get exam ready</em> with textbook-grounded Q&A.
+                          </p>
+                        </div>
+                        <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500 font-medium">
+                          <span>Voice Q&amp;A · Study Room</span>
+                          <span className="text-emerald-700 font-bold">Active in Beta</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Teacher Dashboard */}
+                    <div className="group rounded-2xl border border-slate-200 hover:border-emerald-300 hover:shadow-lg transition-all duration-300 overflow-hidden bg-slate-50 flex flex-col">
+                      <div className="aspect-[16/10] overflow-hidden bg-slate-900 relative border-b border-slate-100">
+                        <img
+                          src="/tekurious/app/teacher_dashboard.png"
+                          alt="Teacher Curriculum Suite and Exam Grader"
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                          loading="lazy"
+                        />
+                        <div className="absolute top-3 left-3 px-3 py-1 bg-black/75 backdrop-blur-md rounded-full text-[10px] font-bold text-emerald-300 border border-emerald-400/30">
+                          Teacher Workspace
+                        </div>
+                      </div>
+                      <div className="p-5 flex-1 flex flex-col justify-between bg-white">
+                        <div>
+                          <h5 className="font-bold text-slate-900 text-base mb-1.5 group-hover:text-emerald-700 transition-colors">
+                            Lesson Planner &amp; AI Copy Grader
+                          </h5>
+                          <p className="text-[13px] text-slate-600 leading-relaxed">
+                            Empowers educators with 1-click day-by-day lesson roadmaps, targeted exam paper blueprints, automated answer key grading, and persistent teaching style memory.
+                          </p>
+                        </div>
+                        <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500 font-medium">
+                          <span>Curriculum &amp; Exam Blueprints</span>
+                          <span className="text-emerald-700 font-bold">Live Tool</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Syllabus to Study System */}
+                    <div className="group rounded-2xl border border-slate-200 hover:border-emerald-300 hover:shadow-lg transition-all duration-300 overflow-hidden bg-slate-50 flex flex-col">
+                      <div className="aspect-[16/10] overflow-hidden bg-slate-900 relative border-b border-slate-100">
+                        <img
+                          src="/tekurious/app/landing_hero.png"
+                          alt="Tekurious NCERT Curriculum Engine"
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                          loading="lazy"
+                        />
+                        <div className="absolute top-3 left-3 px-3 py-1 bg-black/75 backdrop-blur-md rounded-full text-[10px] font-bold text-emerald-300 border border-emerald-400/30">
+                          Curriculum-Grounded Engine
+                        </div>
+                      </div>
+                      <div className="p-5 flex-1 flex flex-col justify-between bg-white">
+                        <div>
+                          <h5 className="font-bold text-slate-900 text-base mb-1.5 group-hover:text-emerald-700 transition-colors">
+                            NCERT, State Boards &amp; JEE / NEET
+                          </h5>
+                          <p className="text-[13px] text-slate-600 leading-relaxed">
+                            Built explicitly for Indian classrooms: bilingual Hindi &amp; English instruction, 1-page summary notes, and pattern-aligned questions for competitive exams.
+                          </p>
+                        </div>
+                        <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500 font-medium">
+                          <span>Classes 6–12 · JEE &amp; NEET</span>
+                          <span className="text-emerald-700 font-bold">Bilingual AI</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Workspaces Chooser */}
+                    <div className="group rounded-2xl border border-slate-200 hover:border-emerald-300 hover:shadow-lg transition-all duration-300 overflow-hidden bg-slate-50 flex flex-col">
+                      <div className="aspect-[16/10] overflow-hidden bg-slate-900 relative border-b border-slate-100">
+                        <img
+                          src="/tekurious/app/workspace_selector.png"
+                          alt="4 Tailored Workspaces"
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                          loading="lazy"
+                        />
+                        <div className="absolute top-3 left-3 px-3 py-1 bg-black/75 backdrop-blur-md rounded-full text-[10px] font-bold text-emerald-300 border border-emerald-400/30">
+                          Multi-Role Ecosystem
+                        </div>
+                      </div>
+                      <div className="p-5 flex-1 flex flex-col justify-between bg-white">
+                        <div>
+                          <h5 className="font-bold text-slate-900 text-base mb-1.5 group-hover:text-emerald-700 transition-colors">
+                            4 Dedicated Stakeholder Portals
+                          </h5>
+                          <p className="text-[13px] text-slate-600 leading-relaxed">
+                            Specialized dashboards for Students (study &amp; tests), Teachers (lesson authoring), School Admins (class roster &amp; analytics), and Parents (weekly progress &amp; habits).
+                          </p>
+                        </div>
+                        <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500 font-medium">
+                          <span>DPDP Compliant · Roles &amp; Roster</span>
+                          <span className="text-emerald-700 font-bold">Unified Login</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Interactive Robot POCs & Video Demos */}
+                <div className="bg-gradient-to-b from-slate-950 via-[#031d16] to-slate-950 rounded-3xl border border-emerald-500/30 overflow-hidden shadow-2xl p-6 sm:p-8 text-white space-y-6">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-white/10">
+                    <div>
+                      <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-[11px] font-bold text-emerald-300 uppercase tracking-wider mb-2">
+                        <Video className="h-3.5 w-3.5" /> Embodied AI &amp; Robotics POCs
+                      </div>
+                      <h4 className="text-xl sm:text-2xl font-bold tracking-tight text-white">
+                        Interactive Robot Companion Video Demonstrations
+                      </h4>
+                      <p className="text-xs sm:text-sm text-slate-300 mt-1 max-w-2xl leading-relaxed">
+                        Operational prototypes in testing — bringing together expressive displays, spoken dialogue, and handwritten concept coaching.
+                      </p>
+                    </div>
+                    <div className="flex items-center gap-2 text-xs text-emerald-400 font-semibold bg-emerald-950/60 border border-emerald-500/30 px-3.5 py-2 rounded-xl">
+                      <Play className="h-3.5 w-3.5 fill-emerald-400" />
+                      <span>4 Working Prototypes</span>
+                    </div>
+                  </div>
+
+                  <div className="grid sm:grid-cols-2 gap-6">
+                    {/* Video 1: Class 1 to 5 Robot POC */}
+                    <div className="bg-white/5 border border-white/10 rounded-2xl overflow-hidden hover:border-emerald-400/40 hover:bg-white/[0.07] transition-all duration-300 flex flex-col">
+                      <div className="p-3 bg-black/40">
+                        <video
+                          controls
+                          playsInline
+                          preload="metadata"
+                          className="w-full aspect-video rounded-xl bg-black object-contain shadow-lg"
+                        >
+                          <source src="/tekurious/videos/class1_to_5_robot_poc.mp4" type="video/mp4" />
+                          Your browser does not support the video tag.
+                        </video>
+                      </div>
+                      <div className="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                          <div className="flex items-center justify-between gap-2 mb-2">
+                            <span className="text-[10.5px] font-bold uppercase tracking-wider text-emerald-400 px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-400/20">
+                              Playway to Class 5
+                            </span>
+                            <span className="text-[11px] text-white/50">Primary Companion</span>
+                          </div>
+                          <h5 className="font-bold text-white text-base mb-1.5">
+                            Class 1–5 Robot Companion POC
+                          </h5>
+                          <p className="text-[13px] text-white/70 leading-relaxed">
+                            Interactive physical robot companion with an expressive animated face and voice guidance designed to nurture early numeracy, phonics, and curiosity.
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Video 2: Robot POC Class 6 */}
+                    <div className="bg-white/5 border border-white/10 rounded-2xl overflow-hidden hover:border-emerald-400/40 hover:bg-white/[0.07] transition-all duration-300 flex flex-col">
+                      <div className="p-3 bg-black/40">
+                        <video
+                          controls
+                          playsInline
+                          preload="metadata"
+                          className="w-full aspect-video rounded-xl bg-black object-contain shadow-lg"
+                        >
+                          <source src="/tekurious/videos/robot_poc_class_6.mp4" type="video/mp4" />
+                          Your browser does not support the video tag.
+                        </video>
+                      </div>
+                      <div className="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                          <div className="flex items-center justify-between gap-2 mb-2">
+                            <span className="text-[10.5px] font-bold uppercase tracking-wider text-emerald-400 px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-400/20">
+                              Class 6 &amp; Middle School
+                            </span>
+                            <span className="text-[11px] text-white/50">Curriculum Tutor</span>
+                          </div>
+                          <h5 className="font-bold text-white text-base mb-1.5">
+                            Class 6 Curriculum Robot POC
+                          </h5>
+                          <p className="text-[13px] text-white/70 leading-relaxed">
+                            Curriculum-aligned spoken companion that tests conceptual understanding, clarifies doubts, and provides real-time verbal reinforcement for middle school students.
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Video 3: Robot Handwritten Example */}
+                    <div className="bg-white/5 border border-white/10 rounded-2xl overflow-hidden hover:border-emerald-400/40 hover:bg-white/[0.07] transition-all duration-300 flex flex-col">
+                      <div className="p-3 bg-black/40">
+                        <video
+                          controls
+                          playsInline
+                          preload="metadata"
+                          className="w-full aspect-video rounded-xl bg-black object-contain shadow-lg"
+                        >
+                          <source src="/tekurious/videos/robot_handwritten_demo.mp4" type="video/mp4" />
+                          Your browser does not support the video tag.
+                        </video>
+                      </div>
+                      <div className="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                          <div className="flex items-center justify-between gap-2 mb-2">
+                            <span className="text-[10.5px] font-bold uppercase tracking-wider text-amber-400 px-2.5 py-0.5 rounded-full bg-amber-500/10 border border-amber-400/20">
+                              Interactive Pedagogy
+                            </span>
+                            <span className="text-[11px] text-white/50">Problem Solving</span>
+                          </div>
+                          <h5 className="font-bold text-white text-base mb-1.5">
+                            Robot Handwritten Step-by-Step Demo
+                          </h5>
+                          <p className="text-[13px] text-white/70 leading-relaxed">
+                            Demonstration of handwritten mathematical and conceptual problem solving synchronized with robot voice feedback and guided steps.
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Video 4: Spiritual / Audio Companion */}
+                    <div className="bg-white/5 border border-white/10 rounded-2xl overflow-hidden hover:border-emerald-400/40 hover:bg-white/[0.07] transition-all duration-300 flex flex-col">
+                      <div className="p-3 bg-black/40">
+                        <video
+                          controls
+                          playsInline
+                          preload="metadata"
+                          className="w-full aspect-video rounded-xl bg-black object-contain shadow-lg"
+                        >
+                          <source src="/tekurious/videos/spiritual_robot_demo.mp4" type="video/mp4" />
+                          Your browser does not support the video tag.
+                        </video>
+                      </div>
+                      <div className="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                          <div className="flex items-center justify-between gap-2 mb-2">
+                            <span className="text-[10.5px] font-bold uppercase tracking-wider text-emerald-400 px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-400/20">
+                              Foundational Audio
+                            </span>
+                            <span className="text-[11px] text-white/50">₹7,999 Static Tier</span>
+                          </div>
+                          <h5 className="font-bold text-white text-base mb-1.5">
+                            Spiritual &amp; Cultural Audio Companion
+                          </h5>
+                          <p className="text-[13px] text-white/70 leading-relaxed">
+                            Showcases the conversational pacing, cultural stories, and natural speech synthesis engineered for entry-level home audio tutor devices.
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
           {/* ── Founding Team ── */}
           <div id="team" className="scroll-mt-52">
             <SectionHeader
               label="Founding Team"
-              accent={v.slug === "project-tacto" || v.slug === "carbonsynq"}
+              accent={v.slug === "project-tacto" || v.slug === "carbonsynq" || v.slug === "tekurious"}
             />
             <div
               className={`grid gap-6 ${v.team.length === 3 ? "sm:grid-cols-3" : v.team.length === 2 ? "sm:grid-cols-2" : "sm:grid-cols-2 xl:grid-cols-3"}`}
@@ -1128,7 +2065,9 @@ function MainContent({ v }: { v: Venture }) {
                 ? "Student innovators from Galgotias University, India — building technology that breaks down barriers in STEM education."
                 : v.slug === "carbonsynq"
                   ? "Driving climate tech innovation and AI sustainability analytics."
-                  : "Supported by advisors and domain experts across AI, enterprise technology and international markets."}
+                  : v.slug === "tekurious"
+                    ? "Academic leadership and embedded AI engineering driving curriculum-aligned intelligent tutoring across India."
+                    : "Supported by advisors and domain experts across AI, enterprise technology and international markets."}
             </p>
           </div>
 
@@ -1136,14 +2075,14 @@ function MainContent({ v }: { v: Venture }) {
           <div id="roadmap" className="scroll-mt-52">
             <SectionHeader
               label="Roadmap"
-              accent={v.slug === "project-tacto" || v.slug === "carbonsynq"}
+              accent={v.slug === "project-tacto" || v.slug === "carbonsynq" || v.slug === "tekurious"}
             />
             <div
               className={`bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm`}
             >
-              {/* Top accent bar for Tacto */}
-              {(v.slug === "project-tacto" || v.slug === "carbonsynq") && (
-                <div className="h-1 w-full bg-gradient-to-r from-violet-500 via-indigo-500 to-teal-400" />
+              {/* Top accent bar for Tacto / CarbonSynq / Tekurious */}
+              {(v.slug === "project-tacto" || v.slug === "carbonsynq" || v.slug === "tekurious") && (
+                <div className={`h-1 w-full bg-gradient-to-r ${theme.gradient}`} />
               )}
               <div className="p-8 sm:p-10 lg:p-12">
                 <div className="relative">
@@ -1176,7 +2115,15 @@ function MainContent({ v }: { v: Venture }) {
                                       : i === 2
                                         ? "bg-cyan-600"
                                         : "bg-teal-700"
-                                  : "bg-slate-900"
+                                  : v.slug === "tekurious"
+                                    ? i === 0
+                                      ? "bg-emerald-600"
+                                      : i === 1
+                                        ? "bg-teal-600"
+                                        : i === 2
+                                          ? "bg-emerald-700"
+                                          : "bg-teal-800"
+                                    : "bg-slate-900"
                             }`}
                           >
                             {stage.icon}
@@ -1205,7 +2152,13 @@ function MainContent({ v }: { v: Venture }) {
                               className="flex items-start gap-2.5 text-[13px] text-slate-600 leading-[1.7]"
                             >
                               <span
-                                className={`mt-[8px] w-1.5 h-1.5 rounded-full shrink-0 ${(v.slug === "project-tacto" || v.slug === "carbonsynq") && i === 0 ? (v.slug === "project-tacto" ? "bg-violet-400" : "bg-teal-400") : "bg-slate-300"}`}
+                                className={`mt-[8px] w-1.5 h-1.5 rounded-full shrink-0 ${
+                                  (v.slug === "project-tacto" || v.slug === "carbonsynq" || v.slug === "tekurious") && i === 0
+                                    ? v.slug === "project-tacto"
+                                      ? "bg-violet-400"
+                                      : "bg-emerald-400"
+                                    : "bg-slate-300"
+                                }`}
                               />
                               <span>{item}</span>
                             </li>
@@ -1218,175 +2171,6 @@ function MainContent({ v }: { v: Venture }) {
               </div>
             </div>
           </div>
-        </div>
-
-        {/* ─── RIGHT SIDEBAR ─── */}
-        <div className="w-full mt-2 lg:mt-0 lg:sticky lg:top-[172px] flex flex-col gap-6 lg:gap-8">
-          {/* Quick Actions CTA */}
-          <div
-            className={`rounded-2xl p-8 lg:p-9 text-white relative overflow-hidden shadow-2xl ${v.slug === "project-tacto" ? "bg-[#18082E]" : v.slug === "carbonsynq" ? "bg-[#042A27]" : "bg-slate-900"}`}
-          >
-            {v.slug === "project-tacto" || v.slug === "carbonsynq" ? (
-              <>
-                <div
-                  className={`absolute top-0 right-0 w-48 h-48 blur-[80px] rounded-full pointer-events-none ${v.slug === "project-tacto" ? "bg-violet-500/15" : "bg-teal-500/15"}`}
-                />
-                <div
-                  className={`absolute bottom-0 left-0 w-36 h-36 blur-[60px] rounded-full pointer-events-none ${v.slug === "project-tacto" ? "bg-teal-500/10" : "bg-cyan-500/15"}`}
-                />
-              </>
-            ) : (
-              <>
-                <div className="absolute top-0 right-0 w-52 h-52 bg-blue-500/15 blur-[70px] rounded-full pointer-events-none" />
-                <div className="absolute bottom-0 left-0 w-36 h-36 bg-indigo-500/[0.12] blur-[60px] rounded-full pointer-events-none" />
-              </>
-            )}
-            {/* Top accent line */}
-            {(v.slug === "project-tacto" || v.slug === "carbonsynq") && (
-              <div
-                className={`absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r ${theme.gradient}`}
-              />
-            )}
-            <div className="relative z-10">
-              <h3
-                className="text-[18px] font-bold mb-3 leading-tight tracking-tight text-white"
-                id="collaborate"
-              >
-                Collaborate with {v.name.split(" ")[0]}
-              </h3>
-              <p className="text-[13.5px] text-white/80 mb-7 leading-[1.8]">
-                Connect with the founding team to explore pilots, partnerships, and investment
-                opportunities.
-              </p>
-              <div className="flex flex-col gap-3.5">
-                <Link
-                  to="/contact"
-                  search={{ source: v.name }}
-                  className={`w-full flex items-center justify-center gap-2 rounded-xl py-3.5 text-[13.5px] font-bold transition-all shadow-lg hover:shadow-xl hover:-translate-y-0.5 duration-200 ${
-                    v.slug === "project-tacto"
-                      ? "bg-violet-500 hover:bg-violet-400 text-white"
-                      : v.slug === "carbonsynq"
-                        ? "bg-teal-500 hover:bg-teal-400 text-white"
-                        : "bg-white text-slate-900 hover:bg-slate-50"
-                  }`}
-                >
-                  Request Introduction <ArrowUpRight className="h-4 w-4" />
-                </Link>
-                {v.website ? (
-                  <a
-                    href={v.website}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-full flex items-center justify-center gap-2 bg-white/[0.07] text-white border border-white/[0.12] rounded-xl py-3.5 text-[13.5px] font-semibold hover:bg-white/[0.12] transition-all"
-                  >
-                    <Globe2 className="h-4 w-4" /> Visit Site
-                  </a>
-                ) : (
-                  <Link
-                    to="/contact"
-                    search={{ source: v.name }}
-                    className="w-full flex items-center justify-center gap-2 bg-white/[0.07] text-white border border-white/[0.12] rounded-xl py-3.5 text-[13.5px] font-semibold hover:bg-white/[0.12] transition-all"
-                  >
-                    <Globe2 className="h-4 w-4" /> Visit Site
-                  </Link>
-                )}
-              </div>
-              <div className="flex items-start gap-2.5 mt-6 pt-5 border-t border-white/[0.1]">
-                <Lock className="h-4 w-4 text-white/50 shrink-0 mt-0.5" />
-                <p className="text-[11.5px] text-white/50 leading-relaxed">
-                  Introductions are subject to relevance and founder approval.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          {/* Venture Highlights */}
-          <div className="bg-white rounded-2xl border border-slate-200 shadow-lg shadow-slate-200/40 overflow-hidden">
-            <div className="p-7 lg:p-8">
-              <div className="flex items-center gap-3 mb-6">
-                <div
-                  className={`w-8 h-8 rounded-lg border flex items-center justify-center shadow-sm ${v.slug === "project-tacto" ? "bg-violet-50 border-violet-100 text-violet-500" : v.slug === "carbonsynq" ? "bg-teal-50 border-teal-100 text-teal-600" : "bg-amber-50 border-amber-100 text-amber-500"}`}
-                >
-                  <Zap className="h-4 w-4" />
-                </div>
-                <h3 className="text-[14.5px] font-bold text-slate-900">Venture Highlights</h3>
-              </div>
-              <div className="space-y-3.5">
-                {v.highlights.map((h, i) => {
-                  const [bold, rest] = h.split(" — ");
-                  return (
-                    <div key={i} className="flex items-start gap-3">
-                      <div
-                        className={`w-4 h-4 rounded-md border flex items-center justify-center shrink-0 mt-0.5 ${v.slug === "project-tacto" ? "bg-violet-50 border-violet-100" : v.slug === "carbonsynq" ? "bg-teal-50 border-teal-100" : "bg-amber-50 border-amber-100"}`}
-                      >
-                        <CheckCircle2
-                          className={`h-2.5 w-2.5 ${v.slug === "project-tacto" ? "text-violet-500" : v.slug === "carbonsynq" ? "text-teal-600" : "text-amber-500"}`}
-                        />
-                      </div>
-                      <span className="text-[13px] text-slate-600 leading-[1.65]">
-                        {rest ? (
-                          <>
-                            <strong className="font-semibold text-slate-800">{bold}</strong> —{" "}
-                            {rest}
-                          </>
-                        ) : (
-                          h
-                        )}
-                      </span>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-          </div>
-
-          {/* Collaboration Areas */}
-          <div
-            className="bg-white rounded-2xl border border-slate-200 shadow-lg shadow-slate-200/40 overflow-hidden"
-            id="collaboration"
-          >
-            <div className="p-7 lg:p-8">
-              <div className="flex items-center gap-3 mb-6">
-                <div
-                  className={`w-8 h-8 rounded-lg border flex items-center justify-center shadow-sm ${v.slug === "project-tacto" ? "bg-violet-50 border-violet-100 text-violet-500" : v.slug === "carbonsynq" ? "bg-teal-50 border-teal-100 text-teal-600" : "bg-blue-50 border-blue-100 text-blue-500"}`}
-                >
-                  <Handshake className="h-4 w-4" />
-                </div>
-                <h3 className="text-[14.5px] font-bold text-slate-900">Seeking</h3>
-              </div>
-              <div className="space-y-4">
-                {v.seeking.map((s, i) => (
-                  <div key={i} className="flex items-start gap-3.5">
-                    <div
-                      className={`w-8 h-8 rounded-xl border flex items-center justify-center shrink-0 shadow-sm ${v.slug === "project-tacto" ? "bg-violet-50/80 border-violet-100 text-violet-600" : v.slug === "carbonsynq" ? "bg-teal-50/80 border-teal-100 text-teal-600" : "bg-slate-50 border-slate-100 text-slate-600"}`}
-                    >
-                      {s.icon}
-                    </div>
-                    <div className="min-w-0">
-                      <h4 className="text-[13.5px] font-bold text-slate-900 leading-tight mb-0.5">
-                        {s.t}
-                      </h4>
-                      <p className="text-[12px] text-slate-500 leading-[1.65]">{s.d}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-              <Link
-                to="/contact"
-                search={{ source: v.name }}
-                className={`w-full mt-6 border rounded-xl py-3.5 text-[13.5px] font-bold transition-colors inline-flex items-center justify-center gap-2 ${
-                  v.slug === "project-tacto"
-                    ? "bg-violet-50 border-violet-100 text-violet-700 hover:bg-violet-100"
-                    : v.slug === "carbonsynq"
-                      ? "bg-teal-50 border-teal-100 text-teal-700 hover:bg-teal-100"
-                      : "bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100"
-                }`}
-              >
-                Explore All Opportunities <ArrowUpRight className="h-3.5 w-3.5" />
-              </Link>
-            </div>
-          </div>
-        </div>
       </div>
     </div>
   );
@@ -1429,16 +2213,34 @@ function GelsRole({ v }: { v: Venture }) {
         className={`rounded-3xl overflow-hidden relative shadow-2xl border border-white/[0.06] scroll-mt-52 ${theme.darkBg}`}
       >
         {/* Background gradients */}
-        {v.slug === "project-tacto" || v.slug === "carbonsynq" ? (
+        {v.slug === "project-tacto" || v.slug === "carbonsynq" || v.slug === "tekurious" ? (
           <>
             <div
-              className={`absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] ${v.slug === "project-tacto" ? "from-violet-700/15" : "from-teal-700/15"} via-transparent to-transparent`}
+              className={`absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] ${
+                v.slug === "project-tacto"
+                  ? "from-violet-700/15"
+                  : v.slug === "tekurious"
+                    ? "from-emerald-700/15"
+                    : "from-teal-700/15"
+              } via-transparent to-transparent`}
             />
             <div
-              className={`absolute bottom-0 left-0 w-[500px] h-[500px] blur-[130px] rounded-full pointer-events-none ${v.slug === "project-tacto" ? "bg-violet-700/[0.08]" : "bg-teal-700/[0.08]"}`}
+              className={`absolute bottom-0 left-0 w-[500px] h-[500px] blur-[130px] rounded-full pointer-events-none ${
+                v.slug === "project-tacto"
+                  ? "bg-violet-700/[0.08]"
+                  : v.slug === "tekurious"
+                    ? "bg-emerald-700/[0.08]"
+                    : "bg-teal-700/[0.08]"
+              }`}
             />
             <div
-              className={`absolute top-0 right-0 w-[300px] h-[300px] blur-[80px] rounded-full pointer-events-none ${v.slug === "project-tacto" ? "bg-teal-500/[0.05]" : "bg-cyan-500/[0.05]"}`}
+              className={`absolute top-0 right-0 w-[300px] h-[300px] blur-[80px] rounded-full pointer-events-none ${
+                v.slug === "project-tacto"
+                  ? "bg-teal-500/[0.05]"
+                  : v.slug === "tekurious"
+                    ? "bg-teal-500/[0.05]"
+                    : "bg-cyan-500/[0.05]"
+              }`}
             />
           </>
         ) : (
@@ -1449,7 +2251,7 @@ function GelsRole({ v }: { v: Venture }) {
           </>
         )}
         {/* Top accent */}
-        {(v.slug === "project-tacto" || v.slug === "carbonsynq") && (
+        {(v.slug === "project-tacto" || v.slug === "carbonsynq" || v.slug === "tekurious") && (
           <div
             className={`absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r ${theme.gradient}`}
           />
@@ -1477,13 +2279,17 @@ function GelsRole({ v }: { v: Venture }) {
                   ? " Our mission is to help TACTO reach every visually impaired learner across the globe."
                   : v.slug === "carbonsynq"
                     ? " Our objective is to help CarbonSynq scale globally through the UK and beyond."
-                    : " Our objective is to help the venture scale globally through the UK and beyond."}
+                    : v.slug === "tekurious"
+                      ? " Our objective is to connect Tekurious with international UK education ecosystems, curriculum leaders, and strategic investors to scale personalized learning."
+                      : " Our objective is to help the venture scale globally through the UK and beyond."}
               </p>
-              {(v.slug === "project-tacto" || v.slug === "carbonsynq") && (
+              {(v.slug === "project-tacto" || v.slug === "carbonsynq" || v.slug === "tekurious") && (
                 <div className="flex flex-wrap gap-2">
                   {(v.slug === "project-tacto"
                     ? ["SDG 4 Aligned", "Open Source", "Inclusive EdTech", "Student Innovation"]
-                    : ["Scope 1, 2, 3", "Net Zero", "Climate Tech", "ESG Compliance"]
+                    : v.slug === "carbonsynq"
+                      ? ["Scope 1, 2, 3", "Net Zero", "Climate Tech", "ESG Compliance"]
+                      : ["AI Learning Engine", "Educational Robotics", "DPDP-Native", "K-12 & NEP 2020"]
                   ).map((tag) => (
                     <span
                       key={tag}
@@ -1546,7 +2352,9 @@ function BottomCTA({ v }: { v: Venture }) {
                   ? "If you are an investor, NGO, educational institution, or domain expert in accessible technology, we would love to connect and facilitate a meaningful introduction."
                   : v.slug === "carbonsynq"
                     ? "If you are a corporate pilot partner, ESG expert, or climate investor, we would love to connect and facilitate a meaningful introduction."
-                    : "If you are an investor, corporate partner, university or domain expert, we would love to connect and facilitate a meaningful introduction."}
+                    : v.slug === "tekurious"
+                      ? "If you are an investor, school group, education leader, or robotics distributor, we would love to connect and facilitate a meaningful introduction."
+                      : "If you are an investor, corporate partner, university or domain expert, we would love to connect and facilitate a meaningful introduction."}
               </p>
             </div>
           </div>
