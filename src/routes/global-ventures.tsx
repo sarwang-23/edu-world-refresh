@@ -372,7 +372,7 @@ const VENTURES = [
     slug: "tekurious",
     name: "TEKURIOUS",
     tagline: "One AI engine — in the browser and in a robot",
-    desc: "A curriculum-aligned AI study and teaching engine for Indian K–12 and home conversational robot tutors — built for Indian languages, curricula, and affordable price points.",
+    desc: "A curriculum-aligned AI study and teaching engine for Indian K–12 education and home conversational robot companions — built for Indian languages, personalized doubt resolution, and affordable school and home adoption.",
     bgClass: "from-[#082E26] via-[#0A231C] to-[#0A1F11]",
   },
 ];
@@ -444,12 +444,12 @@ function OurVentures() {
                   {v.icon} {v.track}
                 </div>
 
-                <h3 className="text-[24px] font-bold text-white mb-1 group-hover:text-gold transition-colors duration-300 tracking-wide">
+                <h3 className="text-[24px] font-bold text-white mb-2 group-hover:text-gold transition-colors duration-300 tracking-wide min-h-[64px] flex items-start">
                   {v.name}
                 </h3>
 
                 {/* Tagline Highlight */}
-                <div className="relative mb-5 p-3 rounded-r-xl border-l-[3px] border-gold/40 bg-gradient-to-r from-gold/[0.08] to-transparent group-hover:border-gold group-hover:from-gold/[0.15] transition-all duration-500 w-fit">
+                <div className="relative mb-5 p-3 rounded-r-xl border-l-[3px] border-gold/40 bg-gradient-to-r from-gold/[0.08] to-transparent group-hover:border-gold group-hover:from-gold/[0.15] transition-all duration-500 w-full min-h-[76px] flex items-center">
                   <p className="text-[12px] font-bold uppercase tracking-[0.15em] text-gold/90 group-hover:text-gold transition-colors duration-300">
                     {v.tagline}
                   </p>
