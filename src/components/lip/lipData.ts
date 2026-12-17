@@ -1,0 +1,430 @@
+import { COUNTRY_CODES } from "@/data/countryCodes";
+
+import heroOverviewImg from "@/assets/lip/lip-hero-overview.jpg";
+import heroRegistrationImg from "@/assets/lip/lip-hero-registration.jpg";
+import heroWhoAttendsImg from "@/assets/lip/lip-hero-who-attends.jpg";
+import heroDetailsImg from "@/assets/lip/lip-hero-details.jpg";
+import windowRoomImg from "@/assets/lip/lip-window-room.jpg";
+import peerGroupImg from "@/assets/lip/lip-peer-group.jpg";
+
+import cambridgeChapelImg from "@/assets/cambridge_7.jpg";
+import cambridgeCourtyardImg from "@/assets/cohort_building.jpg";
+import cambridgeSkylineImg from "@/assets/cambridge.jpg";
+import jaideepLectureImg from "@/assets/gilp_jaideep_prabhu_lecture.jpg";
+import classroomDiscussionImg from "@/assets/glip_final_classroom.jpg";
+import dayThreeWorkshopImg from "@/assets/gilp_day03_classroom.jpg";
+import notebookActionImg from "@/assets/gilp_welcome_pack_table.jpg";
+import quoteParticipantImg from "@/assets/people/tendai_nzonzo.jpg";
+
+import facultyJaideepImg from "@/assets/faculty-jaideep.jpg";
+import facultyLionelImg from "@/assets/faculty-lionel.jpg";
+import facultyRaghavendraImg from "@/assets/faculty-raghavendra.jpg";
+import facultyEdenImg from "@/assets/faculty-eden.jpg";
+import facultyShashaImg from "@/assets/faculty-shasha.jpg";
+
+export type LipTabId =
+  "overview" | "learning" | "who-attends" | "faculty" | "details" | "registration";
+
+export const LIP_TABS: { id: LipTabId; label: string }[] = [
+  { id: "overview", label: "Overview" },
+  { id: "learning", label: "Learning" },
+  { id: "who-attends", label: "Who attends" },
+  { id: "faculty", label: "Faculty and speakers" },
+  { id: "details", label: "Programme details" },
+  { id: "registration", label: "Registration" },
+];
+
+export const LIP_IMAGES = {
+  heroOverview: heroOverviewImg,
+  heroRegistration: heroRegistrationImg,
+  heroWhoAttends: heroWhoAttendsImg,
+  heroFaculty: cambridgeCourtyardImg,
+  heroDetails: heroDetailsImg,
+  heroLearning: jaideepLectureImg,
+  cambridgeChapel: cambridgeChapelImg,
+  cambridgeSkyline: cambridgeSkylineImg,
+  windowRoom: windowRoomImg,
+  peerGroup: peerGroupImg,
+  quoteParticipant: quoteParticipantImg,
+  classroomDiscussion: classroomDiscussionImg,
+  dayThreeWorkshop: dayThreeWorkshopImg,
+  notebookAction: notebookActionImg,
+};
+
+export const LIP_COUNTRIES: string[] = [
+  ...Array.from(new Set(COUNTRY_CODES.map((c) => c.country))).sort((a, b) => a.localeCompare(b)),
+  "Other",
+];
+
+export const OVERVIEW_PILLARS = [
+  {
+    title: "Find your next growth opportunity",
+    description:
+      "Challenge assumptions, understand customer needs and develop resource-efficient business models.",
+  },
+  {
+    title: "Make better technology decisions",
+    description:
+      "Evaluate focused AI opportunities, investment priorities and responsible implementation.",
+  },
+  {
+    title: "Lead innovation into action",
+    description:
+      "Strengthen strategic judgement, stakeholder influence and the path from experimentation to scale.",
+  },
+];
+
+export const GILP_STATS = [
+  { value: "45", label: "Senior leaders" },
+  { value: "10+", label: "Countries represented" },
+  { value: "2", label: "Completed cohorts" },
+];
+
+export const LEARNING_PILLARS = [
+  {
+    title: "Evidence-based insights",
+    description: "Draw on the latest research in frugal innovation, AI, strategy and leadership.",
+  },
+  {
+    title: "Application to your context",
+    description: "Work on a challenge from your own organisation with faculty and peer feedback.",
+  },
+  {
+    title: "Diverse perspectives",
+    description:
+      "Learn from business, policy and industry leaders with deep emerging-market experience.",
+  },
+];
+
+export const INTEGRATED_THEMES = [
+  {
+    number: "01",
+    title: "Leading through complexity",
+    description: "Understand global forces shaping business, markets and society.",
+  },
+  {
+    number: "02",
+    title: "Frugal innovation & new business models",
+    description:
+      "Identify opportunities, challenge assumptions and design resource-efficient solutions.",
+  },
+  {
+    number: "03",
+    title: "Frugal AI & digital transformation",
+    description:
+      "Explore practical applications of AI that create measurable value without unnecessary complexity.",
+  },
+  {
+    number: "04",
+    title: "Strategy, finance & governance",
+    description: "Make disciplined investment decisions and build organisational resilience.",
+  },
+  {
+    number: "05",
+    title: "Customer-centric innovation & global growth",
+    description:
+      "Develop offerings and business models that can scale across markets and income levels.",
+  },
+  {
+    number: "06",
+    title: "Leadership communication & change",
+    description:
+      "Strengthen influence, stakeholder engagement and the ability to mobilise people behind change.",
+  },
+];
+
+export const FIVE_DAY_JOURNEY = [
+  {
+    day: "DAY 1",
+    title: "Rethink the future",
+    description:
+      "Explore the forces reshaping global business and the strategic dilemmas facing leaders in emerging markets.",
+    image: cambridgeChapelImg,
+    alt: "Cambridge historic college architecture",
+  },
+  {
+    day: "DAY 2",
+    title: "Innovate differently",
+    description:
+      "Apply frugal innovation principles to customer needs, experimentation and new models of sustainable growth.",
+    image: heroOverviewImg,
+    alt: "Executive peer dialogue in Cambridge",
+  },
+  {
+    day: "DAY 3",
+    title: "Harness intelligence",
+    description:
+      "Move beyond AI hype to explore practical opportunities, responsible deployment and the economics of digital transformation.",
+    image: dayThreeWorkshopImg,
+    alt: "Executive classroom session on AI and strategy",
+  },
+  {
+    day: "DAY 4",
+    title: "Lead beyond boundaries",
+    description:
+      "Gain perspectives from business, policy and other sectors, and explore leadership in complex environments.",
+    image: cambridgeSkylineImg,
+    alt: "Historic Cambridge skyline",
+  },
+  {
+    day: "DAY 5",
+    title: "Turn insight into action",
+    description:
+      "Integrate your learning and develop a clear innovation agenda to take back to your organisation.",
+    image: notebookActionImg,
+    alt: "Action planning and innovation decision brief",
+  },
+];
+
+export const HOW_YOU_LEARN = [
+  {
+    title: "Interactive faculty sessions",
+    description: "Cutting-edge research and real-world examples.",
+  },
+  {
+    title: "Your own organisation's challenge",
+    description: "Apply frameworks to a live business issue.",
+  },
+  {
+    title: "Peer learning",
+    description: "Facilitated discussion with a diverse cohort.",
+  },
+  {
+    title: "External perspectives",
+    description: "Engage with leaders from business, government and other sectors.",
+  },
+  {
+    title: "Reflection and action planning",
+    description: "Translate learning into a 90-day plan.",
+  },
+];
+
+export const LEARNING_FACULTY = [
+  {
+    name: "Professor Jaideep Prabhu",
+    role: "Programme Director",
+    institution: "Cambridge Judge Business School",
+    image: facultyJaideepImg,
+  },
+  {
+    name: "Professor Lionel Paolella",
+    role: "Strategy and organisations",
+    institution: "",
+    image: facultyLionelImg,
+  },
+  {
+    name: "Professor Raghavendra Rau",
+    role: "Corporate finance",
+    institution: "",
+    image: facultyRaghavendraImg,
+  },
+  {
+    name: "Professor Eden Yin",
+    role: "Strategy and innovation",
+    institution: "",
+    image: facultyEdenImg,
+  },
+  {
+    name: "Professor Shasha Lu",
+    role: "Marketing and customer behaviour",
+    institution: "",
+    image: facultyShashaImg,
+  },
+];
+
+export const WHO_ATTENDS_ROLES = [
+  {
+    title: "CEOs & senior executives",
+    description:
+      "Leaders responsible for organisational performance, growth and long-term strategy in complex markets.",
+  },
+  {
+    title: "Founders & scaling entrepreneurs",
+    description:
+      "Entrepreneurs building and scaling innovative businesses with ambition for significant market impact.",
+  },
+  {
+    title: "Family-business leaders",
+    description:
+      "Next-generation and existing family-business leaders driving modernisation, growth and lasting impact.",
+  },
+  {
+    title: "Innovation & strategy leaders",
+    description:
+      "Leaders setting innovation agendas, exploring new business models and driving strategic change.",
+  },
+  {
+    title: "Digital transformation decision-makers",
+    description:
+      "Executives leading digital, data or technology transformation across business units or institutions.",
+  },
+  {
+    title: "High-potential institutional leaders",
+    description:
+      "Senior leaders in government, development, healthcare, education and social enterprises driving large-scale positive change.",
+  },
+];
+
+export const SHARED_MINDSET = [
+  {
+    title: "Responsibility for strategic decisions",
+    description: "They lead teams, businesses or institutions and are accountable for results.",
+  },
+  {
+    title: "A live business or institutional challenge",
+    description: "They are working on real growth, innovation or transformation priorities.",
+  },
+  {
+    title: "Interest in practical AI and frugal innovation",
+    description:
+      "They want to understand how to apply new ideas and technologies in their context.",
+  },
+  {
+    title: "Ambition to scale across markets",
+    description:
+      "They are looking to expand impact, enter new markets or unlock new sources of growth.",
+  },
+  {
+    title: "Openness to peer learning and global perspectives",
+    description:
+      "They value learning from diverse peers and are open to new ideas, experiences and ways of thinking.",
+  },
+];
+
+export const FIT_CRITERIA = [
+  {
+    title: "You lead a team, business or strategic function",
+    description: "You have significant responsibility for people, performance or impact.",
+  },
+  {
+    title: "You are navigating growth, innovation or transformation",
+    description: "You are working on a live business or institutional challenge.",
+  },
+  {
+    title: "You want ideas that can be applied in your context",
+    description:
+      "You are looking for practical insights, not just theory, that can be adapted to your market and realities.",
+  },
+  {
+    title: "You value learning with experienced peers",
+    description:
+      "You want to learn from and with a diverse group of senior leaders from across sectors and countries.",
+  },
+  {
+    title: "You are ready to turn insight into action",
+    description:
+      "You are committed to applying what you learn to create real impact in your organisation or broader ecosystem.",
+  },
+];
+
+export const FACULTY_PILLARS = [
+  {
+    title: "Research with relevance",
+    description:
+      "Examine ideas that speak to growth, customer value and innovation under constraints.",
+  },
+  {
+    title: "Dialogue with practitioners",
+    description:
+      "Explore how business leaders turn decisions into action across different operating environments.",
+  },
+  {
+    title: "Your challenge in the room",
+    description:
+      "Use discussion and reflection to question assumptions and sharpen your next steps.",
+  },
+];
+
+export const PREVIOUS_GILP_CONTRIBUTORS = [
+  { name: "Lionel Paolella", topic: "Strategy and organisations" },
+  { name: "Eden Yin", topic: "Marketing and brand strategy" },
+  { name: "Elizabeth Osta", topic: "Frugal AI" },
+  { name: "Guy Doza", topic: "Communication and influence" },
+];
+
+export const PROGRAMME_SPECS = [
+  { label: "Format", value: "Proposed five-day, in-person programme" },
+  { label: "Location", value: "Cambridge, UK" },
+  { label: "Next cohort", value: "Proposed 2027 · Dates to be announced" },
+  { label: "Programme Director", value: "Professor Jaideep Prabhu" },
+  { label: "Programme fee", value: "To be announced" },
+];
+
+export const PARTICIPATION_FAQS = [
+  {
+    question: "What will the fee include?",
+    answer:
+      "Tuition, accommodation, meals and other inclusions will be itemised when the fee is announced.",
+  },
+  {
+    question: "What about travel and accommodation?",
+    answer:
+      "Arrival guidance and accommodation information will be shared with the confirmed programme details.",
+  },
+  {
+    question: "Will I receive a certificate?",
+    answer:
+      "Certificate arrangements and the issuing organisation will be stated before enrolment opens.",
+  },
+  {
+    question: "How do I apply?",
+    answer:
+      "Register your interest now. GEL will share the application process when dates and arrangements are confirmed.",
+  },
+];
+
+const WEB_APP_URL =
+  "https://script.google.com/macros/s/AKfycbxDCEewBT8A4S7DDFk1BRq4ZKdU-6iv2TnWXqKBdNHsWbFsOqZCwiOg2ArCv3K3VudO/exec";
+
+export interface LipInterestPayload {
+  fullName: string;
+  email: string;
+  organisation: string;
+  role: string;
+  country: string;
+  challenge?: string;
+  wantsDiscussion?: boolean;
+  sourceTab: string;
+}
+
+/**
+ * Submits a Leading Innovation Programme registration-of-interest enquiry
+ * to the existing GEL Apps Script endpoint.
+ */
+export async function submitLipInterest(payload: LipInterestPayload): Promise<void> {
+  const nameParts = payload.fullName.trim().split(/\s+/);
+  const firstName = nameParts[0] || payload.fullName.trim();
+  const lastName = nameParts.slice(1).join(" ") || "-";
+
+  const response = await fetch(WEB_APP_URL, {
+    method: "POST",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify({
+      formType: "ApplyNow",
+      firstName,
+      lastName,
+      email: payload.email.trim(),
+      phoneCode: "",
+      phone: "",
+      organisation: payload.organisation.trim(),
+      designation: payload.role.trim(),
+      programmes: ["Leading Innovation Programme (LIP)"],
+      message: [
+        `Country: ${payload.country}`,
+        payload.challenge ? `Challenge: ${payload.challenge}` : "",
+        payload.wantsDiscussion ? "Requested 1:1 discussion about programme fit." : "",
+      ]
+        .filter(Boolean)
+        .join(" | "),
+      sourcePage: `Leading Innovation Programme (${payload.sourceTab})`,
+    }),
+  });
+
+  if (!response.ok) {
+    throw new Error("Submission failed");
+  }
+  const result = await response.json();
+  if (result.result !== "success") {
+    throw new Error("Submission failed");
+  }
+}

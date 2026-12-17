@@ -146,6 +146,11 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://www.globaledulab.com/programmes/lip</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://www.globaledulab.com/programmes/llp</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>

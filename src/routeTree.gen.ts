@@ -52,6 +52,7 @@ import { Route as ProgrammesFinlandRouteImport } from './routes/programmes.finla
 import { Route as ProgrammesGilpRouteImport } from './routes/programmes.gilp'
 import { Route as ProgrammesGraduateRouteImport } from './routes/programmes.graduate'
 import { Route as ProgrammesHouseOfLordsRouteImport } from './routes/programmes.house-of-lords'
+import { Route as ProgrammesLipRouteImport } from './routes/programmes.lip'
 import { Route as ProgrammesLlpRouteImport } from './routes/programmes.llp'
 import { Route as ProgrammesStudentCampsRouteImport } from './routes/programmes.student-camps'
 import { Route as ProgrammesTeacherTrainingRouteImport } from './routes/programmes.teacher-training'
@@ -282,6 +283,11 @@ const ProgrammesHouseOfLordsRoute = ProgrammesHouseOfLordsRouteImport.update({
   path: '/house-of-lords',
   getParentRoute: () => ProgrammesRoute,
 } as any)
+const ProgrammesLipRoute = ProgrammesLipRouteImport.update({
+  id: '/lip',
+  path: '/lip',
+  getParentRoute: () => ProgrammesRoute,
+} as any)
 const ProgrammesLlpRoute = ProgrammesLlpRouteImport.update({
   id: '/llp',
   path: '/llp',
@@ -372,6 +378,7 @@ export interface FileRoutesByFullPath {
   '/programmes/gilp': typeof ProgrammesGilpRoute
   '/programmes/graduate': typeof ProgrammesGraduateRoute
   '/programmes/house-of-lords': typeof ProgrammesHouseOfLordsRoute
+  '/programmes/lip': typeof ProgrammesLipRoute
   '/programmes/llp': typeof ProgrammesLlpRoute
   '/programmes/student-camps': typeof ProgrammesStudentCampsRoute
   '/programmes/teacher-training': typeof ProgrammesTeacherTrainingRoute
@@ -424,6 +431,7 @@ export interface FileRoutesByTo {
   '/programmes/gilp': typeof ProgrammesGilpRoute
   '/programmes/graduate': typeof ProgrammesGraduateRoute
   '/programmes/house-of-lords': typeof ProgrammesHouseOfLordsRoute
+  '/programmes/lip': typeof ProgrammesLipRoute
   '/programmes/llp': typeof ProgrammesLlpRoute
   '/programmes/student-camps': typeof ProgrammesStudentCampsRoute
   '/programmes/teacher-training': typeof ProgrammesTeacherTrainingRoute
@@ -479,6 +487,7 @@ export interface FileRoutesById {
   '/programmes/gilp': typeof ProgrammesGilpRoute
   '/programmes/graduate': typeof ProgrammesGraduateRoute
   '/programmes/house-of-lords': typeof ProgrammesHouseOfLordsRoute
+  '/programmes/lip': typeof ProgrammesLipRoute
   '/programmes/llp': typeof ProgrammesLlpRoute
   '/programmes/student-camps': typeof ProgrammesStudentCampsRoute
   '/programmes/teacher-training': typeof ProgrammesTeacherTrainingRoute
@@ -535,6 +544,7 @@ export interface FileRouteTypes {
     | '/programmes/gilp'
     | '/programmes/graduate'
     | '/programmes/house-of-lords'
+    | '/programmes/lip'
     | '/programmes/llp'
     | '/programmes/student-camps'
     | '/programmes/teacher-training'
@@ -587,6 +597,7 @@ export interface FileRouteTypes {
     | '/programmes/gilp'
     | '/programmes/graduate'
     | '/programmes/house-of-lords'
+    | '/programmes/lip'
     | '/programmes/llp'
     | '/programmes/student-camps'
     | '/programmes/teacher-training'
@@ -641,6 +652,7 @@ export interface FileRouteTypes {
     | '/programmes/gilp'
     | '/programmes/graduate'
     | '/programmes/house-of-lords'
+    | '/programmes/lip'
     | '/programmes/llp'
     | '/programmes/student-camps'
     | '/programmes/teacher-training'
@@ -997,6 +1009,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProgrammesHouseOfLordsRouteImport
       parentRoute: typeof ProgrammesRoute
     }
+    '/programmes/lip': {
+      id: '/programmes/lip'
+      path: '/lip'
+      fullPath: '/programmes/lip'
+      preLoaderRoute: typeof ProgrammesLipRouteImport
+      parentRoute: typeof ProgrammesRoute
+    }
     '/programmes/llp': {
       id: '/programmes/llp'
       path: '/llp'
@@ -1084,6 +1103,7 @@ interface ProgrammesRouteChildren {
   ProgrammesGilpRoute: typeof ProgrammesGilpRoute
   ProgrammesGraduateRoute: typeof ProgrammesGraduateRoute
   ProgrammesHouseOfLordsRoute: typeof ProgrammesHouseOfLordsRoute
+  ProgrammesLipRoute: typeof ProgrammesLipRoute
   ProgrammesLlpRoute: typeof ProgrammesLlpRoute
   ProgrammesStudentCampsRoute: typeof ProgrammesStudentCampsRoute
   ProgrammesTeacherTrainingRoute: typeof ProgrammesTeacherTrainingRoute
@@ -1100,6 +1120,7 @@ const ProgrammesRouteChildren: ProgrammesRouteChildren = {
   ProgrammesGilpRoute: ProgrammesGilpRoute,
   ProgrammesGraduateRoute: ProgrammesGraduateRoute,
   ProgrammesHouseOfLordsRoute: ProgrammesHouseOfLordsRoute,
+  ProgrammesLipRoute: ProgrammesLipRoute,
   ProgrammesLlpRoute: ProgrammesLlpRoute,
   ProgrammesStudentCampsRoute: ProgrammesStudentCampsRoute,
   ProgrammesTeacherTrainingRoute: ProgrammesTeacherTrainingRoute,

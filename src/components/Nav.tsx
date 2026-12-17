@@ -119,6 +119,12 @@ export function Nav() {
                       >
                         Global India Leadership Programme
                       </Link>
+                      <Link
+                        to="/programmes/lip"
+                        className="rounded-lg px-4 py-2.5 text-[15px] font-medium text-forest/75 transition-colors hover:bg-forest/5 hover:text-forest"
+                      >
+                        Leading Innovation Programme
+                      </Link>
                     </div>
                   </div>
                 </div>
@@ -371,6 +377,13 @@ export function Nav() {
                       className="p-3 text-[14px] font-medium text-forest/80 hover:bg-forest/5 rounded-lg"
                     >
                       Global India Leadership Programme
+                    </Link>
+                    <Link
+                      onClick={() => setIsMobileMenuOpen(false)}
+                      to="/programmes/lip"
+                      className="p-3 text-[14px] font-medium text-forest/80 hover:bg-forest/5 rounded-lg"
+                    >
+                      Leading Innovation Programme
                     </Link>
                   </div>
                 </details>

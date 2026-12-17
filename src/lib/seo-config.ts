@@ -216,7 +216,8 @@ export const seoConfig: Record<string, SeoEntry> = {
   },
   "/programmes/gilp": {
     title: "Global India Leadership Programme | Cambridge Judge Business School",
-    socialTitle: "Global India Leadership Programme – Cambridge Judge Business School × Global Education Lab",
+    socialTitle:
+      "Global India Leadership Programme – Cambridge Judge Business School × Global Education Lab",
     description:
       "Global India Leadership Programme at Cambridge Judge Business School brought together 45 C-suite and senior leaders in 2026. Applications are now open for the 2027 cohorts, offering five days of leadership, strategy, AI, governance and global perspectives.",
     image: "/gilp-og-image.jpg",
@@ -236,6 +237,14 @@ export const seoConfig: Record<string, SeoEntry> = {
     description:
       "Exclusive policy, leadership, and governance sessions hosted at the historic UK House of Lords for global delegates.",
     image: "/images/house-of-lords.jpg",
+    indexable: true,
+  },
+  "/programmes/lip": {
+    title: "Leading Innovation Programme (LIP) | Global Education Lab",
+    socialTitle: "Leading Innovation Programme | Global Education Lab Executive Education",
+    description:
+      "For senior executives and entrepreneurs in emerging markets. Explore frugal innovation, AI and strategic leadership at Cambridge, UK.",
+    image: "/images/business-leaders.jpg",
     indexable: true,
   },
   "/programmes/llp": {

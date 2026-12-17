@@ -12,6 +12,7 @@ export function getSourceLabel(pathname: string): string {
     "/indialeadership": "Global India Leadership Programme",
     "/gsp": "Graduate Summer Programme",
     "/programmes/house-of-lords": "House of Lords — Cambridge Startups",
+    "/programmes/lip": "Leading Innovation Programme",
     "/programmes/llp": "London School Leadership Programme",
     "/programmes/zero-to-one": "Zero-To-One Ideation Weekend (Programmes)",
     "/programmes": "Programmes Overview",
