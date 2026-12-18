@@ -1,8 +1,9 @@
 import { Link, useLocation } from "@tanstack/react-router";
 import { getSourceLabel } from "../utils/sourceLabel";
-import { ArrowUpRight, ChevronDown, ChevronRight, Menu, X } from "lucide-react";
+import { ChevronDown, ChevronRight, Menu, X } from "lucide-react";
 import { useState } from "react";
-import logoImg from "../assets/Logo png.png";
+import gelLogo from "../assets/Logo-png-green.png";
+import cambridgeLogo from "../assets/cambridge-jbs-cropped.png";
 
 export function Nav() {
   const location = useLocation();
@@ -12,17 +13,41 @@ export function Nav() {
   const addons: { label: string; href: string }[] = [];
 
   return (
-    <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md shadow-sm">
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-3">
-        <Link to="/" className="flex items-center gap-2">
+    <header className="sticky top-0 z-50 h-[88px] bg-white shadow-[0_2px_8px_rgba(28,52,42,0.08)] md:h-[112px]">
+      <div className="mx-auto flex h-full max-w-[1600px] items-center justify-between px-5 sm:px-7 lg:px-10 xl:px-12">
+        <Link
+          to="/"
+          className="flex h-full items-center gap-0"
+          aria-label="Global Education Lab home"
+        >
           <img
-            src={logoImg}
+            src={gelLogo}
             alt="Global Education Lab"
-            className="h-16 md:h-20 w-auto object-contain mix-blend-multiply drop-shadow-sm"
-            loading="lazy"
+            className="ml-[10px] h-[58px] w-[96px] object-contain sm:ml-[20px] sm:h-[70px] sm:w-[115px] lg:ml-[30px] lg:h-[78px] lg:w-[128px]"
+            loading="eager"
+            decoding="sync"
           />
+
+          <div className="ml-[25px] hidden h-[58px] w-px bg-[#bfc7c2] lg:block" />
+
+          <span className="ml-[15px] hidden h-[58px] w-[181px] flex-col justify-center whitespace-nowrap text-[24px] font-semibold leading-[0.94] tracking-[-0.025em] text-[#10251d] md:text-[26px] lg:flex">
+            <span>Executive</span>
+            <span>Education</span>
+          </span>
+
+          <div className="hidden h-[58px] w-px bg-[#bfc7c2] lg:block" />
+
+          <div className="ml-[18px] hidden h-[66px] w-[228px] lg:block">
+            <img
+              src={cambridgeLogo}
+              alt="University of Cambridge Judge Business School"
+              className="h-full w-full object-contain"
+              loading="eager"
+              decoding="sync"
+            />
+          </div>
         </Link>
-        <nav className="hidden items-center gap-6 lg:gap-9 xl:flex">
+        <nav className="hidden items-center gap-[48px] xl:flex">
           <Link
             to="/"
             className={`text-[15px] font-medium tracking-[0.01em] transition-colors hover:text-forest ${
@@ -296,13 +321,13 @@ export function Nav() {
       {/* Mobile Menu Backdrop */}
       {isMobileMenuOpen && (
         <div
-          className="fixed inset-0 top-[88px] bg-forest-deep/20 backdrop-blur-sm xl:hidden z-40"
+          className="fixed inset-0 top-[88px] bg-forest-deep/20 backdrop-blur-sm md:top-[112px] xl:hidden z-40"
           onClick={() => setIsMobileMenuOpen(false)}
         />
       )}
       {/* Mobile Menu Overlay */}
       {isMobileMenuOpen && (
-        <div className="absolute top-[100%] left-0 w-full bg-white border-b border-forest/10 shadow-2xl xl:hidden overflow-y-auto max-h-[calc(100vh-88px)] z-50">
+        <div className="absolute top-[100%] left-0 w-full bg-white border-b border-forest/10 shadow-2xl xl:hidden overflow-y-auto max-h-[calc(100vh-88px)] md:max-h-[calc(100vh-112px)] z-50">
           <div className="flex flex-col p-4 gap-1">
             <Link
               onClick={() => setIsMobileMenuOpen(false)}
@@ -493,14 +518,6 @@ export function Nav() {
               className="p-3 text-[16px] font-medium text-forest hover:bg-forest/5 rounded-lg"
             >
               Gallery
-            </Link>
-            <Link
-              onClick={() => setIsMobileMenuOpen(false)}
-              to="/contact"
-              search={{ source: getSourceLabel(location.pathname) }}
-              className="p-3 text-[16px] font-medium text-forest hover:bg-forest/5 rounded-lg"
-            >
-              Contact Us
             </Link>
           </div>
         </div>

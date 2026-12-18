@@ -15,6 +15,8 @@ import {
   type LipTabId,
 } from "./lipData";
 import { GilpStatsGrid, LipHero, LipInlineRegistrationForm, LipSubNav } from "./LipShared";
+import logoJBS from "@/assets/cambridge-jbs-cropped.png";
+import logoElab from "@/assets/logo-elab.png";
 
 interface ViewProps {
   onSelectTab: (tab: LipTabId) => void;
@@ -29,17 +31,15 @@ export function OverviewView({ onSelectTab }: ViewProps) {
       <LipHero
         title={
           <>
-            Leading
-            <br />
-            Innovation
+            <span className="whitespace-nowrap">Leading Innovation</span>
             <br />
             Programme
           </>
         }
         subtitle="For senior executives & entrepreneurs in emerging markets."
-        image={LIP_IMAGES.heroOverview}
-        imageAlt="Senior executives discussing innovation in a historic Cambridge courtyard"
-        imageCaption="Illustrative programme setting"
+        image={LIP_IMAGES.peerGroup}
+        imageAlt="Executive programme participants discussing a business challenge"
+        imageCaption="Programme experience"
         extraContent={
           <div className="mt-5 space-y-4">
             <p className="text-[14px] font-semibold text-white">
@@ -62,6 +62,30 @@ export function OverviewView({ onSelectTab }: ViewProps) {
           </div>
         }
       />
+
+      {/* Delivered in Collaboration With Strip */}
+      <section className="bg-white border-b border-[#E5E2DA] py-6 sm:py-7">
+        <div className="mx-auto max-w-[1180px] px-5 sm:px-8">
+          <p className="text-center text-[13px] sm:text-[15px] font-semibold uppercase tracking-[0.24em] text-[#0B5A4A]">
+            Delivered in collaboration with
+          </p>
+          <div className="mt-5 flex items-center justify-center gap-10 sm:gap-16">
+            <img
+              src={logoJBS}
+              alt="University of Cambridge Judge Business School"
+              className="h-[58px] sm:h-[68px] w-auto object-contain"
+              loading="lazy"
+            />
+            <div className="h-[58px] w-px bg-[#D8D4CA]" />
+            <img
+              src={logoElab}
+              alt="King's College E-Lab"
+              className="h-[46px] sm:h-[56px] w-auto object-contain"
+              loading="lazy"
+            />
+          </div>
+        </div>
+      </section>
 
       {/* Metadata Strip */}
       <section className="bg-[#F5F2EB] border-b border-[#E5E2DA] py-5">
