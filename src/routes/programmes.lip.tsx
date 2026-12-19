@@ -1,7 +1,7 @@
 import { buildMeta } from "@/lib/seo";
 import { createFileRoute } from "@tanstack/react-router";
+import { Footer } from "@/components/Footer";
 import { LIP_TABS, type LipTabId } from "@/components/lip/lipData";
-import { LipFooter, LipHeader } from "@/components/lip/LipShared";
 import { LearningView, OverviewView, WhoAttendsView } from "@/components/lip/LipPrimaryViews";
 import { DetailsView, FacultyView, RegistrationView } from "@/components/lip/LipSecondaryViews";
 
@@ -39,8 +39,6 @@ function LeadingInnovationProgrammePage() {
 
   return (
     <div className="min-h-screen flex flex-col bg-white text-[#1A221E] font-sans antialiased">
-      <LipHeader onSelectTab={handleSelectTab} />
-
       <main className="flex-1">
         {activeTab === "overview" && <OverviewView onSelectTab={handleSelectTab} />}
         {activeTab === "learning" && <LearningView onSelectTab={handleSelectTab} />}
@@ -50,7 +48,7 @@ function LeadingInnovationProgrammePage() {
         {activeTab === "registration" && <RegistrationView onSelectTab={handleSelectTab} />}
       </main>
 
-      <LipFooter isOverview={activeTab === "overview"} />
+      <Footer />
     </div>
   );
 }

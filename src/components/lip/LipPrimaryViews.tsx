@@ -1,6 +1,8 @@
 import { Link, useNavigate } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
-import { useRef, useState } from "react";
+import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight, Play, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import jaideepPrabhuImg from "@/assets/faculty-jaideep.jpg";
+import lipCohortCollageImg from "@/assets/lip/lip-cohort-collage.png";
 import {
   FIT_CRITERIA,
   FIVE_DAY_JOURNEY,
@@ -24,6 +26,17 @@ interface ViewProps {
  * View 1: Overview — matches the main Leading Innovation Programme landing layout.
  */
 export function OverviewView({ onSelectTab }: ViewProps) {
+  const [isVideoOpen, setIsVideoOpen] = useState(false);
+
+  useEffect(() => {
+    if (!isVideoOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setIsVideoOpen(false);
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [isVideoOpen]);
+
   return (
     <div>
       <LipHero
@@ -82,73 +95,205 @@ export function OverviewView({ onSelectTab }: ViewProps) {
       <LipSubNav activeTab="overview" onSelectTab={onSelectTab} />
 
       {/* Section: Frugal innovation. Global ambition. */}
-      <section className="bg-white py-12 sm:py-16">
+      <section className="bg-white py-14 sm:py-20">
         <div className="mx-auto max-w-[1180px] px-5 sm:px-8">
-          <h2 className="font-serif font-normal text-[1.9rem] sm:text-[2.3rem] leading-[1.15] text-[#1A221E] mb-8">
-            Frugal innovation. Global ambition.
-          </h2>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+            {/* Left Column */}
+            <div className="lg:col-span-6">
+              <div className="mb-4 flex items-center gap-2.5">
+                <span className="h-[2px] w-6 bg-[#095330]" aria-hidden="true" />
+                <span className="font-sans text-[11px] font-semibold uppercase tracking-[0.16em] text-[#095330]">
+                  Programme Perspective
+                </span>
+              </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-0 items-start">
-            <div className="lg:col-span-4 lg:pr-8">
-              <p className="text-[14px] font-semibold text-[#1A221E]">Professor Jaideep Prabhu</p>
-              <p className="mt-1 text-[13px] text-[#4A544E] leading-relaxed">
-                Programme Director
+              <h2 className="font-serif font-semibold text-[2.6rem] sm:text-[3.15rem] lg:text-[3.45rem] leading-[1.03] tracking-[-0.02em] text-[#111A15]">
+                Frugal innovation.
                 <br />
-                Professor of Marketing,
-                <br />
-                Cambridge Judge Business School
-              </p>
-            </div>
+                Global ambition.
+              </h2>
 
-            <div className="lg:col-span-8 lg:border-l lg:border-[#E5E2DA] lg:pl-10">
-              <blockquote className="font-serif font-normal text-[1.45rem] sm:text-[1.75rem] leading-[1.3] text-[#1A221E]">
-                “Frugality must move from being an afterthought or constraint to a design principle
-                that shapes innovation from day one.”
-              </blockquote>
-              <p className="mt-4 text-[12.5px] text-[#4A544E]">
-                <strong className="font-semibold text-[#1A221E]">Jaideep Prabhu</strong>,{" "}
-                <em>Cambridge Judge Business School, January 2026</em>
-              </p>
-              <p className="mt-5 text-[13.5px] leading-relaxed text-[#4A544E] max-w-2xl">
+              <div className="mt-7 sm:mt-8 grid grid-cols-1 sm:grid-cols-12 gap-5 sm:gap-0 items-start">
+                <div className="sm:col-span-4 sm:pr-5">
+                  <p className="font-sans text-[13px] font-semibold text-[#111A15] leading-snug">
+                    Professor Jaideep Prabhu
+                  </p>
+                  <p className="mt-2 font-sans text-[12px] text-[#566059] leading-[1.6]">
+                    Programme Director
+                    <br />
+                    Professor of Marketing
+                    <br />
+                    Cambridge Judge
+                    <br />
+                    Business School
+                  </p>
+                </div>
+
+                <div className="sm:col-span-8 sm:border-l sm:border-[#DEDAD0] sm:pl-6">
+                  <blockquote className="font-serif font-medium text-[1.24rem] sm:text-[1.34rem] leading-[1.36] tracking-[-0.005em] text-[#1A221E] text-balance">
+                    “Frugality must move from being an afterthought or constraint to a design
+                    principle that shapes innovation from day one.”
+                  </blockquote>
+                  <div className="mt-4 font-sans text-[12px] leading-[1.5] text-[#566059]">
+                    <p className="font-semibold text-[#1A221E]">Jaideep Prabhu</p>
+                    <p className="whitespace-nowrap">Cambridge Judge Business School</p>
+                    <p className="text-[#717B74]">January 2026</p>
+                  </div>
+                </div>
+              </div>
+
+              <p className="mt-7 sm:mt-8 font-sans text-[14px] sm:text-[14.5px] font-normal leading-[1.7] text-[#3F4842] max-w-[540px]">
                 For leaders building in complex markets, innovation is not simply about spending
                 more. It is about understanding what customers value, investing intelligently and
                 creating solutions that can scale.
               </p>
+
+              <div className="mt-8 sm:mt-9 flex flex-wrap items-center gap-6 sm:gap-8">
+                <button
+                  type="button"
+                  onClick={() => setIsVideoOpen(true)}
+                  className="group inline-flex items-center gap-3 rounded-[3px] bg-[#095330] hover:bg-[#074226] px-6 py-3.5 font-sans text-[13px] font-semibold tracking-[0.01em] text-white shadow-sm hover:shadow-md transition-all cursor-pointer"
+                >
+                  <span>Watch programme overview</span>
+                  <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => onSelectTab("registration")}
+                  className="font-sans text-[13px] font-semibold text-[#1A221E] border-b-[1.5px] border-[#095330] pb-1 hover:text-[#095330] transition-colors cursor-pointer"
+                >
+                  Register your interest
+                </button>
+              </div>
+            </div>
+
+            {/* Right Column: Video Card */}
+            <div className="lg:col-span-6">
+              <button
+                type="button"
+                onClick={() => setIsVideoOpen(true)}
+                aria-label="Watch programme overview video with Professor Jaideep Prabhu"
+                className="group relative block w-full aspect-[16/10] overflow-hidden rounded-[6px] bg-[#111714] text-left shadow-[0_20px_50px_-15px_rgba(11,70,41,0.25)] ring-1 ring-black/10 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#095330]"
+              >
+                <img
+                  src={jaideepPrabhuImg}
+                  alt="Professor Jaideep Prabhu, Programme Director, Leading Innovation Programme"
+                  className="h-full w-full object-cover object-[center_12%] transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-black/20" />
+
+                {/* Top Left Eyebrow Badge */}
+                <span className="absolute top-4 left-4 sm:top-5 sm:left-5 inline-flex items-center gap-1.5 rounded-[3px] bg-black/45 px-2.5 py-1 font-sans text-[10px] font-semibold uppercase tracking-[0.14em] text-white/95 backdrop-blur-sm">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#4CC366]" aria-hidden="true" />
+                  Programme Overview
+                </span>
+
+                {/* Centered Play Button */}
+                <div className="absolute inset-0 flex items-center justify-center">
+                  <span className="flex h-15 w-15 sm:h-[68px] sm:w-[68px] items-center justify-center rounded-full border border-white/80 bg-black/30 backdrop-blur-md shadow-lg transition-all duration-300 group-hover:scale-105 group-hover:bg-[#095330]/90 group-hover:border-white">
+                    <Play className="h-5 w-5 sm:h-6 sm:w-6 fill-white text-white ml-0.5" />
+                  </span>
+                </div>
+
+                {/* Bottom Left Label */}
+                <div className="absolute bottom-4 left-4 sm:bottom-5 sm:left-5 flex items-stretch gap-3">
+                  <span className="w-[3px] rounded-full bg-[#4CC366] shrink-0" aria-hidden="true" />
+                  <div className="font-sans text-white">
+                    <p className="text-[16px] sm:text-[17.5px] font-semibold tracking-[-0.01em] leading-tight">
+                      Professor Jaideep Prabhu
+                    </p>
+                    <p className="mt-1 text-[12px] leading-[1.4] text-white/85">
+                      Programme Director, Leading Innovation Programme
+                    </p>
+                  </div>
+                </div>
+
+                {/* Bottom Right Duration Badge */}
+                <span className="absolute bottom-4 right-4 sm:bottom-5 sm:right-5 rounded-[3px] bg-black/70 px-2 py-0.5 font-sans text-[11.5px] font-medium tracking-wider tabular-nums text-white backdrop-blur-sm">
+                  2:36
+                </span>
+              </button>
             </div>
           </div>
 
-          <div className="mt-12 border-t border-[#E5E2DA]" />
+          <div className="mt-14 sm:mt-16 border-t border-[#E5E2DA]" />
         </div>
       </section>
 
+      {/* Programme Overview Video Modal */}
+      {isVideoOpen && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Programme overview video"
+          onClick={() => setIsVideoOpen(false)}
+        >
+          <div
+            className="relative w-full max-w-4xl bg-black shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              type="button"
+              onClick={() => setIsVideoOpen(false)}
+              aria-label="Close video"
+              className="absolute -top-11 right-0 inline-flex items-center gap-1.5 text-[13px] font-medium text-white/90 hover:text-white cursor-pointer"
+            >
+              <span>Close</span>
+              <X className="h-5 w-5" />
+            </button>
+            <div className="aspect-video w-full overflow-hidden bg-black">
+              <video
+                src="/Globalindialeadershipprogramme.mp4"
+                poster={jaideepPrabhuImg}
+                controls
+                autoPlay
+                playsInline
+                className="h-full w-full object-cover"
+              />
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Section: Bring a business challenge */}
-      <section className="bg-white pb-14 sm:pb-16">
+      <section className="bg-white pb-16 sm:pb-20">
         <div className="mx-auto max-w-[1180px] px-5 sm:px-8">
-          <h2 className="font-serif font-normal text-[1.85rem] sm:text-[2.2rem] leading-[1.16] text-[#1A221E]">
+          <div className="mb-3 flex items-center gap-2.5">
+            <span className="h-[2px] w-6 bg-[#095330]" aria-hidden="true" />
+            <span className="font-sans text-[11px] font-semibold uppercase tracking-[0.16em] text-[#095330]">
+              Learning Outcomes
+            </span>
+          </div>
+          <h2 className="font-serif font-semibold text-[2rem] sm:text-[2.45rem] leading-[1.12] tracking-[-0.02em] text-[#111A15]">
             Bring a business challenge. Leave with a clearer way forward.
           </h2>
-          <p className="mt-2.5 text-[13.5px] text-[#4A544E]">
+          <p className="mt-3 font-sans text-[14px] sm:text-[14.5px] leading-[1.65] text-[#46504A] max-w-2xl">
             A proposed learning journey connecting global insight with the realities of your market.
           </p>
 
-          <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-0 border-t border-[#E5E2DA] pt-7">
+          <div className="mt-9 grid grid-cols-1 md:grid-cols-3 gap-7 md:gap-0 border-t border-[#E5E2DA] pt-8">
             {OVERVIEW_PILLARS.map((pillar, idx) => (
               <div
                 key={pillar.title}
                 className={`${
-                  idx > 0 ? "md:border-l md:border-[#E5E2DA] md:pl-7" : ""
-                } ${idx < OVERVIEW_PILLARS.length - 1 ? "md:pr-7" : ""}`}
+                  idx > 0 ? "md:border-l md:border-[#E5E2DA] md:pl-8" : ""
+                } ${idx < OVERVIEW_PILLARS.length - 1 ? "md:pr-8" : ""}`}
               >
-                <h3 className="text-[14px] font-semibold text-[#1A221E]">{pillar.title}</h3>
-                <p className="mt-2 text-[13px] leading-relaxed text-[#4A544E]">
+                <h3 className="font-sans text-[14.5px] font-semibold tracking-[-0.01em] text-[#111A15]">
+                  {pillar.title}
+                </h3>
+                <p className="mt-2.5 font-sans text-[13.5px] leading-[1.65] text-[#46504A]">
                   {pillar.description}
                 </p>
               </div>
             ))}
           </div>
 
-          <p className="mt-8 pt-6 border-t border-[#E5E2DA] text-[13px] text-[#4A544E]">
-            Proposed applied work: an innovation decision brief and a 90-day action plan.
+          <p className="mt-9 pt-6 border-t border-[#E5E2DA] font-sans text-[13px] font-medium text-[#3F4842]">
+            <span className="font-semibold text-[#111A15]">Proposed applied work:</span> an
+            innovation decision brief and a 90-day action plan.
           </p>
         </div>
       </section>
@@ -157,31 +302,37 @@ export function OverviewView({ onSelectTab }: ViewProps) {
       <section className="relative bg-[#F5F2EB] overflow-hidden">
         <div className="mx-auto max-w-[1180px] px-5 sm:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
-            <div className="lg:col-span-7 py-12 sm:py-16 lg:pr-12">
-              <h2 className="font-serif font-normal text-[1.9rem] sm:text-[2.25rem] leading-[1.16] text-[#1A221E]">
+            <div className="lg:col-span-7 py-14 sm:py-18 lg:pr-12">
+              <div className="mb-3 flex items-center gap-2.5">
+                <span className="h-[2px] w-6 bg-[#095330]" aria-hidden="true" />
+                <span className="font-sans text-[11px] font-semibold uppercase tracking-[0.16em] text-[#095330]">
+                  Participant Profile
+                </span>
+              </div>
+              <h2 className="font-serif font-semibold text-[2.05rem] sm:text-[2.45rem] leading-[1.12] tracking-[-0.02em] text-[#111A15]">
                 For leaders with decisions to make.
               </h2>
-              <p className="mt-3 text-[13.5px] leading-relaxed text-[#4A544E] max-w-xl">
+              <p className="mt-3.5 font-sans text-[14px] sm:text-[14.5px] leading-[1.65] text-[#46504A] max-w-xl">
                 CEOs, senior executives, established entrepreneurs and family-business leaders
                 responsible for growth, transformation and investment.
               </p>
 
-              <p className="mt-7 mb-4 text-[12px] font-semibold text-[#1A221E]">
+              <p className="mt-8 mb-4 font-sans text-[12px] font-semibold uppercase tracking-[0.1em] text-[#111A15]">
                 Built on GEL’s GILP experience
               </p>
 
               <GilpStatsGrid />
 
-              <p className="mt-6 text-[11px] italic text-[#5D6761]">
+              <p className="mt-6 font-sans text-[11.5px] italic text-[#5D6761]">
                 Historical participation across GEL’s 2026 cohorts, not the new programme.
               </p>
             </div>
 
-            <div className="lg:col-span-5 relative min-h-[260px] lg:min-h-full -mx-5 sm:-mx-8 lg:mx-0">
+            <div className="lg:col-span-5 flex items-center justify-center pb-12 lg:py-10 lg:pl-4">
               <img
-                src={LIP_IMAGES.cambridgeChapel}
-                alt="King's College Chapel, Cambridge"
-                className="h-full w-full object-cover"
+                src={lipCohortCollageImg}
+                alt="Senior leaders cohorts at Cambridge Judge Business School"
+                className="w-full max-w-[440px] h-auto object-contain drop-shadow-[0_14px_28px_rgba(17,26,21,0.12)]"
               />
             </div>
           </div>
@@ -189,23 +340,23 @@ export function OverviewView({ onSelectTab }: ViewProps) {
       </section>
 
       {/* Section: Testimonial */}
-      <section className="bg-white py-12 sm:py-16">
+      <section className="bg-white py-14 sm:py-20">
         <div className="mx-auto max-w-[1180px] px-5 sm:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-7 lg:pr-10">
-              <blockquote className="font-serif font-normal text-[1.55rem] sm:text-[1.9rem] leading-[1.28] text-[#1A221E]">
+              <blockquote className="font-serif font-medium text-[1.65rem] sm:text-[2.05rem] leading-[1.28] tracking-[-0.015em] text-[#111A15] text-balance">
                 “Frugal innovation came alive during the programme as a practical necessity, not
                 theory.”
               </blockquote>
-              <div className="mt-5 text-[13px] text-[#4A544E] space-y-0.5">
-                <p className="font-semibold text-[#1A221E]">Dr Aashish Chaudhry</p>
+              <div className="mt-6 border-l-[2px] border-[#095330] pl-4 font-sans text-[13px] text-[#4A544E] space-y-0.5">
+                <p className="font-semibold text-[#111A15]">Dr Aashish Chaudhry</p>
                 <p>Managing Director, Aakash Healthcare, India</p>
-                <p>GILP participant, 2026</p>
+                <p className="text-[#6B746E]">GILP participant, 2026</p>
               </div>
-              <div className="mt-6">
+              <div className="mt-7">
                 <Link
                   to="/gilp-stories"
-                  className="inline-flex items-center gap-2 text-[12.5px] font-medium text-[#1A221E] border-b border-[#1A221E] pb-1 hover:text-[#0B4629] hover:border-[#0B4629] transition-colors"
+                  className="inline-flex items-center gap-2 font-sans text-[13px] font-semibold text-[#111A15] border-b-[1.5px] border-[#095330] pb-1 hover:text-[#095330] transition-colors"
                 >
                   <span>Read previous participant stories</span>
                   <ArrowRight className="h-3.5 w-3.5" />
@@ -214,7 +365,7 @@ export function OverviewView({ onSelectTab }: ViewProps) {
             </div>
 
             <div className="lg:col-span-5">
-              <div className="aspect-[16/10] w-full overflow-hidden">
+              <div className="aspect-[16/10] w-full overflow-hidden rounded-[6px] shadow-[0_18px_40px_-15px_rgba(17,26,21,0.2)] ring-1 ring-black/5">
                 <img
                   src={LIP_IMAGES.windowRoom}
                   alt="Historic Cambridge college room"
@@ -227,17 +378,17 @@ export function OverviewView({ onSelectTab }: ViewProps) {
       </section>
 
       {/* Section: Dark Green Build what comes next + Inline Form */}
-      <section className="bg-[#0B4629] py-14 sm:py-16 text-white">
+      <section className="bg-[#0B4629] py-16 sm:py-20 text-white">
         <div className="mx-auto max-w-[1180px] px-5 sm:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
             <div className="lg:col-span-5 flex flex-col justify-between h-full">
               <div>
-                <h2 className="font-serif font-normal text-[2.3rem] sm:text-[2.75rem] leading-[1.08] text-white">
+                <h2 className="font-serif font-semibold text-[2.5rem] sm:text-[2.95rem] leading-[1.06] tracking-[-0.02em] text-white">
                   Build what
                   <br />
                   comes next.
                 </h2>
-                <p className="mt-4 text-[13.5px] leading-relaxed text-white/85 max-w-sm">
+                <p className="mt-4 font-sans text-[14px] leading-[1.68] text-white/85 max-w-sm">
                   Be first to receive confirmed dates, fees and application details for the Leading
                   Innovation Programme.
                 </p>
@@ -248,7 +399,7 @@ export function OverviewView({ onSelectTab }: ViewProps) {
                 <Link
                   to="/contact"
                   search={{ source: "Leading Innovation Programme" }}
-                  className="inline-flex items-center gap-2 text-[12.5px] font-medium text-white hover:text-white/80 transition-colors"
+                  className="inline-flex items-center gap-2 font-sans text-[13px] font-semibold text-white hover:text-white/80 transition-colors"
                 >
                   <span>Discuss your fit with GEL</span>
                   <ArrowRight className="h-3.5 w-3.5" />
@@ -312,7 +463,7 @@ export function LearningView({ onSelectTab }: ViewProps) {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
             <div className="lg:col-span-5">
               <div className="w-8 h-[2px] bg-[#0B4629] mb-4" />
-              <h2 className="font-serif font-normal text-[1.9rem] sm:text-[2.25rem] leading-[1.15] text-[#1A221E]">
+              <h2 className="font-serif font-semibold text-[1.95rem] sm:text-[2.35rem] leading-[1.12] tracking-[-0.02em] text-[#111A15]">
                 From global insight to real-world impact
               </h2>
               <p className="mt-4 text-[13.5px] leading-relaxed text-[#4A544E]">
@@ -349,7 +500,7 @@ export function LearningView({ onSelectTab }: ViewProps) {
       {/* Section: Six integrated themes */}
       <section className="bg-[#F5F2EB] py-12 sm:py-16 border-y border-[#E5E2DA]">
         <div className="mx-auto max-w-[1180px] px-5 sm:px-8">
-          <h2 className="font-serif font-normal text-[1.9rem] sm:text-[2.25rem] leading-[1.15] text-[#1A221E]">
+          <h2 className="font-serif font-semibold text-[1.95rem] sm:text-[2.35rem] leading-[1.12] tracking-[-0.02em] text-[#111A15]">
             Six integrated themes
           </h2>
           <p className="mt-2.5 text-[13.5px] text-[#4A544E] max-w-md">
@@ -365,7 +516,7 @@ export function LearningView({ onSelectTab }: ViewProps) {
                   idx > 0 ? "lg:border-l lg:border-[#D8D4CA] lg:pl-5" : ""
                 } ${idx < INTEGRATED_THEMES.length - 1 ? "lg:pr-5" : ""}`}
               >
-                <div className="font-serif font-normal text-[1.9rem] leading-none text-[#1A221E]">
+                <div className="font-serif font-semibold text-[1.95rem] leading-none tracking-[-0.015em] text-[#095330]">
                   {theme.number}
                 </div>
                 <h3 className="mt-3 text-[13px] font-semibold leading-snug text-[#1A221E]">
@@ -385,7 +536,7 @@ export function LearningView({ onSelectTab }: ViewProps) {
         <div className="mx-auto max-w-[1180px] px-5 sm:px-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
-              <h2 className="font-serif font-normal text-[1.9rem] sm:text-[2.25rem] leading-[1.15] text-[#1A221E]">
+              <h2 className="font-serif font-semibold text-[1.95rem] sm:text-[2.35rem] leading-[1.12] tracking-[-0.02em] text-[#111A15]">
                 A five-day immersive experience
               </h2>
               <p className="mt-2.5 text-[13.5px] text-[#4A544E] max-w-md">
@@ -467,7 +618,7 @@ export function LearningView({ onSelectTab }: ViewProps) {
             </div>
 
             <div className="lg:col-span-7">
-              <h2 className="font-serif font-normal text-[1.9rem] sm:text-[2.25rem] leading-[1.15] text-[#1A221E]">
+              <h2 className="font-serif font-semibold text-[1.95rem] sm:text-[2.35rem] leading-[1.12] tracking-[-0.02em] text-[#111A15]">
                 How you will learn
               </h2>
               <p className="mt-2 text-[13.5px] text-[#4A544E]">
@@ -500,7 +651,7 @@ export function LearningView({ onSelectTab }: ViewProps) {
         <div className="mx-auto max-w-[1180px] px-5 sm:px-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
             <div>
-              <h2 className="font-serif font-normal text-[1.9rem] sm:text-[2.25rem] leading-[1.15] text-[#1A221E]">
+              <h2 className="font-serif font-semibold text-[1.95rem] sm:text-[2.35rem] leading-[1.12] tracking-[-0.02em] text-[#111A15]">
                 Faculty and expert contributors
               </h2>
               <p className="mt-2 text-[13.5px] text-[#4A544E] max-w-xl">
@@ -586,7 +737,7 @@ export function LearningView({ onSelectTab }: ViewProps) {
 
         <div className="relative z-10 mx-auto max-w-[1180px] px-5 sm:px-8 py-14 sm:py-16">
           <div className="max-w-md">
-            <h2 className="font-serif font-normal text-[2rem] sm:text-[2.35rem] leading-[1.12] text-white">
+            <h2 className="font-serif font-semibold text-[2.1rem] sm:text-[2.5rem] leading-[1.08] tracking-[-0.02em] text-white">
               Bring your perspective.
               <br />
               Leave with a plan.
@@ -641,7 +792,7 @@ export function WhoAttendsView({ onSelectTab }: ViewProps) {
       {/* Section: For leaders with decisions to make. */}
       <section className="bg-white py-12 sm:py-16">
         <div className="mx-auto max-w-[1180px] px-5 sm:px-8">
-          <h2 className="font-serif font-normal text-[1.9rem] sm:text-[2.25rem] leading-[1.15] text-[#1A221E]">
+          <h2 className="font-serif font-semibold text-[1.95rem] sm:text-[2.35rem] leading-[1.12] tracking-[-0.02em] text-[#111A15]">
             For leaders with decisions to make.
           </h2>
           <p className="mt-3 text-[13.5px] leading-relaxed text-[#4A544E] max-w-3xl">
@@ -674,7 +825,7 @@ export function WhoAttendsView({ onSelectTab }: ViewProps) {
       {/* Section: What they have in common. */}
       <section className="bg-[#F5F2EB] py-12 sm:py-16 border-y border-[#E5E2DA]">
         <div className="mx-auto max-w-[1180px] px-5 sm:px-8">
-          <h2 className="font-serif font-normal text-[1.9rem] sm:text-[2.25rem] leading-[1.15] text-[#1A221E]">
+          <h2 className="font-serif font-semibold text-[1.95rem] sm:text-[2.35rem] leading-[1.12] tracking-[-0.02em] text-[#111A15]">
             What they have in common.
           </h2>
           <p className="mt-2.5 text-[13.5px] text-[#4A544E]">
@@ -707,7 +858,7 @@ export function WhoAttendsView({ onSelectTab }: ViewProps) {
         <div className="mx-auto max-w-[1180px] px-5 sm:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-6">
-              <h2 className="font-serif font-normal text-[1.9rem] sm:text-[2.25rem] leading-[1.15] text-[#1A221E]">
+              <h2 className="font-serif font-semibold text-[1.95rem] sm:text-[2.35rem] leading-[1.12] tracking-[-0.02em] text-[#111A15]">
                 A carefully curated peer group.
               </h2>
               <p className="mt-3 text-[13.5px] leading-relaxed text-[#4A544E]">
@@ -756,7 +907,7 @@ export function WhoAttendsView({ onSelectTab }: ViewProps) {
             </div>
 
             <div className="lg:col-span-8 lg:pl-6">
-              <blockquote className="font-serif font-normal text-[1.4rem] sm:text-[1.65rem] leading-[1.32] text-[#1A221E]">
+              <blockquote className="font-serif font-medium text-[1.45rem] sm:text-[1.72rem] leading-[1.32] tracking-[-0.01em] text-[#111A15] text-balance">
                 “One of the richest parts of the experience was learning from leaders facing very
                 different realities, but asking many of the same strategic questions.”
               </blockquote>
@@ -773,7 +924,7 @@ export function WhoAttendsView({ onSelectTab }: ViewProps) {
       {/* Section: Is this programme right for you? */}
       <section className="bg-white py-12 sm:py-16">
         <div className="mx-auto max-w-[1180px] px-5 sm:px-8">
-          <h2 className="font-serif font-normal text-[1.9rem] sm:text-[2.25rem] leading-[1.15] text-[#1A221E]">
+          <h2 className="font-serif font-semibold text-[1.95rem] sm:text-[2.35rem] leading-[1.12] tracking-[-0.02em] text-[#111A15]">
             Is this programme right for you?
           </h2>
           <p className="mt-2.5 text-[13.5px] text-[#4A544E]">
@@ -805,7 +956,7 @@ export function WhoAttendsView({ onSelectTab }: ViewProps) {
         <div className="mx-auto max-w-[1180px] px-5 sm:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-6">
-              <h2 className="font-serif font-normal text-[2.2rem] sm:text-[2.6rem] leading-[1.08] text-white">
+              <h2 className="font-serif font-semibold text-[2.35rem] sm:text-[2.75rem] leading-[1.06] tracking-[-0.02em] text-white">
                 Join a cohort that will challenge your thinking.
               </h2>
               <p className="mt-4 font-serif italic text-[1.1rem] sm:text-[1.18rem] leading-snug text-white/85 max-w-md">

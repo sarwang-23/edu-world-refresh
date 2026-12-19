@@ -2,7 +2,8 @@ import { Link, useLocation } from "@tanstack/react-router";
 import { getSourceLabel } from "../utils/sourceLabel";
 import { ArrowUpRight, ChevronDown, ChevronRight, Menu, X } from "lucide-react";
 import { useState } from "react";
-import logoImg from "../assets/Logo png.png";
+import gelLogoNav from "../assets/gel-logo-nav.png";
+import cambridgeJbsNav from "../assets/cambridge-jbs-nav.png";
 
 export function Nav() {
   const location = useLocation();
@@ -13,16 +14,34 @@ export function Nav() {
 
   return (
     <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md shadow-sm">
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-3">
-        <Link to="/" className="flex items-center gap-2">
-          <img
-            src={logoImg}
-            alt="Global Education Lab"
-            className="h-16 md:h-20 w-auto object-contain mix-blend-multiply drop-shadow-sm"
-            loading="lazy"
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 h-[74px] sm:h-[86px] xl:h-[96px]">
+        <div className="flex items-center shrink-0">
+          <Link to="/" className="flex items-center gap-2.5 sm:gap-3.5 xl:gap-4 shrink-0">
+            <img
+              src={gelLogoNav}
+              alt="Global Education Lab"
+              className="h-[34px] sm:h-[46px] xl:h-[56px] w-auto object-contain"
+            />
+            <span
+              className="h-[26px] sm:h-[34px] xl:h-[40px] w-[2px] bg-[#0D5A2E] shrink-0"
+              aria-hidden="true"
+            />
+            <span className="flex flex-col text-[11px] sm:text-[14.5px] xl:text-[16.5px] font-bold leading-[1.06] tracking-[-0.015em] text-[#0D5A2E] whitespace-nowrap">
+              <span>Executive</span>
+              <span>Education</span>
+            </span>
+          </Link>
+          <span
+            className="mx-2.5 sm:mx-5 xl:mx-7 h-[32px] sm:h-[44px] xl:h-[52px] w-px bg-[#DADAD8] shrink-0"
+            aria-hidden="true"
           />
-        </Link>
-        <nav className="hidden items-center gap-6 lg:gap-9 xl:flex">
+          <img
+            src={cambridgeJbsNav}
+            alt="University of Cambridge Judge Business School"
+            className="h-[26px] sm:h-[40px] xl:h-[52px] w-auto object-contain shrink-0"
+          />
+        </div>
+        <nav className="hidden items-center gap-6 xl:gap-8 2xl:gap-9 xl:flex whitespace-nowrap">
           <Link
             to="/"
             className={`text-[15px] font-medium tracking-[0.01em] transition-colors hover:text-forest ${
@@ -296,13 +315,13 @@ export function Nav() {
       {/* Mobile Menu Backdrop */}
       {isMobileMenuOpen && (
         <div
-          className="fixed inset-0 top-[88px] bg-forest-deep/20 backdrop-blur-sm xl:hidden z-40"
+          className="fixed inset-0 top-[74px] sm:top-[86px] bg-forest-deep/20 backdrop-blur-sm xl:hidden z-40"
           onClick={() => setIsMobileMenuOpen(false)}
         />
       )}
       {/* Mobile Menu Overlay */}
       {isMobileMenuOpen && (
-        <div className="absolute top-[100%] left-0 w-full bg-white border-b border-forest/10 shadow-2xl xl:hidden overflow-y-auto max-h-[calc(100vh-88px)] z-50">
+        <div className="absolute top-[100%] left-0 w-full bg-white border-b border-forest/10 shadow-2xl xl:hidden overflow-y-auto max-h-[calc(100vh-74px)] sm:max-h-[calc(100vh-86px)] z-50">
           <div className="flex flex-col p-4 gap-1">
             <Link
               onClick={() => setIsMobileMenuOpen(false)}

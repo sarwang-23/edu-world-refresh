@@ -53,7 +53,7 @@ export function FacultyView({ onSelectTab }: ViewProps) {
       {/* Section: Led by Professor Jaideep Prabhu */}
       <section className="bg-white py-12 sm:py-16">
         <div className="mx-auto max-w-[1180px] px-5 sm:px-8">
-          <h2 className="font-serif font-normal text-[1.9rem] sm:text-[2.25rem] leading-[1.15] text-[#1A221E] mb-8">
+          <h2 className="font-serif font-semibold text-[1.95rem] sm:text-[2.35rem] leading-[1.12] tracking-[-0.02em] text-[#111A15] mb-8">
             Led by Professor Jaideep Prabhu
           </h2>
 
@@ -86,7 +86,7 @@ export function FacultyView({ onSelectTab }: ViewProps) {
             </div>
 
             <div className="lg:col-span-6 lg:border-l lg:border-[#E5E2DA] lg:pl-10">
-              <blockquote className="font-serif font-normal text-[1.45rem] sm:text-[1.75rem] leading-[1.3] text-[#1A221E]">
+              <blockquote className="font-serif font-medium text-[1.5rem] sm:text-[1.8rem] leading-[1.3] tracking-[-0.01em] text-[#111A15] text-balance">
                 “Frugality <em className="italic">must</em> move from being an afterthought or
                 constraint to a design principle that shapes innovation from day one.”
               </blockquote>
@@ -105,7 +105,7 @@ export function FacultyView({ onSelectTab }: ViewProps) {
       {/* Section: Global ideas. Decisions grounded in your market. */}
       <section className="bg-[#F5F2EB] py-12 sm:py-16 border-y border-[#E5E2DA]">
         <div className="mx-auto max-w-[1180px] px-5 sm:px-8">
-          <h2 className="font-serif font-normal text-[1.9rem] sm:text-[2.25rem] leading-[1.15] text-[#1A221E]">
+          <h2 className="font-serif font-semibold text-[1.95rem] sm:text-[2.35rem] leading-[1.12] tracking-[-0.02em] text-[#111A15]">
             Global ideas. Decisions grounded in your market.
           </h2>
           <p className="mt-3 text-[13.5px] leading-relaxed text-[#4A544E] max-w-3xl">
@@ -134,7 +134,7 @@ export function FacultyView({ onSelectTab }: ViewProps) {
       {/* Section: Building on GEL's teaching experience */}
       <section className="bg-white py-12 sm:py-16">
         <div className="mx-auto max-w-[1180px] px-5 sm:px-8">
-          <h2 className="font-serif font-normal text-[1.9rem] sm:text-[2.25rem] leading-[1.15] text-[#1A221E]">
+          <h2 className="font-serif font-semibold text-[1.95rem] sm:text-[2.35rem] leading-[1.12] tracking-[-0.02em] text-[#111A15]">
             Building on GEL’s teaching experience
           </h2>
           <p className="mt-2.5 text-[13.5px] text-[#4A544E]">
@@ -276,7 +276,7 @@ export function DetailsView({ onSelectTab }: ViewProps) {
       {/* Section: Plan your next step. */}
       <section className="bg-white py-12 sm:py-16">
         <div className="mx-auto max-w-[1180px] px-5 sm:px-8">
-          <h2 className="font-serif font-normal text-[1.9rem] sm:text-[2.25rem] leading-[1.15] text-[#1A221E]">
+          <h2 className="font-serif font-semibold text-[1.95rem] sm:text-[2.35rem] leading-[1.12] tracking-[-0.02em] text-[#111A15]">
             Plan your next step.
           </h2>
           <p className="mt-3 text-[13.5px] leading-relaxed text-[#4A544E] max-w-2xl">
@@ -305,13 +305,13 @@ export function DetailsView({ onSelectTab }: ViewProps) {
       {/* Section: A proposed five-day learning journey. */}
       <section className="bg-[#F5F2EB] py-12 sm:py-16 border-y border-[#E5E2DA]">
         <div className="mx-auto max-w-[1180px] px-5 sm:px-8">
-          <h2 className="font-serif font-normal text-[1.9rem] sm:text-[2.25rem] leading-[1.15] text-[#1A221E]">
+          <h2 className="font-serif font-semibold text-[1.95rem] sm:text-[2.35rem] leading-[1.12] tracking-[-0.02em] text-[#111A15]">
             A proposed five-day learning journey.
           </h2>
 
           <div className="mt-7 grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-0">
             <div className="md:pr-10">
-              <div className="font-serif font-normal text-[2.8rem] sm:text-[3.2rem] leading-none text-[#1A221E]">
+              <div className="font-serif font-semibold text-[2.95rem] sm:text-[3.35rem] leading-none tracking-[-0.02em] text-[#095330]">
                 3 days
               </div>
               <h3 className="mt-3 text-[14px] font-semibold text-[#1A221E]">Academic learning</h3>
@@ -322,7 +322,7 @@ export function DetailsView({ onSelectTab }: ViewProps) {
             </div>
 
             <div className="md:border-l md:border-[#D8D4CA] md:pl-10">
-              <div className="font-serif font-normal text-[2.8rem] sm:text-[3.2rem] leading-none text-[#1A221E]">
+              <div className="font-serif font-semibold text-[2.95rem] sm:text-[3.35rem] leading-none tracking-[-0.02em] text-[#095330]">
                 2 days
               </div>
               <h3 className="mt-3 text-[14px] font-semibold text-[#1A221E]">
@@ -345,7 +345,7 @@ export function DetailsView({ onSelectTab }: ViewProps) {
       {/* Section: Planning your participation */}
       <section className="bg-white py-12 sm:py-16">
         <div className="mx-auto max-w-[1180px] px-5 sm:px-8">
-          <h2 className="font-serif font-normal text-[1.9rem] sm:text-[2.25rem] leading-[1.15] text-[#1A221E]">
+          <h2 className="font-serif font-semibold text-[1.95rem] sm:text-[2.35rem] leading-[1.12] tracking-[-0.02em] text-[#111A15]">
             Planning your participation
           </h2>
 
@@ -366,7 +366,7 @@ export function DetailsView({ onSelectTab }: ViewProps) {
           </div>
 
           <div className="mt-10 pt-2">
-            <h3 className="font-serif font-normal text-[1.55rem] sm:text-[1.8rem] text-[#1A221E]">
+            <h3 className="font-serif font-semibold text-[1.6rem] sm:text-[1.85rem] tracking-[-0.015em] text-[#111A15]">
               A clear business case for your time.
             </h3>
             <p className="mt-2 text-[12.5px] italic text-[#4A544E]">
@@ -455,7 +455,7 @@ export function RegistrationView({ onSelectTab }: ViewProps) {
       {/* Section: Build what comes next. */}
       <section className="bg-white py-12 sm:py-16">
         <div className="mx-auto max-w-[1180px] px-5 sm:px-8">
-          <h2 className="font-serif font-normal text-[2rem] sm:text-[2.45rem] leading-[1.12] text-[#1A221E]">
+          <h2 className="font-serif font-semibold text-[2.1rem] sm:text-[2.55rem] leading-[1.1] tracking-[-0.02em] text-[#111A15]">
             Build what comes next.
           </h2>
           <p className="mt-3 text-[13.5px] leading-relaxed text-[#4A544E] max-w-2xl">
@@ -466,7 +466,7 @@ export function RegistrationView({ onSelectTab }: ViewProps) {
           <div className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-0 items-start">
             {/* Left column: What happens next */}
             <div className="lg:col-span-5 lg:pr-10 space-y-6">
-              <h3 className="font-serif font-normal text-[1.55rem] text-[#1A221E]">
+              <h3 className="font-serif font-semibold text-[1.6rem] tracking-[-0.015em] text-[#111A15]">
                 What happens next
               </h3>
 
@@ -520,7 +520,7 @@ export function RegistrationView({ onSelectTab }: ViewProps) {
 
             {/* Right column: Tell us about yourself */}
             <div className="lg:col-span-7 lg:border-l lg:border-[#E5E2DA] lg:pl-10">
-              <h3 className="font-serif font-normal text-[1.55rem] text-[#1A221E]">
+              <h3 className="font-serif font-semibold text-[1.6rem] tracking-[-0.015em] text-[#111A15]">
                 Tell us about yourself
               </h3>
               <p className="mt-1 text-[11.5px] text-[#5D6761]">Required fields are marked *</p>
@@ -695,7 +695,7 @@ export function RegistrationView({ onSelectTab }: ViewProps) {
       {/* Section: Built on GEL's executive education experience */}
       <section className="bg-[#F5F2EB] py-12 sm:py-14 border-t border-[#E5E2DA]">
         <div className="mx-auto max-w-[1180px] px-5 sm:px-8">
-          <h2 className="font-serif font-normal text-[1.75rem] sm:text-[2.1rem] leading-[1.15] text-[#1A221E] mb-7">
+          <h2 className="font-serif font-semibold text-[1.85rem] sm:text-[2.2rem] leading-[1.12] tracking-[-0.02em] text-[#111A15] mb-7">
             Built on GEL’s executive education experience
           </h2>
 
@@ -711,7 +711,7 @@ export function RegistrationView({ onSelectTab }: ViewProps) {
       {/* Bottom Dark Green Banner */}
       <section className="bg-[#0B4629] text-white py-9 sm:py-10">
         <div className="mx-auto max-w-[1180px] px-5 sm:px-8">
-          <h2 className="font-serif font-normal text-[1.5rem] sm:text-[1.9rem] leading-[1.2] text-white">
+          <h2 className="font-serif font-semibold text-[1.6rem] sm:text-[2rem] leading-[1.18] tracking-[-0.015em] text-white">
             Global ambition. A more purposeful approach to innovation.
           </h2>
           <p className="mt-3 text-[10.5px] font-semibold uppercase tracking-[0.14em] text-white/80">

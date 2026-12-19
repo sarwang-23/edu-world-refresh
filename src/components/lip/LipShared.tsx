@@ -209,11 +209,11 @@ export function LipHero({
             </p>
           )}
 
-          <h1 className="font-serif font-normal text-[2.45rem] sm:text-[3rem] lg:text-[3.35rem] leading-[1.05] tracking-[-0.01em] text-white">
+          <h1 className="font-serif font-semibold text-[2.6rem] sm:text-[3.15rem] lg:text-[3.55rem] leading-[1.03] tracking-[-0.02em] text-white">
             {title}
           </h1>
 
-          <p className="mt-4 font-serif italic text-[1.15rem] sm:text-[1.25rem] leading-[1.35] text-white/90">
+          <p className="mt-4 font-serif italic font-medium text-[1.18rem] sm:text-[1.28rem] leading-[1.35] text-white/90">
             {subtitle}
           </p>
 
@@ -286,7 +286,7 @@ export function GilpStatsGrid() {
             index > 0 ? "sm:border-l sm:border-[#D8D4CA] sm:pl-7" : ""
           } ${index < GILP_STATS.length - 1 ? "sm:pr-7" : ""}`}
         >
-          <div className="font-serif font-normal text-[2.45rem] sm:text-[2.75rem] leading-none text-[#1A221E]">
+          <div className="font-serif font-semibold text-[2.6rem] sm:text-[2.9rem] leading-none tracking-[-0.02em] text-[#111A15]">
             {stat.value}
           </div>
           <div className="mt-2 text-[13px] text-[#4A544E]">{stat.label}</div>
@@ -487,7 +487,7 @@ export function LipBottomCtaBand({ heading, subtitle, onRegister }: LipBottomCta
     <section className="bg-[#0B4629] text-white py-11 sm:py-14">
       <div className="mx-auto max-w-[1180px] px-5 sm:px-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div className="max-w-lg">
-          <h2 className="font-serif font-normal text-[1.9rem] sm:text-[2.25rem] leading-[1.12] text-white">
+          <h2 className="font-serif font-semibold text-[2rem] sm:text-[2.35rem] leading-[1.1] tracking-[-0.02em] text-white">
             {heading}
           </h2>
           <p className="mt-3 font-serif italic text-[1.05rem] sm:text-[1.12rem] text-white/85 leading-snug">
