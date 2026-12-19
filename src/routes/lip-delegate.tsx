@@ -3,13 +3,13 @@ import { createFileRoute } from "@tanstack/react-router";
 import { ArrowUpRight, Sparkles, Camera, FileText, ChevronDown } from "lucide-react";
 import { useState, useRef } from "react";
 import { COUNTRY_CODES } from "@/data/countryCodes";
-import gilpBannerImg from "@/assets/gilp-delegate-banner.jpg"; // TODO: paste your deployed Apps Script Web App URL here (must end in /exec)
+// TODO: paste your deployed Apps Script Web App URL here (must end in /exec)
 const APPS_SCRIPT_URL =
   "https://script.google.com/macros/s/AKfycbwOvfz0SOEgLYNf26E2Sz8B4DPvxyNEU0LQwZbvmLl2gmIcDHE46LnA6nZMv2PQ8qxV/exec";
 
-// Fires a form submission to the GILP Apps Script backend.
+// Fires a form submission to the LIP Apps Script backend.
 // Uses no-cors + urlencoded body so it works without any CORS setup on the Apps Script side.
-async function submitToGILP(formType: string, data: Record<string, string>) {
+async function submitToLIP(formType: string, data: Record<string, string>) {
   const body = new URLSearchParams({ formType, ...data });
   await fetch(APPS_SCRIPT_URL, {
     method: "POST",
@@ -37,9 +37,9 @@ function fileToBase64(file: File): Promise<{ base64: string; mimeType: string }>
 
 type UploadedFile = { name: string; base64: string; mimeType: string };
 
-export const Route = createFileRoute("/gilp-delegate")({
-  component: GilpDelegatePage,
-  head: () => buildMeta("/gilp-delegate"),
+export const Route = createFileRoute("/lip-delegate")({
+  component: LipDelegatePage,
+  head: () => buildMeta("/lip-delegate"),
 });
 
 function UploadField({
@@ -142,7 +142,7 @@ function UploadField({
   );
 }
 
-function GilpDelegatePage() {
+function LipDelegatePage() {
   const [step, setStep] = useState(1);
   const [form, setForm] = useState({
     title: "Mr",
@@ -195,7 +195,7 @@ function GilpDelegatePage() {
       });
 
       // Run in background because Apps Script takes minutes to generate PDFs and send emails
-      submitToGILP("delegate", {
+      submitToLIP("delegate", {
         fullName: `${form.title} ${form.firstName} ${form.lastName}`.trim(),
         firstName: form.firstName,
         lastName: form.lastName,
@@ -231,20 +231,12 @@ function GilpDelegatePage() {
     {
       num: "04",
       title: "PRE READING & ORIENTATION",
-      desc: (
-        <>
-          All material will be shared with you by 31<sup>st</sup> August 2026
-        </>
-      ),
+      desc: "All material will be shared with you ahead of the programme",
     },
     {
       num: "05",
       title: "CAMBRIDGE ARRIVAL",
-      desc: (
-        <>
-          You arrive at Cambridge on 13<sup>th</sup> September 2026
-        </>
-      ),
+      desc: "You arrive at Cambridge for the start of the programme",
     },
   ];
 
@@ -258,21 +250,13 @@ function GilpDelegatePage() {
       <section className="min-h-screen flex flex-col lg:flex-row">
         {/* ─── LEFT PANEL ─── */}
         <div className="relative lg:w-[45%] lg:sticky lg:top-0 lg:h-screen bg-forest-deep overflow-y-auto [&::-webkit-scrollbar]:hidden">
-          {/* BG image */}
-          <img
-            src="https://static.wixstatic.com/media/bf78a9_f7d441ce1b8844f5937f3f3b085080b4~mv2.jpg"
-            alt=""
-            aria-hidden
-            className="absolute inset-0 w-full h-full object-cover opacity-20 mix-blend-luminosity scale-105 pointer-events-none"
-            loading="lazy"
-          />
           <div className="absolute inset-0 bg-gradient-to-br from-forest-deep/98 via-forest-deep/85 to-forest-deep/95 pointer-events-none" />
           <div className="absolute top-0 right-0 w-px h-full bg-gradient-to-b from-transparent via-gold/30 to-transparent pointer-events-none" />
 
           <div className="relative z-10 px-10 md:px-12 pt-10 pb-12 flex flex-col min-h-full">
             {/* ── Heading ── */}
             <h1 className="text-[2.4rem] font-bold text-white leading-[1.1] tracking-tight mb-6">
-              GILP –<br />
+              LIP –<br />
               <em className="text-gold not-italic font-serif italic font-normal">Delegate Page.</em>
             </h1>
 
@@ -336,18 +320,8 @@ function GilpDelegatePage() {
 
         {/* ─── RIGHT PANEL — Form ─── */}
         <div className="lg:w-[55%] bg-white overflow-y-auto">
-          <div className="flex min-h-full items-start justify-center px-8 md:px-14 lg:px-20 pt-6 pb-16">
+          <div className="flex min-h-full items-start justify-center px-8 md:px-14 lg:px-20 pt-10 pb-16">
             <div className="w-full max-w-[560px]">
-              {/* ── GILP Banner Image at top ── */}
-              <div className="mb-6 w-full rounded-2xl overflow-hidden shadow-[0_4px_32px_rgba(10,48,29,0.12)] border border-forest/8 ring-1 ring-forest/5">
-                <img
-                  src={gilpBannerImg}
-                  alt="Global India Leadership Programme"
-                  className="w-full h-auto block"
-                  loading="lazy"
-                />
-              </div>
-
               {/* ── Form heading ── */}
               <div className="mb-8">
                 <span className="inline-flex items-center gap-2 text-[15px] font-bold tracking-[0.22em] text-gold uppercase mb-4">

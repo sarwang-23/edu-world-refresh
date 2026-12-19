@@ -119,11 +119,11 @@ export const seoConfig: Record<string, SeoEntry> = {
     image: "/images/america-forward-seo.jpg",
     indexable: true,
   },
-  "/gilp-delegate": {
-    title: "GILP Delegate Portal | Global Education Lab",
-    socialTitle: "Global India Leadership Programme Delegate Portal",
+  "/lip-delegate": {
+    title: "LIP Delegate Portal | Global Education Lab",
+    socialTitle: "Leading Innovation Programme Delegate Portal",
     description:
-      "Exclusive schedules, lecture materials, speaker bios, and networking resources for Global India Leadership Programme delegates at Cambridge.",
+      "Exclusive schedules, lecture materials, speaker bios, and networking resources for Leading Innovation Programme delegates at Cambridge.",
     image: "/gilp-banner.png",
     indexable: true,
   },

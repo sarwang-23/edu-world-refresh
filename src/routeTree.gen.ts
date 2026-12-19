@@ -19,12 +19,12 @@ import { Route as BusinessLeadersRouteImport } from './routes/business-leaders'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as EntrepreneurshipRouteImport } from './routes/entrepreneurship'
 import { Route as GalleryRouteImport } from './routes/gallery'
-import { Route as GilpDelegateRouteImport } from './routes/gilp-delegate'
 import { Route as GilpStoriesRouteImport } from './routes/gilp-stories'
 import { Route as GlobalVenturesRouteImport } from './routes/global-ventures'
 import { Route as GspRouteImport } from './routes/gsp'
 import { Route as IndialeadershipRouteImport } from './routes/indialeadership'
 import { Route as InsightsRouteImport } from './routes/insights'
+import { Route as LipDelegateRouteImport } from './routes/lip-delegate'
 import { Route as OurImpactRouteImport } from './routes/our-impact'
 import { Route as PartnerWithGelRouteImport } from './routes/partner-with-gel'
 import { Route as PastProgrammesRouteImport } from './routes/past-programmes'
@@ -113,11 +113,6 @@ const GalleryRoute = GalleryRouteImport.update({
   path: '/gallery',
   getParentRoute: () => rootRouteImport,
 } as any)
-const GilpDelegateRoute = GilpDelegateRouteImport.update({
-  id: '/gilp-delegate',
-  path: '/gilp-delegate',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const GilpStoriesRoute = GilpStoriesRouteImport.update({
   id: '/gilp-stories',
   path: '/gilp-stories',
@@ -141,6 +136,11 @@ const IndialeadershipRoute = IndialeadershipRouteImport.update({
 const InsightsRoute = InsightsRouteImport.update({
   id: '/insights',
   path: '/insights',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LipDelegateRoute = LipDelegateRouteImport.update({
+  id: '/lip-delegate',
+  path: '/lip-delegate',
   getParentRoute: () => rootRouteImport,
 } as any)
 const OurImpactRoute = OurImpactRouteImport.update({
@@ -347,12 +347,12 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/entrepreneurship': typeof EntrepreneurshipRoute
   '/gallery': typeof GalleryRoute
-  '/gilp-delegate': typeof GilpDelegateRoute
   '/gilp-stories': typeof GilpStoriesRoute
   '/global-ventures': typeof GlobalVenturesRoute
   '/gsp': typeof GspRoute
   '/indialeadership': typeof IndialeadershipRoute
   '/insights': typeof InsightsRoute
+  '/lip-delegate': typeof LipDelegateRoute
   '/our-impact': typeof OurImpactRoute
   '/partner-with-gel': typeof PartnerWithGelRoute
   '/past-programmes': typeof PastProgrammesRoute
@@ -401,12 +401,12 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/entrepreneurship': typeof EntrepreneurshipRoute
   '/gallery': typeof GalleryRoute
-  '/gilp-delegate': typeof GilpDelegateRoute
   '/gilp-stories': typeof GilpStoriesRoute
   '/global-ventures': typeof GlobalVenturesRoute
   '/gsp': typeof GspRoute
   '/indialeadership': typeof IndialeadershipRoute
   '/insights': typeof InsightsRoute
+  '/lip-delegate': typeof LipDelegateRoute
   '/our-impact': typeof OurImpactRoute
   '/partner-with-gel': typeof PartnerWithGelRoute
   '/past-programmes': typeof PastProgrammesRoute
@@ -456,12 +456,12 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/entrepreneurship': typeof EntrepreneurshipRoute
   '/gallery': typeof GalleryRoute
-  '/gilp-delegate': typeof GilpDelegateRoute
   '/gilp-stories': typeof GilpStoriesRoute
   '/global-ventures': typeof GlobalVenturesRoute
   '/gsp': typeof GspRoute
   '/indialeadership': typeof IndialeadershipRoute
   '/insights': typeof InsightsRoute
+  '/lip-delegate': typeof LipDelegateRoute
   '/our-impact': typeof OurImpactRoute
   '/partner-with-gel': typeof PartnerWithGelRoute
   '/past-programmes': typeof PastProgrammesRoute
@@ -513,12 +513,12 @@ export interface FileRouteTypes {
     | '/contact'
     | '/entrepreneurship'
     | '/gallery'
-    | '/gilp-delegate'
     | '/gilp-stories'
     | '/global-ventures'
     | '/gsp'
     | '/indialeadership'
     | '/insights'
+    | '/lip-delegate'
     | '/our-impact'
     | '/partner-with-gel'
     | '/past-programmes'
@@ -567,12 +567,12 @@ export interface FileRouteTypes {
     | '/contact'
     | '/entrepreneurship'
     | '/gallery'
-    | '/gilp-delegate'
     | '/gilp-stories'
     | '/global-ventures'
     | '/gsp'
     | '/indialeadership'
     | '/insights'
+    | '/lip-delegate'
     | '/our-impact'
     | '/partner-with-gel'
     | '/past-programmes'
@@ -621,12 +621,12 @@ export interface FileRouteTypes {
     | '/contact'
     | '/entrepreneurship'
     | '/gallery'
-    | '/gilp-delegate'
     | '/gilp-stories'
     | '/global-ventures'
     | '/gsp'
     | '/indialeadership'
     | '/insights'
+    | '/lip-delegate'
     | '/our-impact'
     | '/partner-with-gel'
     | '/past-programmes'
@@ -677,12 +677,12 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   EntrepreneurshipRoute: typeof EntrepreneurshipRoute
   GalleryRoute: typeof GalleryRoute
-  GilpDelegateRoute: typeof GilpDelegateRoute
   GilpStoriesRoute: typeof GilpStoriesRoute
   GlobalVenturesRoute: typeof GlobalVenturesRoute
   GspRoute: typeof GspRoute
   IndialeadershipRoute: typeof IndialeadershipRoute
   InsightsRoute: typeof InsightsRoute
+  LipDelegateRoute: typeof LipDelegateRoute
   OurImpactRoute: typeof OurImpactRoute
   PartnerWithGelRoute: typeof PartnerWithGelRoute
   PastProgrammesRoute: typeof PastProgrammesRoute
@@ -778,13 +778,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GalleryRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/gilp-delegate': {
-      id: '/gilp-delegate'
-      path: '/gilp-delegate'
-      fullPath: '/gilp-delegate'
-      preLoaderRoute: typeof GilpDelegateRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/gilp-stories': {
       id: '/gilp-stories'
       path: '/gilp-stories'
@@ -818,6 +811,13 @@ declare module '@tanstack/react-router' {
       path: '/insights'
       fullPath: '/insights'
       preLoaderRoute: typeof InsightsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/lip-delegate': {
+      id: '/lip-delegate'
+      path: '/lip-delegate'
+      fullPath: '/lip-delegate'
+      preLoaderRoute: typeof LipDelegateRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/our-impact': {
@@ -1143,12 +1143,12 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   EntrepreneurshipRoute: EntrepreneurshipRoute,
   GalleryRoute: GalleryRoute,
-  GilpDelegateRoute: GilpDelegateRoute,
   GilpStoriesRoute: GilpStoriesRoute,
   GlobalVenturesRoute: GlobalVenturesRoute,
   GspRoute: GspRoute,
   IndialeadershipRoute: IndialeadershipRoute,
   InsightsRoute: InsightsRoute,
+  LipDelegateRoute: LipDelegateRoute,
   OurImpactRoute: OurImpactRoute,
   PartnerWithGelRoute: PartnerWithGelRoute,
   PastProgrammesRoute: PastProgrammesRoute,

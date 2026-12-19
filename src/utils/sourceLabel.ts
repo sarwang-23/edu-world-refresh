@@ -30,7 +30,7 @@ export function getSourceLabel(pathname: string): string {
     "/teachers": "Teachers",
     "/global-ventures": "Global Ventures",
     "/gallery": "Gallery",
-    "/gilp-delegate": "GILP Delegate Registration",
+    "/lip-delegate": "LIP Delegate Registration",
     "/our-impact": "Our Impact",
     "/partner-with-gel": "Partner with GEL",
     "/past-programmes": "Past Programmes",
