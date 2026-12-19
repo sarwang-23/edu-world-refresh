@@ -3,7 +3,12 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Footer } from "@/components/Footer";
 import { LIP_TABS, type LipTabId } from "@/components/lip/lipData";
 import { LearningView, OverviewView, WhoAttendsView } from "@/components/lip/LipPrimaryViews";
-import { DetailsView, FacultyView, RegistrationView } from "@/components/lip/LipSecondaryViews";
+import {
+  DetailsView,
+  FacultyView,
+  RegistrationView,
+  TestimonialsView,
+} from "@/components/lip/LipSecondaryViews";
 
 const VALID_TABS = new Set<LipTabId>(LIP_TABS.map((t) => t.id));
 
@@ -53,6 +58,7 @@ function LeadingInnovationProgrammePage() {
         {activeTab === "who-attends" && <WhoAttendsView onSelectTab={handleSelectTab} />}
         {activeTab === "faculty" && <FacultyView onSelectTab={handleSelectTab} />}
         {activeTab === "details" && <DetailsView onSelectTab={handleSelectTab} />}
+        {activeTab === "testimonials" && <TestimonialsView onSelectTab={handleSelectTab} />}
         {activeTab === "registration" && <RegistrationView onSelectTab={handleSelectTab} />}
       </main>
 

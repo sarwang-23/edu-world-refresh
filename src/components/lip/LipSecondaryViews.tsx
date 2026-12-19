@@ -13,6 +13,64 @@ import newElizabethImg from "@/assets/faculty-elizabeth.jpg";
 import newSerishImg from "@/assets/faculty-serish.jpg";
 import newGuyImg from "@/assets/faculty-guy.jpg";
 import newThomasImg from "@/assets/faculty-thomas-roulet.jpg";
+import samTullyImg from "@/assets/people/sam_tully.jpg";
+import alumniSnigdhaImg from "@/assets/alumni-snigdha.jpg";
+import alumniBidishaImg from "@/assets/alumni-bidisha.jpg";
+import alumniRamashankarImg from "@/assets/alumni-ramashankar.jpg";
+import alumniAnandImg from "@/assets/alumni-anand.jpg";
+import alumniParagImg from "@/assets/alumni-parag.jpg";
+import alumniAashishImg from "@/assets/alumni-aashish.jpg";
+
+const LIP_TESTIMONIALS = [
+  {
+    name: "Snigdha Manchanda",
+    role: "Founder, TeaTrunk (India)",
+    cohort: "Executive Cohort Delegate",
+    img: alumniSnigdhaImg,
+    quote:
+      "This programme helped articulate something critical: leadership is also about language. It equips founders to translate their journey into frameworks that resonate with investors and stakeholders.",
+  },
+  {
+    name: "Bidisha Bannerjee",
+    role: "Partner, TalentElement (India)",
+    cohort: "Executive Cohort Delegate",
+    img: alumniBidishaImg,
+    quote:
+      "Beyond classroom learning, the programme transformed how I see leadership. The real impact came through conversations, diverse perspectives, and shared curiosity.",
+  },
+  {
+    name: "Ramashankar Pandey",
+    role: "MD, Work With Dignity (India)",
+    cohort: "Executive Cohort Delegate",
+    img: alumniRamashankarImg,
+    quote:
+      "Walking through Cambridge's historic corridors is a humbling reminder of the power of ideas and lifelong learning. The programme reinforced that true leadership comes from curiosity and purpose-driven collaboration.",
+  },
+  {
+    name: "Anand Rao",
+    role: "Partner, Tiger Analytics (UK)",
+    cohort: "Executive Cohort Delegate",
+    img: alumniAnandImg,
+    quote:
+      "The programme offered a powerful lens on leadership shaped by AI, sustainability, and geopolitics. Future leaders must blend technological fluency with disciplined capital stewardship.",
+  },
+  {
+    name: "Parag Bawdekar",
+    role: "MD, Pacific Blue Cargo Pvt Ltd",
+    cohort: "Executive Cohort Delegate",
+    img: alumniParagImg,
+    quote:
+      "The programme strengthened the leadership and AI capabilities needed to succeed in a fast-changing global business environment, equipping me to lead with greater confidence.",
+  },
+  {
+    name: "Dr Aashish Chaudhry",
+    role: "Managing Director, Aakash Healthcare, India",
+    cohort: "Executive Cohort Delegate",
+    img: alumniAashishImg,
+    quote:
+      "Frugal innovation came alive during the programme as a practical necessity, not theory — offering actionable frameworks we could take straight back to our organisation.",
+  },
+];
 
 const GILP_FACULTY_SHOWCASE = [
   {
@@ -539,6 +597,178 @@ export function DetailsView({ onSelectTab }: ViewProps) {
       <LipBottomCtaBand
         heading="Make space for your next stage of leadership."
         subtitle="Receive confirmed dates, fees and application details as they become available."
+        onRegister={() => onSelectTab("registration")}
+      />
+    </div>
+  );
+}
+
+/**
+ * View 6: Testimonials — alumni and executive delegate perspectives.
+ */
+export function TestimonialsView({ onSelectTab }: ViewProps) {
+  const navigate = useNavigate();
+
+  const handleBreadcrumb = (crumb: string) => {
+    if (crumb === "Programmes") navigate({ to: "/programmes" });
+    else if (crumb === "Leading Innovation Programme") onSelectTab("overview");
+  };
+
+  return (
+    <div>
+      <LipHero
+        breadcrumb={["Programmes", "Leading Innovation Programme"]}
+        eyebrow="LEADING INNOVATION PROGRAMME"
+        title={
+          <>
+            Participant
+            <br />
+            testimonials
+          </>
+        }
+        subtitle="Perspectives from senior executives and founders across our Cambridge cohorts."
+        image={LIP_IMAGES.heroTestimonials}
+        imageAlt="Executive cohort participants conversing at Cambridge Judge Business School"
+        imageCaption="Executive cohort participants, Cambridge"
+        onBreadcrumbClick={handleBreadcrumb}
+      />
+
+      <LipSubNav activeTab="testimonials" onSelectTab={onSelectTab} />
+
+      {/* Featured Testimonial */}
+      <section className="bg-white py-14 sm:py-18">
+        <div className="mx-auto max-w-[1180px] px-5 sm:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center rounded-[8px] border border-[#E7E3DA] bg-[#FAF8F4] px-6 py-10 sm:px-12 sm:py-14 shadow-[0_18px_50px_-24px_rgba(17,26,21,0.16)]">
+            <div className="lg:col-span-7">
+              <div className="mb-5 flex items-center gap-2.5">
+                <span className="h-[2px] w-6 bg-[#095330]" aria-hidden="true" />
+                <span className="font-sans text-[11px] font-semibold uppercase tracking-[0.16em] text-[#095330]">
+                  Featured Perspective
+                </span>
+              </div>
+
+              <span
+                aria-hidden="true"
+                className="block font-serif text-[4.5rem] leading-[0.55] text-[#095330]/18 select-none mb-2"
+              >
+                “
+              </span>
+
+              <blockquote className="font-serif font-medium text-[1.45rem] sm:text-[1.78rem] leading-[1.36] tracking-[-0.015em] text-[#111A15] text-balance">
+                I was privileged to attend the Global Education Lab’s Global India Leadership
+                Programme at the Cambridge Judge Business School… Somewhere everyone should visit at
+                least once, you will not be disappointed. That is why I called it a{" "}
+                <span className="italic text-[#095330]">Rolls Royce</span>.
+              </blockquote>
+
+              <div className="mt-7 flex flex-wrap items-center justify-between gap-5 border-t border-[#E0DCD2] pt-6">
+                <div className="flex items-center gap-4">
+                  <span className="h-10 w-[2.5px] rounded-full bg-[#095330] shrink-0" aria-hidden="true" />
+                  <div className="font-sans">
+                    <p className="text-[14.5px] font-semibold text-[#111A15] leading-snug">
+                      Sam Tully
+                    </p>
+                    <p className="text-[12.5px] text-[#525C56] leading-snug">
+                      Trustee, Pratham UK
+                    </p>
+                  </div>
+                </div>
+
+                <span className="inline-flex items-center rounded-full border border-[#095330]/20 bg-[#095330]/[0.06] px-3 py-1 font-sans text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#095330]">
+                  GILP Delegate
+                </span>
+              </div>
+            </div>
+
+            <div className="lg:col-span-5 flex justify-center lg:justify-end">
+              <div className="relative w-full max-w-[390px]">
+                <div
+                  aria-hidden="true"
+                  className="hidden sm:block absolute -bottom-3 -right-3 inset-0 rounded-[8px] border border-[#C9A227]/40 bg-[#EFEBE0]"
+                />
+                <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[6px] bg-[#D9DCE0] shadow-[0_20px_45px_-18px_rgba(17,26,21,0.3)] ring-1 ring-black/5">
+                  <img
+                    src={samTullyImg}
+                    alt="Sam Tully, Trustee, Pratham UK"
+                    className="h-full w-full object-cover object-top"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Delegate Perspectives Grid */}
+      <section className="bg-[#FAF8F4] py-14 sm:py-18 border-t border-[#E5E2DA]">
+        <div className="mx-auto max-w-[1180px] px-5 sm:px-8">
+          <div className="max-w-2xl mb-10">
+            <div className="mb-3 flex items-center gap-2.5">
+              <span className="h-[2px] w-6 bg-[#095330]" aria-hidden="true" />
+              <span className="font-sans text-[11px] font-semibold uppercase tracking-[0.16em] text-[#095330]">
+                Alumni Voices
+              </span>
+            </div>
+            <h2 className="font-serif font-semibold text-[1.95rem] sm:text-[2.35rem] leading-[1.12] tracking-[-0.02em] text-[#111A15]">
+              Reflections from past cohorts
+            </h2>
+            <p className="mt-2.5 font-sans text-[13.5px] leading-relaxed text-[#4A544E]">
+              Hear how senior leaders, founders and executives applied their Cambridge experience
+              across industries and markets.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {LIP_TESTIMONIALS.map((item) => (
+              <article
+                key={item.name}
+                className="flex flex-col justify-between rounded-[6px] border border-[#E5E2DA] bg-white p-6 shadow-[0_10px_30px_-18px_rgba(17,26,21,0.16)]"
+              >
+                <div>
+                  <span
+                    aria-hidden="true"
+                    className="block font-serif text-[2.5rem] leading-[0.6] text-[#095330]/25 select-none mb-3"
+                  >
+                    “
+                  </span>
+                  <p className="font-serif font-medium text-[1.15rem] leading-[1.45] text-[#111A15]">
+                    {item.quote}
+                  </p>
+                </div>
+
+                <div className="mt-6 pt-4 border-t border-[#ECE8DF] flex items-center gap-3.5">
+                  <img
+                    src={item.img}
+                    alt={item.name}
+                    className="h-11 w-11 rounded-full object-cover object-top border border-[#E5E2DA] shrink-0"
+                    loading="lazy"
+                  />
+                  <div className="font-sans">
+                    <p className="text-[13.5px] font-semibold text-[#111A15] leading-snug">
+                      {item.name}
+                    </p>
+                    <p className="text-[12px] text-[#566059] leading-snug">{item.role}</p>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+
+          <div className="mt-10 flex justify-center">
+            <Link
+              to="/gilp-stories"
+              className="group inline-flex items-center gap-2 font-sans text-[13px] font-semibold text-[#111A15] border-b-[1.5px] border-[#095330] pb-1 hover:text-[#095330] transition-colors"
+            >
+              <span>Read more participant stories</span>
+              <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <LipBottomCtaBand
+        heading="Experience Cambridge for yourself."
+        subtitle="Register your interest to receive confirmed dates, fees and application details."
         onRegister={() => onSelectTab("registration")}
       />
     </div>

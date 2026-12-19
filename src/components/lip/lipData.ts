@@ -5,6 +5,7 @@ import heroLectureImg from "@/assets/lip/lip-hero-lecture.jpg";
 import heroRegistrationImg from "@/assets/gilp-gallery-11.jpg";
 import heroWhoAttendsImg from "@/assets/lip/lip-hero-who-attends.jpg";
 import heroDetailsImg from "@/assets/lip/lip-hero-details.jpg";
+import heroTestimonialsImg from "@/assets/gilp_cohort_1.jpg";
 import windowRoomImg from "@/assets/lip/lip-window-room.jpg";
 import peerGroupImg from "@/assets/lip/lip-peer-group.jpg";
 
@@ -27,7 +28,13 @@ import facultyEdenImg from "@/assets/faculty-eden.jpg";
 import facultyShashaImg from "@/assets/faculty-shasha.jpg";
 
 export type LipTabId =
-  "overview" | "learning" | "who-attends" | "faculty" | "details" | "registration";
+  | "overview"
+  | "learning"
+  | "who-attends"
+  | "faculty"
+  | "details"
+  | "testimonials"
+  | "registration";
 
 export const LIP_TABS: { id: LipTabId; label: string }[] = [
   { id: "overview", label: "Overview" },
@@ -35,6 +42,7 @@ export const LIP_TABS: { id: LipTabId; label: string }[] = [
   { id: "who-attends", label: "Who attends" },
   { id: "faculty", label: "Faculty and speakers" },
   { id: "details", label: "Programme details" },
+  { id: "testimonials", label: "Testimonials" },
   { id: "registration", label: "Registration" },
 ];
 
@@ -45,6 +53,7 @@ export const LIP_IMAGES = {
   heroWhoAttends: heroWhoAttendsImg,
   heroFaculty: cambridgeCourtyardImg,
   heroDetails: heroDetailsImg,
+  heroTestimonials: heroTestimonialsImg,
   heroLearning: dayThreeWorkshopImg,
   cambridgeChapel: cambridgeChapelImg,
   cambridgeSkyline: cambridgeSkylineImg,
