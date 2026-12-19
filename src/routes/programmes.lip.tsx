@@ -28,12 +28,20 @@ function LeadingInnovationProgrammePage() {
   const navigate = Route.useNavigate();
   const activeTab: LipTabId = tab ?? "overview";
 
-  const handleSelectTab = (nextTab: LipTabId) => {
+  const handleSelectTab = (nextTab: LipTabId, scrollToId?: string) => {
     navigate({
       search: nextTab === "overview" ? {} : { tab: nextTab },
     });
     if (typeof window !== "undefined") {
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      if (scrollToId) {
+        window.setTimeout(() => {
+          document
+            .getElementById(scrollToId)
+            ?.scrollIntoView({ behavior: "smooth", block: "start" });
+        }, 80);
+      } else {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
     }
   };
 

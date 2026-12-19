@@ -160,7 +160,7 @@ export function LipHero({
   onBreadcrumbClick,
 }: LipHeroProps) {
   return (
-    <section className="relative bg-[#0B4629] overflow-hidden">
+    <section className="relative bg-[#0B4629] overflow-hidden lg:min-h-[calc(100vh-148px)] lg:flex lg:items-center">
       {/* Right full-bleed photo on desktop */}
       <div className="hidden lg:block lg:absolute lg:inset-y-0 lg:right-0 lg:w-[54%]">
         <img src={image} alt={imageAlt} className="h-full w-full object-cover object-center" />
@@ -177,9 +177,9 @@ export function LipHero({
         )}
       </div>
 
-      {/* Left container-aligned content */}
-      <div className="relative z-10 mx-auto max-w-[1180px] px-5 sm:px-8">
-        <div className="lg:w-[46%] py-10 sm:py-12 lg:py-14 lg:pr-10 text-white">
+      {/* Left full-width content */}
+      <div className="relative z-10 w-full px-5 sm:px-8 lg:px-12 xl:px-16">
+        <div className="lg:w-[46%] py-10 sm:py-12 lg:py-12 lg:pr-10 text-white">
           {breadcrumb && breadcrumb.length > 0 && (
             <div className="mb-5 flex flex-wrap items-center gap-1.5 text-[11.5px] text-white/75">
               {breadcrumb.map((crumb, idx) => (

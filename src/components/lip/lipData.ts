@@ -2,7 +2,7 @@ import { COUNTRY_CODES } from "@/data/countryCodes";
 
 import heroOverviewImg from "@/assets/lip/lip-hero-overview.jpg";
 import heroLectureImg from "@/assets/lip/lip-hero-lecture.jpg";
-import heroRegistrationImg from "@/assets/lip/lip-hero-registration.jpg";
+import heroRegistrationImg from "@/assets/gilp-gallery-11.jpg";
 import heroWhoAttendsImg from "@/assets/lip/lip-hero-who-attends.jpg";
 import heroDetailsImg from "@/assets/lip/lip-hero-details.jpg";
 import windowRoomImg from "@/assets/lip/lip-window-room.jpg";
@@ -11,9 +11,12 @@ import peerGroupImg from "@/assets/lip/lip-peer-group.jpg";
 import cambridgeChapelImg from "@/assets/cambridge_7.jpg";
 import cambridgeCourtyardImg from "@/assets/cohort_building.jpg";
 import cambridgeSkylineImg from "@/assets/cambridge.jpg";
-import jaideepLectureImg from "@/assets/gilp_jaideep_prabhu_lecture.jpg";
 import classroomDiscussionImg from "@/assets/glip_final_classroom.jpg";
 import dayThreeWorkshopImg from "@/assets/gilp_day03_classroom.jpg";
+import day01ArrivalImg from "@/assets/gilp_day01_arrival.jpg";
+import guyDozaImg from "@/assets/gilp_guy_doza_session.jpg";
+import day04LordsImg from "@/assets/gilp_day04_lords.jpg";
+import day05DinnerImg from "@/assets/gilp_day05_dinner.jpg";
 import notebookActionImg from "@/assets/gilp_welcome_pack_table.jpg";
 import quoteParticipantImg from "@/assets/people/tendai_nzonzo.jpg";
 
@@ -42,7 +45,7 @@ export const LIP_IMAGES = {
   heroWhoAttends: heroWhoAttendsImg,
   heroFaculty: cambridgeCourtyardImg,
   heroDetails: heroDetailsImg,
-  heroLearning: jaideepLectureImg,
+  heroLearning: dayThreeWorkshopImg,
   cambridgeChapel: cambridgeChapelImg,
   cambridgeSkyline: cambridgeSkylineImg,
   windowRoom: windowRoomImg,
@@ -137,44 +140,49 @@ export const INTEGRATED_THEMES = [
 
 export const FIVE_DAY_JOURNEY = [
   {
-    day: "DAY 1",
-    title: "Rethink the future",
+    day: "DAY 01",
+    title: "Step outside the everyday.",
     description:
-      "Explore the forces reshaping global business and the strategic dilemmas facing leaders in emerging markets.",
-    image: cambridgeChapelImg,
-    alt: "Cambridge historic college architecture",
+      "Arrive in Cambridge, connect deeply, and begin an immersive leadership journey.",
+    topics: ["Leadership", "Perspective", "Peer Learning"],
+    image: day01ArrivalImg,
+    alt: "Delegates arriving and connecting in Cambridge",
   },
   {
-    day: "DAY 2",
-    title: "Innovate differently",
+    day: "DAY 02",
+    title: "Understand the forces reshaping leadership.",
     description:
-      "Apply frugal innovation principles to customer needs, experimentation and new models of sustainable growth.",
-    image: heroOverviewImg,
-    alt: "Executive peer dialogue in Cambridge",
+      "Explore the forces reshaping leadership through technology, economics, innovation and debate.",
+    topics: ["AI", "Economics", "Innovation"],
+    image: guyDozaImg,
+    alt: "Interactive session on technology, economics and innovation",
   },
   {
-    day: "DAY 3",
-    title: "Harness intelligence",
+    day: "DAY 03",
+    title: "Governance. Strategy. Brand.",
     description:
-      "Move beyond AI hype to explore practical opportunities, responsible deployment and the economics of digital transformation.",
+      "Dive into governance, strategy and branding through practical frameworks and reflection.",
+    topics: ["Governance", "Strategy", "Branding"],
     image: dayThreeWorkshopImg,
-    alt: "Executive classroom session on AI and strategy",
+    alt: "Executive classroom session on governance, strategy and branding",
   },
   {
-    day: "DAY 4",
-    title: "Lead beyond boundaries",
+    day: "DAY 04",
+    title: "Leadership left the classroom.",
     description:
-      "Gain perspectives from business, policy and other sectors, and explore leadership in complex environments.",
-    image: cambridgeSkylineImg,
-    alt: "Historic Cambridge skyline",
+      "Experience leadership beyond campus through sport, policy, communication and shared insight.",
+    topics: ["Sport", "Policy", "Communication"],
+    image: day04LordsImg,
+    alt: "Delegates visiting Lord's Cricket Ground",
   },
   {
-    day: "DAY 5",
-    title: "Turn insight into action",
+    day: "DAY 05",
+    title: "From leadership to global opportunity.",
     description:
-      "Integrate your learning and develop a clear innovation agenda to take back to your organisation.",
-    image: notebookActionImg,
-    alt: "Action planning and innovation decision brief",
+      "Translate learning into global opportunity, wellbeing, innovation and lasting impact.",
+    topics: ["Wellbeing", "Innovation", "Global Impact"],
+    image: day05DinnerImg,
+    alt: "Closing formal dinner in Cambridge",
   },
 ];
 

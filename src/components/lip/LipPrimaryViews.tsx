@@ -1,10 +1,42 @@
 import { Link, useNavigate } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight, Calendar, ChevronLeft, ChevronRight, MapPin, Play, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Calendar, ChevronLeft, ChevronRight, MapPin, Play, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import jaideepPrabhuImg from "@/assets/faculty-jaideep.jpg";
+import businessSimulationImg from "@/assets/business_simulation_session.jpg";
 import samTullyImg from "@/assets/people/sam_tully.jpg";
 import lipCohortCollageImg from "@/assets/lip/lip-cohort-collage.png";
 import cambridgeJbsWhiteHero from "@/assets/lip/cambridge-jbs-white-hero.png";
+import gilpGallery1Img from "@/assets/gilp-gallery-1.jpg";
+import gilpGallery2Img from "@/assets/gilp-gallery-2.jpg";
+import gilpGallery3Img from "@/assets/gilp-gallery-3.jpg";
+import gilpGallery4Img from "@/assets/gilp-gallery-4.jpg";
+import gilpGallery5Img from "@/assets/gilp-gallery-5.jpg";
+import gilpGallery6Img from "@/assets/gilp-gallery-6.jpg";
+import gilpGallery7Img from "@/assets/gilp-gallery-7.jpg";
+import gilpGallery8Img from "@/assets/gilp-gallery-8.jpg";
+import gilpGallery9Img from "@/assets/gilp-gallery-9.jpg";
+import gilpGallery10Img from "@/assets/gilp-gallery-10.jpg";
+import gilpGallery11Img from "@/assets/gilp-gallery-11.jpg";
+import gilpGallery12Img from "@/assets/gilp-gallery-12.jpg";
+import gilpGallery13Img from "@/assets/gilp-gallery-13.jpg";
+import gilpGallery18Img from "@/assets/gilp-gallery-18.jpg";
+
+const GILP_GALLERY_IMAGES = [
+  { src: gilpGallery1Img, alt: "GILP participants smiling at dinner" },
+  { src: gilpGallery2Img, alt: "GILP delegates engaged in Cambridge lecture hall" },
+  { src: gilpGallery3Img, alt: "GILP networking reception" },
+  { src: gilpGallery4Img, alt: "GILP auditorium panel session" },
+  { src: gilpGallery5Img, alt: "GILP cohort in historic Cambridge hall" },
+  { src: gilpGallery6Img, alt: "GILP group reception photo" },
+  { src: gilpGallery7Img, alt: "GILP King's College E-Lab talk" },
+  { src: gilpGallery8Img, alt: "GILP formal dinner in Cambridge" },
+  { src: gilpGallery9Img, alt: "GILP outdoor evening networking" },
+  { src: gilpGallery10Img, alt: "GILP delegate conversation" },
+  { src: gilpGallery11Img, alt: "GILP delegates greeting at venue" },
+  { src: gilpGallery12Img, alt: "Professor Jaideep Prabhu welcoming the cohort" },
+  { src: gilpGallery13Img, alt: "GILP alumni networking outdoors" },
+  { src: gilpGallery18Img, alt: "GILP delegates in discussion" },
+];
 import {
   FIT_CRITERIA,
   FIVE_DAY_JOURNEY,
@@ -22,7 +54,7 @@ import { GilpStatsGrid, LipHero, LipInlineRegistrationForm, LipSubNav } from "./
 import { LipRegistrationSection } from "./LipSecondaryViews";
 
 interface ViewProps {
-  onSelectTab: (tab: LipTabId) => void;
+  onSelectTab: (tab: LipTabId, scrollToId?: string) => void;
 }
 
 /**
@@ -30,6 +62,7 @@ interface ViewProps {
  */
 export function OverviewView({ onSelectTab }: ViewProps) {
   const [isVideoOpen, setIsVideoOpen] = useState(false);
+  const [showMoreGallery, setShowMoreGallery] = useState(false);
 
   useEffect(() => {
     if (!isVideoOpen) return;
@@ -454,6 +487,53 @@ export function OverviewView({ onSelectTab }: ViewProps) {
 
       {/* Section: Build what comes next. */}
       <LipRegistrationSection sourceTab="Overview" />
+
+      {/* Section: Programme Gallery — Moments from GILP */}
+      <section className="bg-white py-16 sm:py-20 lg:py-24 border-t border-[#E5E2DA]">
+        <div className="mx-auto max-w-[1180px] px-5 sm:px-8">
+          <div className="flex flex-col items-center text-center">
+            <div className="mb-4 inline-flex items-center rounded-full bg-[#F5F2E9] px-4 py-1.5">
+              <span className="font-sans text-[10px] sm:text-[11px] font-bold tracking-[0.2em] uppercase text-[#0E2B14]">
+                Programme Gallery
+              </span>
+            </div>
+            <h2 className="font-sans text-[2rem] sm:text-[2.6rem] lg:text-[3rem] font-bold text-[#0E2B14] leading-tight tracking-tight mb-10 sm:mb-12">
+              Moments from LIP
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6 lg:gap-7">
+            {(showMoreGallery ? GILP_GALLERY_IMAGES : GILP_GALLERY_IMAGES.slice(0, 3)).map(
+              (item, idx) => (
+                <div
+                  key={idx}
+                  className="rounded-2xl overflow-hidden aspect-[4/3] shadow-sm border border-[#E7E3DA] bg-[#F5F2EB]"
+                >
+                  <img
+                    src={item.src}
+                    alt={item.alt}
+                    loading="lazy"
+                    className="w-full h-full object-cover hover:scale-105 transition-transform duration-700 ease-out"
+                  />
+                </div>
+              ),
+            )}
+          </div>
+
+          {!showMoreGallery && (
+            <div className="mt-10 sm:mt-12 flex justify-center">
+              <button
+                type="button"
+                onClick={() => setShowMoreGallery(true)}
+                className="inline-flex items-center gap-2 rounded-full bg-[#0E2B14] hover:bg-[#1A3E22] px-7 sm:px-8 py-3.5 font-sans text-[12px] sm:text-[13px] font-bold uppercase tracking-[0.1em] text-white shadow-md transition-colors cursor-pointer"
+              >
+                <span>Load More Photos</span>
+                <ArrowUpRight className="h-4 w-4" />
+              </button>
+            </div>
+          )}
+        </div>
+      </section>
     </div>
   );
 }
@@ -573,14 +653,20 @@ export function LearningView({ onSelectTab }: ViewProps) {
       </section>
 
       {/* Section: A five-day immersive experience */}
-      <section className="bg-white py-12 sm:py-16">
-        <div className="mx-auto max-w-[1180px] px-5 sm:px-8">
+      <section className="bg-[#0E1C12] py-16 sm:py-20 text-white">
+        <div className="mx-auto max-w-[1260px] px-5 sm:px-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
-              <h2 className="font-serif font-semibold text-[1.95rem] sm:text-[2.35rem] leading-[1.12] tracking-[-0.02em] text-[#111A15]">
+              <div className="mb-3 flex items-center gap-2.5">
+                <span className="h-[2px] w-6 bg-[#E4C87F]" aria-hidden="true" />
+                <span className="font-sans text-[11px] font-semibold uppercase tracking-[0.16em] text-[#E4C87F]">
+                  Programme Journey
+                </span>
+              </div>
+              <h2 className="font-serif font-semibold text-[2rem] sm:text-[2.45rem] leading-[1.1] tracking-[-0.02em] text-white">
                 A five-day immersive experience
               </h2>
-              <p className="mt-2.5 text-[13.5px] text-[#4A544E] max-w-md">
+              <p className="mt-2.5 font-sans text-[13.5px] leading-relaxed text-white/75 max-w-lg">
                 Each day builds on the previous one, combining faculty sessions, applied workshops,
                 peer discussions and selected external perspectives.
               </p>
@@ -595,49 +681,81 @@ export function LearningView({ onSelectTab }: ViewProps) {
                   )
                 }
                 aria-label="Previous day"
-                className="h-8 w-8 rounded-full border border-[#D8D4CA] flex items-center justify-center text-[#1A221E] hover:border-[#0B4629] hover:text-[#0B4629] transition-colors cursor-pointer"
+                className="h-9 w-9 rounded-full border border-white/25 flex items-center justify-center text-white/85 hover:border-[#E4C87F] hover:text-[#E4C87F] transition-colors cursor-pointer"
               >
-                <ArrowLeft className="h-3.5 w-3.5" />
+                <ArrowLeft className="h-4 w-4" />
               </button>
               <button
                 type="button"
                 onClick={() => setActiveDayIdx((prev) => (prev + 1) % FIVE_DAY_JOURNEY.length)}
                 aria-label="Next day"
-                className="h-8 w-8 rounded-full border border-[#D8D4CA] flex items-center justify-center text-[#1A221E] hover:border-[#0B4629] hover:text-[#0B4629] transition-colors cursor-pointer"
+                className="h-9 w-9 rounded-full border border-white/25 flex items-center justify-center text-white/85 hover:border-[#E4C87F] hover:text-[#E4C87F] transition-colors cursor-pointer"
               >
-                <ArrowRight className="h-3.5 w-3.5" />
+                <ArrowRight className="h-4 w-4" />
               </button>
             </div>
           </div>
 
-          <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-            {FIVE_DAY_JOURNEY.map((item, idx) => (
-              <div
-                key={item.day}
-                onClick={() => setActiveDayIdx(idx)}
-                className={`border transition-colors cursor-pointer flex flex-col bg-white ${
-                  activeDayIdx === idx ? "border-[#0B4629]" : "border-[#E5E2DA]"
-                }`}
-              >
-                <div className="aspect-[16/10] w-full overflow-hidden">
-                  <img src={item.image} alt={item.alt} className="h-full w-full object-cover" />
+          <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 lg:gap-5 items-stretch">
+            {FIVE_DAY_JOURNEY.map((item, idx) => {
+              const isActive = activeDayIdx === idx;
+              return (
+                <div
+                  key={item.day}
+                  onClick={() => setActiveDayIdx(idx)}
+                  className={`rounded-2xl overflow-hidden bg-white flex flex-col cursor-pointer transition-all duration-300 ${
+                    isActive
+                      ? "ring-2 ring-[#E4C87F]/80 shadow-[0_20px_45px_-12px_rgba(0,0,0,0.45)] lg:-translate-y-1.5"
+                      : "ring-1 ring-white/15 hover:ring-white/40 hover:-translate-y-1"
+                  }`}
+                >
+                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#1A221E]">
+                    <img
+                      src={item.image}
+                      alt={item.alt}
+                      className="h-full w-full object-cover object-center transition-transform duration-500 hover:scale-105"
+                    />
+                    <div className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-black/55 to-transparent" />
+                    <span className="absolute bottom-2.5 left-2.5 rounded-full bg-black/70 px-2.5 py-0.5 font-sans text-[10px] font-bold uppercase tracking-[0.12em] text-white backdrop-blur-sm">
+                      {item.day}
+                    </span>
+                  </div>
+
+                  <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between">
+                    <div>
+                      <h3
+                        className={`font-sans text-[14.5px] font-bold leading-[1.3] tracking-[-0.01em] ${
+                          isActive ? "text-[#9E7B21]" : "text-[#111A15]"
+                        }`}
+                      >
+                        {item.title}
+                      </h3>
+                      <p className="mt-2 font-sans text-[12px] leading-[1.55] text-[#5D6761]">
+                        {item.description}
+                      </p>
+                    </div>
+
+                    <ul className="mt-5 pt-3 border-t border-[#ECE8DF] space-y-1.5">
+                      {item.topics.map((topic) => (
+                        <li
+                          key={topic}
+                          className="flex items-center gap-2 font-sans text-[11.5px] font-medium text-[#6B746E]"
+                        >
+                          <span
+                            className="h-1.5 w-1.5 rounded-full bg-[#C9A227] shrink-0"
+                            aria-hidden="true"
+                          />
+                          <span>{topic}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 </div>
-                <div className="p-4 flex-1 flex flex-col">
-                  <span className="text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#5D6761]">
-                    {item.day}
-                  </span>
-                  <h3 className="mt-1.5 font-serif text-[1.15rem] font-medium text-[#1A221E]">
-                    {item.title}
-                  </h3>
-                  <p className="mt-2.5 text-[12px] leading-relaxed text-[#4A544E]">
-                    {item.description}
-                  </p>
-                </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
 
-          <p className="mt-5 text-[11px] italic text-[#5D6761]">
+          <p className="mt-6 font-sans text-[11.5px] italic text-white/55">
             *This is an indicative programme journey. Final sessions, faculty, venues and external
             experiences will be confirmed.
           </p>
@@ -645,42 +763,50 @@ export function LearningView({ onSelectTab }: ViewProps) {
       </section>
 
       {/* Section: How you will learn */}
-      <section className="bg-white pb-14 sm:pb-16 border-t border-[#E5E2DA] pt-12">
+      <section className="bg-white py-14 sm:py-20 border-t border-[#E5E2DA]">
         <div className="mx-auto max-w-[1180px] px-5 sm:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            <div className="lg:col-span-5">
-              <div className="aspect-[4/3] w-full overflow-hidden">
-                <img
-                  src={LIP_IMAGES.heroWhoAttends}
-                  alt="Peer learning discussion at Cambridge"
-                  className="h-full w-full object-cover"
-                />
-              </div>
-            </div>
-
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            {/* Left Side: Content */}
             <div className="lg:col-span-7">
+              <div className="mb-3 flex items-center gap-2.5">
+                <span className="h-[2px] w-6 bg-[#095330]" aria-hidden="true" />
+                <span className="font-sans text-[11px] font-semibold uppercase tracking-[0.16em] text-[#095330]">
+                  Learning Approach
+                </span>
+              </div>
               <h2 className="font-serif font-semibold text-[1.95rem] sm:text-[2.35rem] leading-[1.12] tracking-[-0.02em] text-[#111A15]">
                 How you will learn
               </h2>
-              <p className="mt-2 text-[13.5px] text-[#4A544E]">
+              <p className="mt-2.5 font-sans text-[13.5px] sm:text-[14px] leading-relaxed text-[#4A544E]">
                 A practical, highly interactive approach designed for experienced leaders and
                 entrepreneurs.
               </p>
 
-              <div className="mt-6 border-t border-[#E5E2DA]">
+              <div className="mt-7 border-t border-[#E5E2DA]">
                 {HOW_YOU_LEARN.map((item) => (
                   <div
                     key={item.title}
-                    className="grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-4 py-3.5 border-b border-[#E5E2DA]"
+                    className="grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-4 py-4 border-b border-[#E5E2DA]"
                   >
-                    <div className="sm:col-span-5 text-[13px] font-semibold text-[#1A221E]">
+                    <div className="sm:col-span-5 font-sans text-[13.5px] font-semibold text-[#111A15]">
                       {item.title}
                     </div>
-                    <div className="sm:col-span-7 text-[13px] text-[#4A544E]">
+                    <div className="sm:col-span-7 font-sans text-[13px] leading-relaxed text-[#4A544E]">
                       {item.description}
                     </div>
                   </div>
                 ))}
+              </div>
+            </div>
+
+            {/* Right Side: Image */}
+            <div className="lg:col-span-5">
+              <div className="aspect-[4/3] w-full overflow-hidden rounded-[6px] shadow-[0_18px_40px_-15px_rgba(17,26,21,0.2)] ring-1 ring-black/5">
+                <img
+                  src={businessSimulationImg}
+                  alt="Interactive executive workshop and peer learning session"
+                  className="h-full w-full object-cover"
+                />
               </div>
             </div>
           </div>
@@ -703,7 +829,7 @@ export function LearningView({ onSelectTab }: ViewProps) {
 
             <button
               type="button"
-              onClick={() => onSelectTab("faculty")}
+              onClick={() => onSelectTab("faculty", "faculty-minds")}
               className="inline-flex items-center gap-1.5 text-[12.5px] font-medium text-[#1A221E] border-b border-[#1A221E] pb-0.5 hover:text-[#0B4629] hover:border-[#0B4629] transition-colors shrink-0 cursor-pointer"
             >
               <span>See all faculty and contributors</span>

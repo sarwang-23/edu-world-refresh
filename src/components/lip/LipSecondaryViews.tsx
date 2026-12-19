@@ -1,13 +1,105 @@
 import { Link, useNavigate } from "@tanstack/react-router";
-import { CheckCircle2, Loader2, X } from "lucide-react";
+import { ArrowRight, CheckCircle2, Loader2, X } from "lucide-react";
 import { useState } from "react";
 import { COUNTRY_CODES } from "@/data/countryCodes";
+import jaideepPrabhuImg from "@/assets/faculty-jaideep.jpg";
+import newShashaImg from "@/assets/faculty-shasha.jpg";
+import newLionelImg from "@/assets/faculty-lionel.jpg";
+import newRaghavendraImg from "@/assets/faculty-raghavendra.jpg";
+import newEdenImg from "@/assets/faculty-eden.jpg";
+import newOguzhanImg from "@/assets/faculty-oguzhan.jpg";
+import newKamiarImg from "@/assets/faculty-kamiar.jpg";
+import newElizabethImg from "@/assets/faculty-elizabeth.jpg";
+import newSerishImg from "@/assets/faculty-serish.jpg";
+import newGuyImg from "@/assets/faculty-guy.jpg";
+import newThomasImg from "@/assets/faculty-thomas-roulet.jpg";
+
+const GILP_FACULTY_SHOWCASE = [
+  {
+    name: "Prof. Shasha Lu",
+    role: "Associate Professor\nin Marketing\nCambridge Judge\nBusiness School",
+    img: newShashaImg,
+    bio: "Associate Professor in Marketing & Analytics at CJBS. Pioneer in applying multimodal AI, video analytics, and machine learning to customer decision-making and digital channels.",
+    institution: "Cambridge Judge Business School",
+    expertise: "Innovation & AI",
+  },
+  {
+    name: "Prof. Lionel Paolella",
+    role: "Professor of Social\nSciences & Organisations\nCambridge Judge\nBusiness School",
+    img: newLionelImg,
+    bio: "Associate Professor in Strategy & Organisation at CJBS. Award-winning researcher focusing on strategic decision-making, market positioning, and competitive advantage.",
+    institution: "Cambridge Judge Business School",
+    expertise: "Competitive Strategy",
+  },
+  {
+    name: "Prof. Raghavendra Rau",
+    role: "Professor of Finance &\nFounder, CCAF\nCambridge Judge\nBusiness School",
+    img: newRaghavendraImg,
+    bio: "Sir Evelyn de Rothschild Professor of Finance at CJBS. Former President of European Finance Association. Global authority on corporate governance, board accountability, and market design.",
+    institution: "Cambridge Judge Business School",
+    expertise: "Corporate Governance & Finance",
+  },
+  {
+    name: "Prof. Eden Yin",
+    role: "Associate Professor\nin Marketing\nCambridge Judge\nBusiness School",
+    img: newEdenImg,
+    bio: "Associate Professor in Marketing at CJBS. Expert in global brand architecture, high-tech marketing, market entry strategy, and customer lifetime value.",
+    institution: "Cambridge Judge Business School",
+    expertise: "Branding & Marketing",
+  },
+  {
+    name: "Prof. Oğuzhan Karakaş",
+    role: "Associate Professor\nin Finance\nCambridge Judge\nBusiness School",
+    img: newOguzhanImg,
+    bio: "Associate Professor in Finance at CJBS. Expert on corporate governance structures, private equity ownership models, and voting mechanisms in high-stakes boardroom battles.",
+    institution: "Cambridge Judge Business School",
+    expertise: "Boardroom Dynamics & Governance",
+  },
+  {
+    name: "Prof. Thomas Roulet",
+    role: "Professor of Organisational\nSociology & Leadership\nCambridge Judge\nBusiness School",
+    img: newThomasImg,
+    bio: "Professor of Organisational Sociology and Fellow at King's College, Cambridge. Regular contributor to Harvard Business Review, MIT Sloan, and FT on executive wellbeing, mental stamina, and leadership culture.",
+    institution: "Cambridge Judge Business School",
+    expertise: "Organisational Behaviour",
+  },
+  {
+    name: "Prof. Kamiar Mohaddes",
+    role: "Associate Professor\nin Economics & Policy\nCambridge Judge\nBusiness School",
+    img: newKamiarImg,
+    bio: "Associate Professor in Economics & Policy at CJBS. Specialist in global macroeconomics, energy transitions, currency dynamics, and climate-macro financial risk.",
+    institution: "Cambridge Judge Business School",
+    expertise: "Economics & Global Macro",
+  },
+  {
+    name: "Elizabeth Osta",
+    role: "Visiting Fellow &\nCo-Lead, Frugal AI Hub\nCambridge Judge\nBusiness School",
+    img: newElizabethImg,
+    bio: "Senior strategy and technology advisor specializing in enterprise AI integration, frontier innovation systems, and agile organizational transformation.",
+    institution: "Cambridge Innovation Faculty",
+    expertise: "AI & Enterprise Innovation",
+  },
+  {
+    name: "Serish Venkata Gandikota",
+    role: "Visiting Fellow\nCambridge Judge\nBusiness School",
+    img: newSerishImg,
+    bio: "Distinguished practitioner, venture builder, and innovator focusing on lean, scalable artificial intelligence architectures and sustainable technological transformation.",
+    institution: "Cambridge Innovation Network",
+    expertise: "Frugal AI & Scalable Tech",
+  },
+  {
+    name: "Guy Doza",
+    role: "Public Speaking, Influence\n& Executive\nCommunication Coach",
+    img: newGuyImg,
+    bio: "Cambridge rhetoric expert and speechwriter. Advises FTSE-100 chairs, CEOs, and prime ministers on high-impact persuasion, linguistic framing, and commanding the room under pressure.",
+    institution: "Cambridge Judge Business School (Affiliated)",
+    expertise: "Executive Communication & Rhetoric",
+  },
+];
 import {
-  FACULTY_PILLARS,
   LIP_COUNTRIES,
   LIP_IMAGES,
   PARTICIPATION_FAQS,
-  PREVIOUS_GILP_CONTRIBUTORS,
   PROGRAMME_SPECS,
   submitLipInterest,
   type LipTabId,
@@ -15,7 +107,7 @@ import {
 import { GilpStatsGrid, LipBottomCtaBand, LipHero, LipSubNav } from "./LipShared";
 
 interface ViewProps {
-  onSelectTab: (tab: LipTabId) => void;
+  onSelectTab: (tab: LipTabId, scrollToId?: string) => void;
 }
 
 /**
@@ -24,6 +116,9 @@ interface ViewProps {
 export function FacultyView({ onSelectTab }: ViewProps) {
   const navigate = useNavigate();
   const [researchOpen, setResearchOpen] = useState(false);
+  const [selectedFaculty, setSelectedFaculty] = useState<
+    (typeof GILP_FACULTY_SHOWCASE)[number] | null
+  >(null);
 
   const handleBreadcrumb = (crumb: string) => {
     if (crumb === "Programmes") navigate({ to: "/programmes" });
@@ -58,8 +153,9 @@ export function FacultyView({ onSelectTab }: ViewProps) {
             Led by Professor Jaideep Prabhu
           </h2>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-0 items-start">
-            <div className="lg:col-span-6 lg:pr-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-0 items-center">
+            {/* Left: Bio & Research */}
+            <div className="lg:col-span-4 lg:pr-8">
               <p className="text-[14px] font-semibold text-[#1A221E]">Programme Director</p>
               <p className="mt-1 text-[13.5px] text-[#4A544E] leading-relaxed">
                 Professor of Marketing
@@ -86,7 +182,19 @@ export function FacultyView({ onSelectTab }: ViewProps) {
               </button>
             </div>
 
-            <div className="lg:col-span-6 lg:border-l lg:border-[#E5E2DA] lg:pl-10">
+            {/* Center: Portrait Photo */}
+            <div className="lg:col-span-3 lg:px-4 flex justify-center">
+              <div className="w-full max-w-[250px] aspect-[4/5] overflow-hidden rounded-[6px] border border-[#E5E2DA] bg-[#F5F2EB] shadow-[0_14px_34px_-14px_rgba(17,26,21,0.22)]">
+                <img
+                  src={jaideepPrabhuImg}
+                  alt="Professor Jaideep Prabhu, Programme Director"
+                  className="h-full w-full object-cover object-top"
+                />
+              </div>
+            </div>
+
+            {/* Right: Quote */}
+            <div className="lg:col-span-5 lg:border-l lg:border-[#E5E2DA] lg:pl-8">
               <blockquote className="font-serif font-medium text-[1.5rem] sm:text-[1.8rem] leading-[1.3] tracking-[-0.01em] text-[#111A15] text-balance">
                 “Frugality <em className="italic">must</em> move from being an afterthought or
                 constraint to a design principle that shapes innovation from day one.”
@@ -103,65 +211,73 @@ export function FacultyView({ onSelectTab }: ViewProps) {
         </div>
       </section>
 
-      {/* Section: Global ideas. Decisions grounded in your market. */}
-      <section className="bg-[#F5F2EB] py-12 sm:py-16 border-y border-[#E5E2DA]">
+      {/* Section: The minds that have shaped LIP. */}
+      <section
+        id="faculty-minds"
+        className="scroll-mt-24 bg-white py-16 sm:py-20 lg:py-24 border-t border-[#E5E2DA]"
+      >
         <div className="mx-auto max-w-[1180px] px-5 sm:px-8">
-          <h2 className="font-serif font-semibold text-[1.95rem] sm:text-[2.35rem] leading-[1.12] tracking-[-0.02em] text-[#111A15]">
-            Global ideas. Decisions grounded in your market.
-          </h2>
-          <p className="mt-3 text-[13.5px] leading-relaxed text-[#4A544E] max-w-3xl">
-            The programme is being developed to connect frugal innovation, practical AI and the
-            leadership of change with the challenges participants bring from their organisations.
-          </p>
+          <div className="max-w-3xl mb-10 sm:mb-12">
+            <div className="flex items-center gap-2.5 mb-3">
+              <span className="h-[2px] w-6 bg-[#095330]" aria-hidden="true" />
+              <span className="font-sans text-[11px] font-semibold tracking-[0.18em] uppercase text-[#095330]">
+                FACULTY WHO HAVE SHAPED LIP
+              </span>
+            </div>
+            <h2 className="text-[2rem] sm:text-[2.5rem] lg:text-[2.75rem] font-serif font-semibold text-[#111A15] leading-tight tracking-[-0.02em] mb-4">
+              The minds that have shaped{" "}
+              <span className="text-[#095330]">LIP.</span>
+            </h2>
+            <p className="font-sans text-[14px] sm:text-[15px] leading-relaxed text-[#4A544E]">
+              LIP is delivered by faculty from Cambridge Judge Business School and
+              distinguished experts who bring deep academic knowledge and real-world perspective to
+              the programme.
+            </p>
+          </div>
 
-          <div className="mt-9 grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-0 border-t border-[#D8D4CA] pt-7">
-            {FACULTY_PILLARS.map((pillar, idx) => (
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-x-4 gap-y-7 sm:gap-x-5 sm:gap-y-8">
+            {GILP_FACULTY_SHOWCASE.map((f) => (
               <div
-                key={pillar.title}
-                className={`${
-                  idx > 0 ? "md:border-l md:border-[#D8D4CA] md:pl-7" : ""
-                } ${idx < FACULTY_PILLARS.length - 1 ? "md:pr-7" : ""}`}
+                key={f.name}
+                onClick={() => setSelectedFaculty(f)}
+                className="group cursor-pointer flex flex-col bg-white rounded-[20px] p-2.5 sm:p-3 border border-[#E5E2DA] shadow-[0_8px_24px_-14px_rgba(17,26,21,0.16)] hover:shadow-[0_16px_36px_-14px_rgba(9,83,48,0.2)] hover:border-[#095330]/35 transition-all duration-300 hover:-translate-y-1"
               >
-                <h3 className="text-[14px] font-semibold text-[#1A221E]">{pillar.title}</h3>
-                <p className="mt-2 text-[13px] leading-relaxed text-[#4A544E]">
-                  {pillar.description}
-                </p>
+                <div className="relative aspect-[4/5] overflow-hidden rounded-[14px] mb-3 sm:mb-4 bg-[#F5F2EB]">
+                  <img
+                    src={f.img}
+                    alt={f.name}
+                    className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                    loading="lazy"
+                  />
+                </div>
+
+                <div className="px-1 pb-1 sm:pb-2 text-center flex flex-col items-center">
+                  <h3 className="font-sans text-[13.5px] sm:text-[14.5px] font-bold text-[#111A15] leading-tight mb-1">
+                    {f.name}
+                  </h3>
+                  <div className="w-6 sm:w-8 h-[1.5px] bg-[#C9A227] opacity-85 my-1.5 rounded-full" />
+                  <p className="font-sans text-[10px] sm:text-[10.5px] text-[#5D6761] font-medium tracking-wide leading-[1.35] whitespace-pre-line">
+                    {f.role}
+                  </p>
+                </div>
               </div>
             ))}
           </div>
-        </div>
-      </section>
 
-      {/* Section: Building on GEL's teaching experience */}
-      <section className="bg-white py-12 sm:py-16">
-        <div className="mx-auto max-w-[1180px] px-5 sm:px-8">
-          <h2 className="font-serif font-semibold text-[1.95rem] sm:text-[2.35rem] leading-[1.12] tracking-[-0.02em] text-[#111A15]">
-            Building on GEL’s teaching experience
-          </h2>
-          <p className="mt-2.5 text-[13.5px] text-[#4A544E]">
-            Contributors to previous Global India Leadership Programme (GILP) cohorts include:
-          </p>
-
-          <div className="mt-7 grid grid-cols-1 md:grid-cols-2 border-y border-[#E5E2DA]">
-            {PREVIOUS_GILP_CONTRIBUTORS.map((person, idx) => (
-              <div
-                key={person.name}
-                className={`py-5 ${idx % 2 === 1 ? "md:border-l md:border-[#E5E2DA] md:pl-8" : "md:pr-8"} ${
-                  idx >= 2 ? "border-t border-[#E5E2DA]" : ""
-                }`}
-              >
-                <h3 className="font-serif text-[1.45rem] font-normal text-[#1A221E]">
-                  {person.name}
-                </h3>
-                <p className="mt-1 text-[13px] italic text-[#4A544E]">{person.topic}</p>
-              </div>
-            ))}
+          <div className="mt-10 pt-6 border-t border-[#E5E2DA] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs">
+            <div className="flex items-center gap-2.5 text-[#5D6761] font-serif italic text-[13.5px] sm:text-[14px]">
+              <div className="h-[1.5px] w-6 bg-[#095330]" />
+              <span>Faculty participation and programme content have evolved across cohorts.</span>
+            </div>
+            <button
+              type="button"
+              onClick={() => onSelectTab("registration")}
+              className="inline-flex items-center gap-1.5 font-sans text-[13px] font-semibold text-[#111A15] hover:text-[#095330] transition-colors whitespace-nowrap cursor-pointer"
+            >
+              <span>Learn more about our faculty</span>
+              <ArrowRight className="h-3.5 w-3.5" />
+            </button>
           </div>
-
-          <p className="mt-5 text-[12px] text-[#5D6761]">
-            These are previous GILP contributors. The full Leading Innovation faculty and speaker
-            line-up will be announced separately.
-          </p>
         </div>
       </section>
 
@@ -170,6 +286,48 @@ export function FacultyView({ onSelectTab }: ViewProps) {
         subtitle="Receive the confirmed faculty line-up, dates and application details."
         onRegister={() => onSelectTab("registration")}
       />
+
+      {selectedFaculty && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 p-4 backdrop-blur-xs"
+          onClick={() => setSelectedFaculty(null)}
+        >
+          <div
+            className="w-full max-w-lg rounded-2xl bg-white border border-[#E5E2DA] p-6 sm:p-8 shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-start justify-between gap-4">
+              <div className="flex items-center gap-4">
+                <img
+                  src={selectedFaculty.img}
+                  alt={selectedFaculty.name}
+                  className="h-16 w-16 rounded-xl object-cover object-top shrink-0"
+                />
+                <div>
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#0B4629]">
+                    {selectedFaculty.expertise}
+                  </p>
+                  <h3 className="mt-1 font-serif font-semibold text-2xl text-[#111A15]">
+                    {selectedFaculty.name}
+                  </h3>
+                  <p className="text-[12.5px] text-[#5D6761]">{selectedFaculty.institution}</p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setSelectedFaculty(null)}
+                aria-label="Close"
+                className="p-1 text-[#4A544E] hover:text-[#1A221E] cursor-pointer"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+            <p className="mt-5 text-[13.5px] leading-relaxed text-[#4A544E]">
+              {selectedFaculty.bio}
+            </p>
+          </div>
+        </div>
+      )}
 
       {researchOpen && (
         <div
@@ -452,7 +610,7 @@ export function LipRegistrationSection({ sourceTab = "Registration" }: { sourceT
         {/* Two-Column Content */}
         <div className="mt-10 sm:mt-12 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-0 items-stretch">
           {/* Left column: What happens next */}
-          <div className="lg:col-span-5 lg:pr-12 flex flex-col justify-between">
+          <div className="lg:col-span-5 lg:pr-12 space-y-8">
             <div className="space-y-8">
               <div>
                 <h3 className="font-serif font-semibold text-[1.75rem] leading-tight tracking-[-0.015em] text-white">
@@ -498,7 +656,32 @@ export function LipRegistrationSection({ sourceTab = "Registration" }: { sourceT
               </div>
             </div>
 
-            <div className="mt-10 lg:mt-12 space-y-5">
+            {/* Programme Snapshot Card */}
+            <div className="rounded-[6px] border border-white/15 bg-white/[0.05] p-5 space-y-3.5">
+              <p className="font-sans text-[10.5px] font-semibold uppercase tracking-[0.16em] text-[#E4C87F]">
+                Programme at a Glance
+              </p>
+              <dl className="grid grid-cols-2 gap-x-4 gap-y-3 font-sans text-[12.5px]">
+                <div>
+                  <dt className="text-white/60 text-[11px]">Dates</dt>
+                  <dd className="mt-0.5 font-semibold text-white">1–5 June 2027</dd>
+                </div>
+                <div>
+                  <dt className="text-white/60 text-[11px]">Location</dt>
+                  <dd className="mt-0.5 font-semibold text-white">Cambridge, UK</dd>
+                </div>
+                <div>
+                  <dt className="text-white/60 text-[11px]">Format</dt>
+                  <dd className="mt-0.5 font-semibold text-white">Five-day residential</dd>
+                </div>
+                <div>
+                  <dt className="text-white/60 text-[11px]">Certified by</dt>
+                  <dd className="mt-0.5 font-semibold text-white">Cambridge JBS</dd>
+                </div>
+              </dl>
+            </div>
+
+            <div className="space-y-5">
               <div className="border-t border-white/15 pt-6">
                 <p className="font-sans text-[13.5px] font-semibold text-white">
                   Led by Professor Jaideep Prabhu
@@ -757,8 +940,8 @@ export function RegistrationView({ onSelectTab }: ViewProps) {
         }
         subtitle="Take the next step in leading innovation."
         image={LIP_IMAGES.heroRegistration}
-        imageAlt="Executive discussion at a historic Cambridge table"
-        imageCaption="Illustrative executive discussion"
+        imageAlt="Executive delegates welcoming and connecting at Cambridge Judge Business School"
+        imageCaption="Programme arrival & registration"
         onBreadcrumbClick={handleBreadcrumb}
       />
 
