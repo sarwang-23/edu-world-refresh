@@ -177,7 +177,7 @@ export const FIVE_DAY_JOURNEY = [
   },
   {
     day: "DAY 04",
-    title: "Leadership left the classroom.",
+    title: "Beyond classroom teaching.",
     description:
       "Experience leadership beyond campus through sport, policy, communication and shared insight.",
     topics: ["Sport", "Policy", "Communication"],

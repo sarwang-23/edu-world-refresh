@@ -422,7 +422,7 @@ export function OverviewView({ onSelectTab }: ViewProps) {
               <GilpStatsGrid />
 
               <p className="mt-6 font-sans text-[11.5px] italic text-[#5D6761]">
-                Historical participation across GEL’s 2026 cohorts, not the new programme.
+                Historical participation across GEL’s 2026 cohorts.
               </p>
             </div>
 

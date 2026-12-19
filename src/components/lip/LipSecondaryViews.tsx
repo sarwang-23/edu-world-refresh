@@ -1190,8 +1190,7 @@ export function RegistrationView({ onSelectTab }: ViewProps) {
           <GilpStatsGrid />
 
           <p className="mt-6 text-[11.5px] italic text-[#5D6761]">
-            Historical participation across GEL’s Global India Leadership Programme (GILP) cohorts,
-            not the new programme.
+            Historical participation across GEL’s Global India Leadership Programme (GILP) cohorts.
           </p>
         </div>
       </section>
