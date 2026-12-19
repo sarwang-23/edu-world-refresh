@@ -8,6 +8,7 @@ import cambridgeJbsNav from "../assets/cambridge-jbs-nav.png";
 export function Nav() {
   const location = useLocation();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const isLipPage = location.pathname.startsWith("/programmes/lip");
 
   // Extra items not in the provided image are placed here
   const addons: { label: string; href: string }[] = [];
@@ -22,24 +23,32 @@ export function Nav() {
               alt="Global Education Lab"
               className="h-[34px] sm:h-[46px] xl:h-[56px] w-auto object-contain"
             />
-            <span
-              className="h-[26px] sm:h-[34px] xl:h-[40px] w-[2px] bg-[#0D5A2E] shrink-0"
-              aria-hidden="true"
-            />
-            <span className="flex flex-col text-[11px] sm:text-[14.5px] xl:text-[16.5px] font-bold leading-[1.06] tracking-[-0.015em] text-[#0D5A2E] whitespace-nowrap">
-              <span>Executive</span>
-              <span>Education</span>
-            </span>
+            {isLipPage && (
+              <>
+                <span
+                  className="h-[26px] sm:h-[34px] xl:h-[40px] w-[2px] bg-[#0D5A2E] shrink-0"
+                  aria-hidden="true"
+                />
+                <span className="flex flex-col text-[11px] sm:text-[14.5px] xl:text-[16.5px] font-bold leading-[1.06] tracking-[-0.015em] text-[#0D5A2E] whitespace-nowrap">
+                  <span>Executive</span>
+                  <span>Education</span>
+                </span>
+              </>
+            )}
           </Link>
-          <span
-            className="mx-2.5 sm:mx-5 xl:mx-7 h-[32px] sm:h-[44px] xl:h-[52px] w-px bg-[#DADAD8] shrink-0"
-            aria-hidden="true"
-          />
-          <img
-            src={cambridgeJbsNav}
-            alt="University of Cambridge Judge Business School"
-            className="h-[26px] sm:h-[40px] xl:h-[52px] w-auto object-contain shrink-0"
-          />
+          {isLipPage && (
+            <>
+              <span
+                className="mx-2.5 sm:mx-5 xl:mx-7 h-[32px] sm:h-[44px] xl:h-[52px] w-px bg-[#DADAD8] shrink-0"
+                aria-hidden="true"
+              />
+              <img
+                src={cambridgeJbsNav}
+                alt="University of Cambridge Judge Business School"
+                className="h-[26px] sm:h-[40px] xl:h-[52px] w-auto object-contain shrink-0"
+              />
+            </>
+          )}
         </div>
         <nav className="hidden items-center gap-6 xl:gap-8 2xl:gap-9 xl:flex">
           <Link

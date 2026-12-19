@@ -5,7 +5,7 @@ import jaideepPrabhuImg from "@/assets/faculty-jaideep.jpg";
 import businessSimulationImg from "@/assets/business_simulation_session.jpg";
 import samTullyImg from "@/assets/people/sam_tully.jpg";
 import lipCohortCollageImg from "@/assets/lip/lip-cohort-collage.png";
-import cambridgeJbsWhiteHero from "@/assets/lip/cambridge-jbs-white-hero.png";
+import cambridgeJbsNav from "@/assets/cambridge-jbs-nav.png";
 import gilpGallery1Img from "@/assets/gilp-gallery-1.jpg";
 import gilpGallery2Img from "@/assets/gilp-gallery-2.jpg";
 import gilpGallery3Img from "@/assets/gilp-gallery-3.jpg";
@@ -20,6 +20,41 @@ import gilpGallery11Img from "@/assets/gilp-gallery-11.jpg";
 import gilpGallery12Img from "@/assets/gilp-gallery-12.jpg";
 import gilpGallery13Img from "@/assets/gilp-gallery-13.jpg";
 import gilpGallery18Img from "@/assets/gilp-gallery-18.jpg";
+import logoGodrej from "@/assets/lip/org-logos/logo-godrej.png";
+import logoAakash from "@/assets/lip/org-logos/logo-aakash.png";
+import logoPratham from "@/assets/lip/org-logos/logo-pratham.png";
+import logoTmf from "@/assets/lip/org-logos/logo-tmf.png";
+import logoKao from "@/assets/lip/org-logos/logo-kao.png";
+import logoEfl from "@/assets/lip/org-logos/logo-efl.png";
+import logoBennett from "@/assets/lip/org-logos/logo-bennett.png";
+import logoRhenus from "@/assets/lip/org-logos/logo-rhenus.png";
+import logoRs from "@/assets/lip/org-logos/logo-rs.png";
+import logoMetro from "@/assets/lip/org-logos/logo-metro.png";
+import logoHsbc from "@/assets/lip/org-logos/logo-hsbc.png";
+import logoScms from "@/assets/lip/org-logos/logo-scms.png";
+import logoGalgotias from "@/assets/lip/org-logos/logo-galgotias.png";
+import logoThakorji from "@/assets/lip/org-logos/logo-thakorji.png";
+import logoBankdhofar from "@/assets/lip/org-logos/logo-bankdhofar.png";
+import logoIrm from "@/assets/lip/org-logos/logo-irm.png";
+
+const ORGANISATION_LOGOS = [
+  { src: logoBennett, alt: "Bennett University" },
+  { src: logoAakash, alt: "Aakash Healthcare" },
+  { src: logoPratham, alt: "Pratham UK" },
+  { src: logoTmf, alt: "TMF Group" },
+  { src: logoKao, alt: "Kao Corporation" },
+  { src: logoEfl, alt: "EFL" },
+  { src: logoGodrej, alt: "Godrej" },
+  { src: logoRhenus, alt: "Rhenus Logistics" },
+  { src: logoRs, alt: "RS" },
+  { src: logoMetro, alt: "Metro Heart Institute" },
+  { src: logoHsbc, alt: "HSBC" },
+  { src: logoScms, alt: "SCMS" },
+  { src: logoGalgotias, alt: "Galgotias University" },
+  { src: logoThakorji, alt: "Thakorji" },
+  { src: logoBankdhofar, alt: "Bank Dhofar" },
+  { src: logoIrm, alt: "IRM" },
+];
 
 const GILP_GALLERY_IMAGES = [
   { src: gilpGallery1Img, alt: "GILP participants smiling at dinner" },
@@ -91,13 +126,13 @@ export function OverviewView({ onSelectTab }: ViewProps) {
         extraContent={
           <div className="mt-6 space-y-5">
             {/* Certification Lockup */}
-            <div className="inline-flex flex-wrap items-center gap-4 rounded-[4px] bg-white/[0.06] px-4 py-3 ring-1 ring-white/12 backdrop-blur-[2px]">
+            <div className="inline-flex flex-wrap items-center gap-3.5 rounded-[4px] bg-white/[0.06] px-3.5 py-2.5 ring-1 ring-white/12 backdrop-blur-[2px]">
               <span className="font-sans text-[10.5px] font-semibold uppercase tracking-[0.16em] text-[#E4C87F]">
                 Certified by
               </span>
               <span className="hidden sm:inline-block h-7 w-px bg-white/20" aria-hidden="true" />
               <img
-                src={cambridgeJbsWhiteHero}
+                src={cambridgeJbsNav}
                 alt="University of Cambridge Judge Business School"
                 className="h-[34px] sm:h-[38px] w-auto object-contain"
               />
@@ -308,7 +343,7 @@ export function OverviewView({ onSelectTab }: ViewProps) {
             </button>
             <div className="aspect-video w-full overflow-hidden bg-black">
               <video
-                src="/Globalindialeadershipprogramme.mp4"
+                src="/lip-overview.mp4"
                 poster={jaideepPrabhuImg}
                 controls
                 autoPlay
@@ -397,6 +432,51 @@ export function OverviewView({ onSelectTab }: ViewProps) {
                 alt="Senior leaders cohorts at Cambridge Judge Business School"
                 className="w-full max-w-[440px] h-auto object-contain drop-shadow-[0_14px_28px_rgba(17,26,21,0.12)]"
               />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Section: Organisations Represented Marquee */}
+      <section className="bg-white py-12 sm:py-14 border-y border-[#E5E2DA] overflow-hidden">
+        <div className="mx-auto max-w-[1180px] px-5 sm:px-8 flex flex-col items-center gap-8">
+          <span className="font-sans text-[11px] sm:text-[12px] font-bold tracking-[0.2em] text-[#7A827C] uppercase text-center w-full">
+            A selection of organisations represented
+          </span>
+
+          <style>{`
+            @keyframes lip-org-marquee-ltr {
+              0%   { transform: translateX(-33.333%); }
+              100% { transform: translateX(0); }
+            }
+            .lip-org-marquee-track {
+              display: flex;
+              width: max-content;
+              animation: lip-org-marquee-ltr 35s linear infinite;
+            }
+            .lip-org-marquee-track:hover {
+              animation-play-state: paused;
+            }
+          `}</style>
+
+          <div className="relative w-full overflow-hidden">
+            <div className="lip-org-marquee-track items-center">
+              {[...Array(3)].map((_, idx) => (
+                <div
+                  key={idx}
+                  className="flex items-center gap-10 sm:gap-14 shrink-0 pr-10 sm:pr-14"
+                >
+                  {ORGANISATION_LOGOS.map((logo) => (
+                    <img
+                      key={`${idx}-${logo.alt}`}
+                      src={logo.src}
+                      alt={logo.alt}
+                      loading="lazy"
+                      className="h-9 sm:h-11 w-auto object-contain mix-blend-multiply"
+                    />
+                  ))}
+                </div>
+              ))}
             </div>
           </div>
         </div>

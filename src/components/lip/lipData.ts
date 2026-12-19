@@ -430,6 +430,10 @@ export async function submitLipInterest(payload: LipInterestPayload): Promise<vo
       organisation: payload.organisation.trim(),
       designation: payload.role.trim(),
       programmes: ["Leading Innovation Programme (LIP)"],
+      programmeName: "Leading Innovation Programme (LIP)",
+      programmeDates: "1–5 June 2027",
+      programmeLocation: "Cambridge, UK",
+      sendConfirmationEmail: true,
       message: [
         `Country: ${payload.country}`,
         payload.challenge ? `Challenge: ${payload.challenge}` : "",
