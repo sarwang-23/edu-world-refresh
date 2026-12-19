@@ -184,11 +184,11 @@ function GILPStoriesPage() {
       <header className="border-b border-white/5 bg-black/10 backdrop-blur-md sticky top-0 z-50">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10 h-16 sm:h-20 flex items-center justify-between">
           <Link
-            to="/programmes/gilp"
+            to="/programmes/lip"
             className="inline-flex items-center gap-2 text-stone-400 hover:text-white transition-colors text-[13px] sm:text-[14px] font-bold"
           >
             <ArrowLeft className="h-4 w-4" />
-            Back to GILP
+            Back to LIP
           </Link>
           <img src={logoJBS} alt="Cambridge Judge Business School" className="h-7 sm:h-9 opacity-90 object-contain" />
         </div>
@@ -286,12 +286,12 @@ function GILPStoriesPage() {
         <div className="mt-14 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pt-6" style={{ borderTop: "1px solid rgba(255,255,255,0.08)" }}>
           <p className="text-[17px] font-serif italic text-stone-400">Ideas. People. Possibilities.</p>
           <Link
-            to="/programmes/gilp"
+            to="/programmes/lip"
             className="inline-flex items-center gap-2 rounded-xl px-6 py-3 text-[13px] font-bold transition-all hover:opacity-90"
             style={{ background: "linear-gradient(90deg, #C9A227, #F0D060, #C9A227)", color: "#0A1F0D" }}
           >
             <ArrowLeft className="h-4 w-4" />
-            Back to GILP Programme
+            Back to LIP Programme
           </Link>
         </div>
       </div>

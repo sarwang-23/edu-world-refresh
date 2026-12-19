@@ -1,8 +1,10 @@
 import { Link, useNavigate } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight, Play, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, Calendar, ChevronLeft, ChevronRight, MapPin, Play, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import jaideepPrabhuImg from "@/assets/faculty-jaideep.jpg";
+import samTullyImg from "@/assets/people/sam_tully.jpg";
 import lipCohortCollageImg from "@/assets/lip/lip-cohort-collage.png";
+import cambridgeJbsWhiteHero from "@/assets/lip/cambridge-jbs-white-hero.png";
 import {
   FIT_CRITERIA,
   FIVE_DAY_JOURNEY,
@@ -17,8 +19,7 @@ import {
   type LipTabId,
 } from "./lipData";
 import { GilpStatsGrid, LipHero, LipInlineRegistrationForm, LipSubNav } from "./LipShared";
-import logoJBS from "@/assets/cambridge-jbs-cropped.png";
-import logoElab from "@/assets/logo-elab.png";
+import { LipRegistrationSection } from "./LipSecondaryViews";
 
 interface ViewProps {
   onSelectTab: (tab: LipTabId) => void;
@@ -42,6 +43,7 @@ export function OverviewView({ onSelectTab }: ViewProps) {
   return (
     <div>
       <LipHero
+        eyebrow="Executive Education"
         title={
           <>
             <span className="whitespace-nowrap">Leading Innovation</span>
@@ -50,69 +52,73 @@ export function OverviewView({ onSelectTab }: ViewProps) {
           </>
         }
         subtitle="For senior executives & entrepreneurs in emerging markets."
-        image={LIP_IMAGES.peerGroup}
-        imageAlt="Executive programme participants discussing a business challenge"
+        image={LIP_IMAGES.heroLecture}
+        imageAlt="Executive programme participants engaged in a lecture hall session at Cambridge"
         imageCaption="Programme experience"
         extraContent={
-          <div className="mt-5 space-y-4">
-            <p className="text-[14px] font-semibold text-white">
-              Create more value. Build your next competitive advantage.
-            </p>
-            <p className="text-[13.5px] leading-relaxed text-white/85 max-w-md">
-              Explore frugal innovation, AI and strategic leadership for the decisions shaping your
-              business.
-            </p>
-            <div className="pt-2">
+          <div className="mt-6 space-y-5">
+            {/* Certification Lockup */}
+            <div className="inline-flex flex-wrap items-center gap-4 rounded-[4px] bg-white/[0.06] px-4 py-3 ring-1 ring-white/12 backdrop-blur-[2px]">
+              <span className="font-sans text-[10.5px] font-semibold uppercase tracking-[0.16em] text-[#E4C87F]">
+                Certified by
+              </span>
+              <span className="hidden sm:inline-block h-7 w-px bg-white/20" aria-hidden="true" />
+              <img
+                src={cambridgeJbsWhiteHero}
+                alt="University of Cambridge Judge Business School"
+                className="h-[34px] sm:h-[38px] w-auto object-contain"
+              />
+            </div>
+
+            {/* Date & Location */}
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 font-sans text-[13px] font-medium text-[#F4EFE6]">
+              <span className="inline-flex items-center gap-2">
+                <Calendar className="h-3.5 w-3.5 text-[#E4C87F] shrink-0" />
+                <span>1–5 June 2027</span>
+              </span>
+              <span className="hidden sm:inline-block h-3.5 w-px bg-white/25" aria-hidden="true" />
+              <span className="inline-flex items-center gap-1.5 text-white/90">
+                <MapPin className="h-3.5 w-3.5 text-[#E4C87F] shrink-0" />
+                <span>Cambridge, UK</span>
+              </span>
+            </div>
+
+            {/* Value Proposition */}
+            <div className="border-t border-white/12 pt-4 max-w-[440px] space-y-2">
+              <p className="font-sans text-[14.5px] font-semibold tracking-[-0.01em] text-white">
+                Create more value. Build your next competitive advantage.
+              </p>
+              <p className="font-sans text-[13.5px] leading-[1.65] text-white/80">
+                Explore frugal innovation, AI and strategic leadership for the decisions shaping
+                your business.
+              </p>
+            </div>
+
+            {/* Primary CTA */}
+            <div className="pt-1">
               <button
                 type="button"
                 onClick={() => onSelectTab("registration")}
-                className="inline-flex items-center gap-3 bg-[#F4EFE6] hover:bg-[#EAE3D5] text-[#0B4629] text-[13px] font-medium px-6 py-3 rounded-[2px] transition-colors cursor-pointer"
+                className="group inline-flex items-center gap-3 rounded-[3px] bg-[#F4EFE6] hover:bg-white px-6 py-3.5 font-sans text-[13px] font-semibold tracking-[0.01em] text-[#0B4629] shadow-[0_8px_24px_-8px_rgba(0,0,0,0.35)] transition-all cursor-pointer"
               >
                 <span>Register your interest</span>
-                <ArrowRight className="h-3.5 w-3.5" />
+                <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
               </button>
             </div>
           </div>
         }
       />
 
-      {/* Delivered in Collaboration With Strip */}
-      <section className="bg-white border-b border-[#E5E2DA] py-6 sm:py-7">
-        <div className="mx-auto max-w-[1180px] px-5 sm:px-8">
-          <p className="text-center text-[13px] sm:text-[15px] font-semibold uppercase tracking-[0.24em] text-[#0B5A4A]">
-            Delivered in collaboration with
-          </p>
-          <div className="mt-5 flex items-center justify-center gap-10 sm:gap-16">
-            <img
-              src={logoJBS}
-              alt="University of Cambridge Judge Business School"
-              className="h-[58px] sm:h-[68px] w-auto object-contain"
-              loading="lazy"
-            />
-            <div className="h-[58px] w-px bg-[#D8D4CA]" />
-            <img
-              src={logoElab}
-              alt="King's College E-Lab"
-              className="h-[46px] sm:h-[56px] w-auto object-contain"
-              loading="lazy"
-            />
-          </div>
-        </div>
-      </section>
-
       {/* Metadata Strip */}
       <section className="bg-[#F5F2EB] border-b border-[#E5E2DA] py-5">
         <div className="mx-auto max-w-[1180px] px-5 sm:px-8 text-center">
           <div className="flex flex-wrap items-center justify-center gap-y-2 text-[13px] font-medium text-[#1A221E]">
-            <span className="px-4 sm:px-8">Proposed 2027 cohort</span>
+            <span className="px-4 sm:px-8">1-5 June 2027</span>
             <span className="hidden sm:inline-block h-4 w-px bg-[#D0CCC2]" />
             <span className="px-4 sm:px-8">Cambridge, UK</span>
             <span className="hidden sm:inline-block h-4 w-px bg-[#D0CCC2]" />
-            <span className="px-4 sm:px-8">Proposed five-day format</span>
+            <span className="px-4 sm:px-8">five-day format</span>
           </div>
-          <p className="mt-2.5 text-[11px] text-[#5D6761]">
-            Dates, fee and final programme arrangements to be confirmed.
-          </p>
         </div>
       </section>
 
@@ -364,79 +370,90 @@ export function OverviewView({ onSelectTab }: ViewProps) {
       </section>
 
       {/* Section: Testimonial */}
-      <section className="bg-white py-14 sm:py-20">
+      <section className="bg-white py-16 sm:py-22">
         <div className="mx-auto max-w-[1180px] px-5 sm:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            <div className="lg:col-span-7 lg:pr-10">
-              <blockquote className="font-serif font-medium text-[1.65rem] sm:text-[2.05rem] leading-[1.28] tracking-[-0.015em] text-[#111A15] text-balance">
-                “Frugal innovation came alive during the programme as a practical necessity, not
-                theory.”
-              </blockquote>
-              <div className="mt-6 border-l-[2px] border-[#095330] pl-4 font-sans text-[13px] text-[#4A544E] space-y-0.5">
-                <p className="font-semibold text-[#111A15]">Dr Aashish Chaudhry</p>
-                <p>Managing Director, Aakash Healthcare, India</p>
-                <p className="text-[#6B746E]">GILP participant, 2026</p>
+          <div className="relative grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center rounded-[8px] border border-[#E7E3DA] bg-[#FAF8F4] px-6 py-10 sm:px-12 sm:py-14 shadow-[0_18px_50px_-24px_rgba(17,26,21,0.16)]">
+            <div className="lg:col-span-7">
+              <div className="mb-5 flex items-center gap-2.5">
+                <span className="h-[2px] w-6 bg-[#095330]" aria-hidden="true" />
+                <span className="font-sans text-[11px] font-semibold uppercase tracking-[0.16em] text-[#095330]">
+                  Participant Perspective
+                </span>
               </div>
+
+              <span
+                aria-hidden="true"
+                className="block font-serif text-[4.5rem] leading-[0.55] text-[#095330]/18 select-none mb-2"
+              >
+                “
+              </span>
+
+              <blockquote className="font-serif font-medium text-[1.45rem] sm:text-[1.78rem] leading-[1.36] tracking-[-0.015em] text-[#111A15] text-balance">
+                I was privileged to attend the Global Education Lab’s Global India Leadership
+                Programme at the Cambridge Judge Business School… Somewhere everyone should visit at
+                least once, you will not be disappointed. That is why I called it a{" "}
+                <span className="italic text-[#095330]">Rolls Royce</span>.
+              </blockquote>
+
+              <div className="mt-7 flex flex-wrap items-center justify-between gap-5 border-t border-[#E0DCD2] pt-6">
+                <div className="flex items-center gap-4">
+                  <span className="h-10 w-[2.5px] rounded-full bg-[#095330] shrink-0" aria-hidden="true" />
+                  <div className="font-sans">
+                    <p className="text-[14.5px] font-semibold text-[#111A15] leading-snug">
+                      Sam Tully
+                    </p>
+                    <p className="text-[12.5px] text-[#525C56] leading-snug">
+                      Trustee, Pratham UK
+                    </p>
+                  </div>
+                </div>
+
+                <span className="inline-flex items-center rounded-full border border-[#095330]/20 bg-[#095330]/[0.06] px-3 py-1 font-sans text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#095330]">
+                  GILP Delegate
+                </span>
+              </div>
+
               <div className="mt-7">
                 <Link
                   to="/gilp-stories"
-                  className="inline-flex items-center gap-2 font-sans text-[13px] font-semibold text-[#111A15] border-b-[1.5px] border-[#095330] pb-1 hover:text-[#095330] transition-colors"
+                  className="group inline-flex items-center gap-2 font-sans text-[13px] font-semibold text-[#111A15] border-b-[1.5px] border-[#095330] pb-1 hover:text-[#095330] transition-colors"
                 >
                   <span>Read previous participant stories</span>
-                  <ArrowRight className="h-3.5 w-3.5" />
+                  <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
                 </Link>
               </div>
             </div>
 
-            <div className="lg:col-span-5">
-              <div className="aspect-[16/10] w-full overflow-hidden rounded-[6px] shadow-[0_18px_40px_-15px_rgba(17,26,21,0.2)] ring-1 ring-black/5">
-                <img
-                  src={LIP_IMAGES.windowRoom}
-                  alt="Historic Cambridge college room"
-                  className="h-full w-full object-cover"
+            <div className="lg:col-span-5 flex justify-center lg:justify-end">
+              <div className="relative w-full max-w-[390px]">
+                <div
+                  aria-hidden="true"
+                  className="hidden sm:block absolute -bottom-3 -right-3 inset-0 rounded-[8px] border border-[#C9A227]/40 bg-[#EFEBE0]"
                 />
+                <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[6px] bg-[#D9DCE0] shadow-[0_20px_45px_-18px_rgba(17,26,21,0.3)] ring-1 ring-black/5">
+                  <img
+                    src={samTullyImg}
+                    alt="Sam Tully, Trustee, Pratham UK"
+                    className="h-full w-full object-cover object-top"
+                  />
+                  <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/55 to-transparent" />
+                  <div className="absolute bottom-3.5 left-4 right-4 flex items-center justify-between text-white">
+                    <span className="font-sans text-[11px] font-semibold uppercase tracking-[0.12em] text-white/95 drop-shadow-sm">
+                      Sam Tully
+                    </span>
+                    <span className="font-sans text-[10.5px] font-medium text-[#F4EFE6]/90 drop-shadow-sm">
+                      Cambridge JBS
+                    </span>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Section: Dark Green Build what comes next + Inline Form */}
-      <section className="bg-[#0B4629] py-16 sm:py-20 text-white">
-        <div className="mx-auto max-w-[1180px] px-5 sm:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-            <div className="lg:col-span-5 flex flex-col justify-between h-full">
-              <div>
-                <h2 className="font-serif font-semibold text-[2.5rem] sm:text-[2.95rem] leading-[1.06] tracking-[-0.02em] text-white">
-                  Build what
-                  <br />
-                  comes next.
-                </h2>
-                <p className="mt-4 font-sans text-[14px] leading-[1.68] text-white/85 max-w-sm">
-                  Be first to receive confirmed dates, fees and application details for the Leading
-                  Innovation Programme.
-                </p>
-              </div>
-
-              <div className="mt-10 pt-6">
-                <div className="w-8 h-px bg-white/40 mb-4" />
-                <Link
-                  to="/contact"
-                  search={{ source: "Leading Innovation Programme" }}
-                  className="inline-flex items-center gap-2 font-sans text-[13px] font-semibold text-white hover:text-white/80 transition-colors"
-                >
-                  <span>Discuss your fit with GEL</span>
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </Link>
-              </div>
-            </div>
-
-            <div className="lg:col-span-7">
-              <LipInlineRegistrationForm sourceTab="Overview" />
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* Section: Build what comes next. */}
+      <LipRegistrationSection sourceTab="Overview" />
     </div>
   );
 }

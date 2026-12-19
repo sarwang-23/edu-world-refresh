@@ -1,6 +1,7 @@
 import { COUNTRY_CODES } from "@/data/countryCodes";
 
 import heroOverviewImg from "@/assets/lip/lip-hero-overview.jpg";
+import heroLectureImg from "@/assets/lip/lip-hero-lecture.jpg";
 import heroRegistrationImg from "@/assets/lip/lip-hero-registration.jpg";
 import heroWhoAttendsImg from "@/assets/lip/lip-hero-who-attends.jpg";
 import heroDetailsImg from "@/assets/lip/lip-hero-details.jpg";
@@ -36,6 +37,7 @@ export const LIP_TABS: { id: LipTabId; label: string }[] = [
 
 export const LIP_IMAGES = {
   heroOverview: heroOverviewImg,
+  heroLecture: heroLectureImg,
   heroRegistration: heroRegistrationImg,
   heroWhoAttends: heroWhoAttendsImg,
   heroFaculty: cambridgeCourtyardImg,
@@ -379,6 +381,8 @@ const WEB_APP_URL =
 export interface LipInterestPayload {
   fullName: string;
   email: string;
+  phoneCode?: string;
+  phone?: string;
   organisation: string;
   role: string;
   country: string;
@@ -404,8 +408,8 @@ export async function submitLipInterest(payload: LipInterestPayload): Promise<vo
       firstName,
       lastName,
       email: payload.email.trim(),
-      phoneCode: "",
-      phone: "",
+      phoneCode: payload.phoneCode?.trim() || "",
+      phone: payload.phone?.trim() || "",
       organisation: payload.organisation.trim(),
       designation: payload.role.trim(),
       programmes: ["Leading Innovation Programme (LIP)"],

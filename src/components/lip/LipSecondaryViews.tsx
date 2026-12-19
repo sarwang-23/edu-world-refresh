@@ -1,6 +1,7 @@
 import { Link, useNavigate } from "@tanstack/react-router";
 import { CheckCircle2, Loader2, X } from "lucide-react";
 import { useState } from "react";
+import { COUNTRY_CODES } from "@/data/countryCodes";
 import {
   FACULTY_PILLARS,
   LIP_COUNTRIES,
@@ -387,14 +388,14 @@ export function DetailsView({ onSelectTab }: ViewProps) {
 }
 
 /**
- * View 6: Registration — matches Image 2.
+ * Reusable "Build what comes next." two-column registration section.
  */
-export function RegistrationView({ onSelectTab }: ViewProps) {
-  const navigate = useNavigate();
-
+export function LipRegistrationSection({ sourceTab = "Registration" }: { sourceTab?: string }) {
   const [formData, setFormData] = useState({
     fullName: "",
     email: "",
+    phoneCode: "+44",
+    phone: "",
     organisation: "",
     role: "",
     country: "",
@@ -403,23 +404,20 @@ export function RegistrationView({ onSelectTab }: ViewProps) {
   });
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
 
-  const handleBreadcrumb = (crumb: string) => {
-    if (crumb === "Programmes") navigate({ to: "/programmes" });
-    else if (crumb === "Leading Innovation Programme") onSelectTab("overview");
-  };
-
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setStatus("submitting");
     try {
       await submitLipInterest({
         ...formData,
-        sourceTab: "Registration",
+        sourceTab,
       });
       setStatus("success");
       setFormData({
         fullName: "",
         email: "",
+        phoneCode: "+44",
+        phone: "",
         organisation: "",
         role: "",
         country: "",
@@ -429,6 +427,320 @@ export function RegistrationView({ onSelectTab }: ViewProps) {
     } catch {
       setStatus("error");
     }
+  };
+
+  return (
+    <section className="bg-[#0B4629] py-16 sm:py-22 text-white">
+      <div className="mx-auto max-w-[1180px] px-5 sm:px-8">
+        {/* Section Header */}
+        <div className="max-w-2xl pb-10 sm:pb-12 border-b border-white/15">
+          <div className="mb-3 flex items-center gap-2.5">
+            <span className="h-[2px] w-6 bg-[#E4C87F]" aria-hidden="true" />
+            <span className="font-sans text-[11px] font-semibold uppercase tracking-[0.16em] text-[#E4C87F]">
+              Register Your Interest
+            </span>
+          </div>
+          <h2 className="font-serif font-semibold text-[2.3rem] sm:text-[2.85rem] leading-[1.06] tracking-[-0.02em] text-white">
+            Build what comes next.
+          </h2>
+          <p className="mt-3.5 font-sans text-[14px] sm:text-[14.5px] leading-[1.68] text-white/80 max-w-xl">
+            For senior executives &amp; entrepreneurs in emerging markets. Receive confirmed dates,
+            fees and application details for the Leading Innovation Programme.
+          </p>
+        </div>
+
+        {/* Two-Column Content */}
+        <div className="mt-10 sm:mt-12 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-0 items-stretch">
+          {/* Left column: What happens next */}
+          <div className="lg:col-span-5 lg:pr-12 flex flex-col justify-between">
+            <div className="space-y-8">
+              <div>
+                <h3 className="font-serif font-semibold text-[1.75rem] leading-tight tracking-[-0.015em] text-white">
+                  What happens next
+                </h3>
+                <p className="mt-1.5 font-sans text-[12px] text-white/65">
+                  A simple, no-obligation enquiry process.
+                </p>
+              </div>
+
+              <div className="space-y-6">
+                {[
+                  {
+                    num: "01",
+                    title: "Programme announcements",
+                    desc: "Receive the confirmed prospectus, dates and fee information as they become available.",
+                  },
+                  {
+                    num: "02",
+                    title: "Application information",
+                    desc: "Understand the programme requirements and how to apply when applications open.",
+                  },
+                  {
+                    num: "03",
+                    title: "A conversation, if useful",
+                    desc: "Request a discussion with GEL about your experience, ambitions and programme fit.",
+                  },
+                ].map((step) => (
+                  <div key={step.num} className="flex items-start gap-4">
+                    <span className="font-serif font-semibold text-[1.1rem] leading-none text-[#E4C87F] pt-0.5 tabular-nums shrink-0">
+                      {step.num}
+                    </span>
+                    <div>
+                      <h4 className="font-sans text-[13.5px] font-semibold text-white leading-snug">
+                        {step.title}
+                      </h4>
+                      <p className="mt-1.5 font-sans text-[12.5px] leading-[1.6] text-white/75">
+                        {step.desc}
+                      </p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="mt-10 lg:mt-12 space-y-5">
+              <div className="border-t border-white/15 pt-6">
+                <p className="font-sans text-[13.5px] font-semibold text-white">
+                  Led by Professor Jaideep Prabhu
+                </p>
+                <p className="mt-0.5 font-sans text-[12.5px] text-[#E4C87F]">Programme Director</p>
+                <p className="mt-3 font-sans text-[12.5px] italic text-white/75 leading-[1.6]">
+                  “A new perspective on innovation, grounded in the realities of your market.”
+                </p>
+              </div>
+
+              <div className="border-t border-white/15 pt-4">
+                <p className="font-sans text-[12px] text-white/70 leading-relaxed">
+                  Registering interest is free. No payment is required at this stage.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* Right column: Tell us about yourself */}
+          <div className="lg:col-span-7 lg:border-l lg:border-white/15 lg:pl-12">
+            <div>
+              <h3 className="font-serif font-semibold text-[1.75rem] leading-tight tracking-[-0.015em] text-white">
+                Tell us about yourself
+              </h3>
+              <p className="mt-1.5 font-sans text-[12px] text-white/65">
+                Required fields are marked *
+              </p>
+            </div>
+
+            {status === "success" ? (
+              <div className="mt-7 rounded-[4px] border border-white/20 bg-white/10 p-8 text-center space-y-3 backdrop-blur-sm">
+                <CheckCircle2 className="h-10 w-10 text-[#E4C87F] mx-auto" />
+                <h4 className="font-serif font-semibold text-2xl text-white">
+                  Thank you for registering your interest
+                </h4>
+                <p className="font-sans text-[13.5px] text-white/85 max-w-md mx-auto leading-relaxed">
+                  Our team has received your details and will send confirmed dates, fees and
+                  application information for the Leading Innovation Programme as soon as they are
+                  released.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setStatus("idle")}
+                  className="mt-2 font-sans text-[12.5px] font-semibold text-[#E4C87F] underline underline-offset-2 cursor-pointer"
+                >
+                  Submit another registration
+                </button>
+              </div>
+            ) : (
+              <form onSubmit={handleSubmit} className="mt-7 space-y-5">
+                <div>
+                  <label className="block font-sans text-[12px] font-semibold tracking-[0.01em] text-white/95 mb-1.5">
+                    Full name *
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    placeholder="Enter your full name"
+                    value={formData.fullName}
+                    onChange={(e) => setFormData((p) => ({ ...p, fullName: e.target.value }))}
+                    className="w-full h-11 px-3.5 font-sans text-[13.5px] text-[#111A15] placeholder:text-[#86908A] border border-white/20 rounded-[3px] bg-white focus:outline-none focus:ring-2 focus:ring-[#E4C87F]/75"
+                  />
+                </div>
+
+                <div>
+                  <label className="block font-sans text-[12px] font-semibold tracking-[0.01em] text-white/95 mb-1.5">
+                    Email address *
+                  </label>
+                  <input
+                    type="email"
+                    required
+                    placeholder="name@company.com"
+                    value={formData.email}
+                    onChange={(e) => setFormData((p) => ({ ...p, email: e.target.value }))}
+                    className="w-full h-11 px-3.5 font-sans text-[13.5px] text-[#111A15] placeholder:text-[#86908A] border border-white/20 rounded-[3px] bg-white focus:outline-none focus:ring-2 focus:ring-[#E4C87F]/75"
+                  />
+                  <p className="mt-1.5 font-sans text-[11px] italic text-white/65">
+                    Use the address you prefer for programme correspondence.
+                  </p>
+                </div>
+
+                <div>
+                  <label className="block font-sans text-[12px] font-semibold tracking-[0.01em] text-white/95 mb-1.5">
+                    Mobile number *
+                  </label>
+                  <div className="flex gap-2.5">
+                    <select
+                      aria-label="Country dial code"
+                      value={formData.phoneCode}
+                      onChange={(e) => setFormData((p) => ({ ...p, phoneCode: e.target.value }))}
+                      className="w-[116px] sm:w-[128px] shrink-0 h-11 px-3 font-sans text-[13px] font-medium text-[#111A15] border border-white/20 rounded-[3px] bg-white focus:outline-none focus:ring-2 focus:ring-[#E4C87F]/75"
+                    >
+                      {COUNTRY_CODES.map((c) => (
+                        <option key={`${c.iso}-${c.code}`} value={c.code}>
+                          {c.iso} {c.code}
+                        </option>
+                      ))}
+                    </select>
+                    <input
+                      type="tel"
+                      required
+                      placeholder="Enter mobile number"
+                      value={formData.phone}
+                      onChange={(e) => setFormData((p) => ({ ...p, phone: e.target.value }))}
+                      className="w-full h-11 px-3.5 font-sans text-[13.5px] text-[#111A15] placeholder:text-[#86908A] border border-white/20 rounded-[3px] bg-white focus:outline-none focus:ring-2 focus:ring-[#E4C87F]/75"
+                    />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label className="block font-sans text-[12px] font-semibold tracking-[0.01em] text-white/95 mb-1.5">
+                      Organisation *
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      placeholder="Company or institution"
+                      value={formData.organisation}
+                      onChange={(e) =>
+                        setFormData((p) => ({ ...p, organisation: e.target.value }))
+                      }
+                      className="w-full h-11 px-3.5 font-sans text-[13.5px] text-[#111A15] placeholder:text-[#86908A] border border-white/20 rounded-[3px] bg-white focus:outline-none focus:ring-2 focus:ring-[#E4C87F]/75"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block font-sans text-[12px] font-semibold tracking-[0.01em] text-white/95 mb-1.5">
+                      Current role *
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      placeholder="Your title"
+                      value={formData.role}
+                      onChange={(e) => setFormData((p) => ({ ...p, role: e.target.value }))}
+                      className="w-full h-11 px-3.5 font-sans text-[13.5px] text-[#111A15] placeholder:text-[#86908A] border border-white/20 rounded-[3px] bg-white focus:outline-none focus:ring-2 focus:ring-[#E4C87F]/75"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block font-sans text-[12px] font-semibold tracking-[0.01em] text-white/95 mb-1.5">
+                    Country where you work *
+                  </label>
+                  <select
+                    required
+                    value={formData.country}
+                    onChange={(e) => setFormData((p) => ({ ...p, country: e.target.value }))}
+                    className="w-full h-11 px-3.5 font-sans text-[13.5px] text-[#111A15] border border-white/20 rounded-[3px] bg-white focus:outline-none focus:ring-2 focus:ring-[#E4C87F]/75"
+                  >
+                    <option value="">Select country</option>
+                    {LIP_COUNTRIES.map((country) => (
+                      <option key={country} value={country}>
+                        {country}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div>
+                  <label className="block font-sans text-[12px] font-semibold tracking-[0.01em] text-white/95 mb-1.5">
+                    What innovation or growth challenge would you like to explore?{" "}
+                    <span className="font-normal text-white/65">(optional)</span>
+                  </label>
+                  <textarea
+                    rows={3}
+                    placeholder="Briefly describe a priority or question you would like to address..."
+                    value={formData.challenge}
+                    onChange={(e) => setFormData((p) => ({ ...p, challenge: e.target.value }))}
+                    className="w-full p-3.5 font-sans text-[13.5px] text-[#111A15] placeholder:text-[#86908A] border border-white/20 rounded-[3px] bg-white resize-none focus:outline-none focus:ring-2 focus:ring-[#E4C87F]/75"
+                  />
+                </div>
+
+                <label className="flex items-center gap-2.5 font-sans text-[12.5px] text-white/90 cursor-pointer pt-1">
+                  <input
+                    type="checkbox"
+                    checked={formData.wantsDiscussion}
+                    onChange={(e) =>
+                      setFormData((p) => ({ ...p, wantsDiscussion: e.target.checked }))
+                    }
+                    className="h-4 w-4 rounded-[2px] border-white/30 accent-[#E4C87F] shrink-0"
+                  />
+                  <span>I would like to discuss whether the programme is right for me.</span>
+                </label>
+
+                <p className="font-sans text-[11.5px] text-white/70 leading-relaxed">
+                  GEL will use your details to respond to this programme enquiry. Read our{" "}
+                  <Link
+                    to="/privacy-policy"
+                    className="underline underline-offset-2 text-white hover:text-[#E4C87F]"
+                  >
+                    Privacy Notice
+                  </Link>
+                  .
+                </p>
+
+                {status === "error" && (
+                  <p className="font-sans text-[12px] text-[#FCD34D]">
+                    Something went wrong submitting your enquiry. Please try again or email
+                    info@globaledulab.com.
+                  </p>
+                )}
+
+                <div className="pt-1">
+                  <button
+                    type="submit"
+                    disabled={status === "submitting"}
+                    className="w-full bg-[#F4EFE6] hover:bg-white text-[#0B4629] font-sans text-[13.5px] font-semibold h-12 rounded-[3px] inline-flex items-center justify-center gap-2 shadow-sm transition-colors cursor-pointer disabled:opacity-70"
+                  >
+                    {status === "submitting" ? (
+                      <>
+                        <Loader2 className="h-4 w-4 animate-spin" />
+                        <span>Submitting...</span>
+                      </>
+                    ) : (
+                      <span>Register your interest</span>
+                    )}
+                  </button>
+                </div>
+
+                <p className="font-sans text-[11px] text-white/65 text-center sm:text-left">
+                  Registration of interest is not an application and does not guarantee admission.
+                </p>
+              </form>
+            )}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/**
+ * View 6: Registration — matches Image 2.
+ */
+export function RegistrationView({ onSelectTab }: ViewProps) {
+  const navigate = useNavigate();
+
+  const handleBreadcrumb = (crumb: string) => {
+    if (crumb === "Programmes") navigate({ to: "/programmes" });
+    else if (crumb === "Leading Innovation Programme") onSelectTab("overview");
   };
 
   return (
@@ -453,244 +765,7 @@ export function RegistrationView({ onSelectTab }: ViewProps) {
       <LipSubNav activeTab="registration" onSelectTab={onSelectTab} />
 
       {/* Section: Build what comes next. */}
-      <section className="bg-white py-12 sm:py-16">
-        <div className="mx-auto max-w-[1180px] px-5 sm:px-8">
-          <h2 className="font-serif font-semibold text-[2.1rem] sm:text-[2.55rem] leading-[1.1] tracking-[-0.02em] text-[#111A15]">
-            Build what comes next.
-          </h2>
-          <p className="mt-3 text-[13.5px] leading-relaxed text-[#4A544E] max-w-2xl">
-            For senior executives &amp; entrepreneurs in emerging markets. Receive confirmed dates,
-            fees and application details for the Leading Innovation Programme.
-          </p>
-
-          <div className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-0 items-start">
-            {/* Left column: What happens next */}
-            <div className="lg:col-span-5 lg:pr-10 space-y-6">
-              <h3 className="font-serif font-semibold text-[1.6rem] tracking-[-0.015em] text-[#111A15]">
-                What happens next
-              </h3>
-
-              <div className="space-y-5">
-                <div>
-                  <h4 className="text-[13.5px] font-semibold text-[#1A221E]">
-                    Programme announcements
-                  </h4>
-                  <p className="mt-1 text-[12.5px] leading-relaxed text-[#4A544E]">
-                    Receive the confirmed prospectus, dates and fee information as they become
-                    available.
-                  </p>
-                </div>
-
-                <div>
-                  <h4 className="text-[13.5px] font-semibold text-[#1A221E]">
-                    Application information
-                  </h4>
-                  <p className="mt-1 text-[12.5px] leading-relaxed text-[#4A544E]">
-                    Understand the programme requirements and how to apply when applications open.
-                  </p>
-                </div>
-
-                <div>
-                  <h4 className="text-[13.5px] font-semibold text-[#1A221E]">
-                    A conversation, if useful
-                  </h4>
-                  <p className="mt-1 text-[12.5px] leading-relaxed text-[#4A544E]">
-                    Request a discussion with GEL about your experience, ambitions and programme
-                    fit.
-                  </p>
-                </div>
-              </div>
-
-              <div className="border-t border-[#E5E2DA] pt-5">
-                <p className="text-[13.5px] font-semibold text-[#1A221E]">
-                  Led by Professor Jaideep Prabhu
-                </p>
-                <p className="text-[12.5px] text-[#4A544E]">Programme Director</p>
-                <p className="mt-3 text-[12.5px] italic text-[#4A544E] leading-relaxed">
-                  A new perspective on innovation, grounded in the realities of your market.
-                </p>
-              </div>
-
-              <div className="border-t border-[#E5E2DA] pt-4">
-                <p className="text-[12px] text-[#4A544E] leading-relaxed">
-                  Registering interest is free. No payment is required at this stage.
-                </p>
-              </div>
-            </div>
-
-            {/* Right column: Tell us about yourself */}
-            <div className="lg:col-span-7 lg:border-l lg:border-[#E5E2DA] lg:pl-10">
-              <h3 className="font-serif font-semibold text-[1.6rem] tracking-[-0.015em] text-[#111A15]">
-                Tell us about yourself
-              </h3>
-              <p className="mt-1 text-[11.5px] text-[#5D6761]">Required fields are marked *</p>
-
-              {status === "success" ? (
-                <div className="mt-6 border border-[#E5E2DA] bg-[#FAF8F4] p-8 text-center space-y-3">
-                  <CheckCircle2 className="h-10 w-10 text-[#0B4629] mx-auto" />
-                  <h4 className="font-serif text-2xl text-[#1A221E]">
-                    Thank you for registering your interest
-                  </h4>
-                  <p className="text-[13.5px] text-[#4A544E] max-w-md mx-auto leading-relaxed">
-                    Our team has received your details and will send confirmed dates, fees and
-                    application information for the Leading Innovation Programme as soon as they are
-                    released.
-                  </p>
-                  <button
-                    type="button"
-                    onClick={() => setStatus("idle")}
-                    className="mt-2 text-[12.5px] font-medium text-[#0B4629] underline cursor-pointer"
-                  >
-                    Submit another registration
-                  </button>
-                </div>
-              ) : (
-                <form onSubmit={handleSubmit} className="mt-5 space-y-4">
-                  <div>
-                    <label className="block text-[12px] font-semibold text-[#1A221E] mb-1">
-                      Full name *
-                    </label>
-                    <input
-                      type="text"
-                      required
-                      value={formData.fullName}
-                      onChange={(e) => setFormData((p) => ({ ...p, fullName: e.target.value }))}
-                      className="w-full h-9 px-3 text-[13.5px] border border-[#C8C4B8] rounded-[2px] bg-white focus:outline-none focus:border-[#0B4629]"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-[12px] font-semibold text-[#1A221E] mb-1">
-                      Email address *
-                    </label>
-                    <input
-                      type="email"
-                      required
-                      value={formData.email}
-                      onChange={(e) => setFormData((p) => ({ ...p, email: e.target.value }))}
-                      className="w-full h-9 px-3 text-[13.5px] border border-[#C8C4B8] rounded-[2px] bg-white focus:outline-none focus:border-[#0B4629]"
-                    />
-                    <p className="mt-1 text-[11px] italic text-[#5D6761]">
-                      Use the address you prefer for programme correspondence.
-                    </p>
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                      <label className="block text-[12px] font-semibold text-[#1A221E] mb-1">
-                        Organisation *
-                      </label>
-                      <input
-                        type="text"
-                        required
-                        value={formData.organisation}
-                        onChange={(e) =>
-                          setFormData((p) => ({ ...p, organisation: e.target.value }))
-                        }
-                        className="w-full h-9 px-3 text-[13.5px] border border-[#C8C4B8] rounded-[2px] bg-white focus:outline-none focus:border-[#0B4629]"
-                      />
-                    </div>
-
-                    <div>
-                      <label className="block text-[12px] font-semibold text-[#1A221E] mb-1">
-                        Current role *
-                      </label>
-                      <input
-                        type="text"
-                        required
-                        value={formData.role}
-                        onChange={(e) => setFormData((p) => ({ ...p, role: e.target.value }))}
-                        className="w-full h-9 px-3 text-[13.5px] border border-[#C8C4B8] rounded-[2px] bg-white focus:outline-none focus:border-[#0B4629]"
-                      />
-                    </div>
-                  </div>
-
-                  <div>
-                    <label className="block text-[12px] font-semibold text-[#1A221E] mb-1">
-                      Country where you work *
-                    </label>
-                    <select
-                      required
-                      value={formData.country}
-                      onChange={(e) => setFormData((p) => ({ ...p, country: e.target.value }))}
-                      className="w-full h-9 px-3 text-[13.5px] border border-[#C8C4B8] rounded-[2px] bg-white text-[#1A221E] focus:outline-none focus:border-[#0B4629]"
-                    >
-                      <option value="">Select country</option>
-                      {LIP_COUNTRIES.map((country) => (
-                        <option key={country} value={country}>
-                          {country}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-
-                  <div>
-                    <label className="block text-[12px] font-semibold text-[#1A221E] mb-1">
-                      What innovation or growth challenge would you like to explore?{" "}
-                      <span className="font-normal text-[#5D6761]">(optional)</span>
-                    </label>
-                    <textarea
-                      rows={3}
-                      value={formData.challenge}
-                      onChange={(e) => setFormData((p) => ({ ...p, challenge: e.target.value }))}
-                      className="w-full p-3 text-[13.5px] border border-[#C8C4B8] rounded-[2px] bg-white focus:outline-none focus:border-[#0B4629]"
-                    />
-                  </div>
-
-                  <label className="flex items-start gap-2.5 text-[12.5px] text-[#1A221E] cursor-pointer pt-1">
-                    <input
-                      type="checkbox"
-                      checked={formData.wantsDiscussion}
-                      onChange={(e) =>
-                        setFormData((p) => ({ ...p, wantsDiscussion: e.target.checked }))
-                      }
-                      className="mt-0.5 h-4 w-4 rounded-[2px] border-[#C8C4B8] accent-[#0B4629]"
-                    />
-                    <span>I would like to discuss whether the programme is right for me.</span>
-                  </label>
-
-                  <p className="text-[11.5px] text-[#4A544E]">
-                    GEL will use your details to respond to this programme enquiry. Read our{" "}
-                    <Link
-                      to="/privacy-policy"
-                      className="underline underline-offset-2 text-[#1A221E] hover:text-[#0B4629]"
-                    >
-                      Privacy Notice
-                    </Link>
-                    .
-                  </p>
-
-                  {status === "error" && (
-                    <p className="text-[12px] text-red-700">
-                      Something went wrong submitting your enquiry. Please try again or email
-                      info@globaledulab.com.
-                    </p>
-                  )}
-
-                  <button
-                    type="submit"
-                    disabled={status === "submitting"}
-                    className="w-full bg-[#0B4629] hover:bg-[#083820] text-white text-[13.5px] font-medium h-11 rounded-[2px] inline-flex items-center justify-center gap-2 transition-colors cursor-pointer disabled:opacity-70"
-                  >
-                    {status === "submitting" ? (
-                      <>
-                        <Loader2 className="h-4 w-4 animate-spin" />
-                        <span>Submitting...</span>
-                      </>
-                    ) : (
-                      <span>Register your interest</span>
-                    )}
-                  </button>
-
-                  <p className="text-[11px] text-[#5D6761]">
-                    Registration of interest is not an application and does not guarantee admission.
-                  </p>
-                </form>
-              )}
-            </div>
-          </div>
-        </div>
-      </section>
+      <LipRegistrationSection sourceTab="Registration" />
 
       {/* Section: Built on GEL's executive education experience */}
       <section className="bg-[#F5F2EB] py-12 sm:py-14 border-t border-[#E5E2DA]">
