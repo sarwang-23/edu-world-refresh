@@ -5,7 +5,7 @@ import { useState, useRef } from "react";
 import { COUNTRY_CODES } from "@/data/countryCodes";
 // TODO: paste your deployed Apps Script Web App URL here (must end in /exec)
 const APPS_SCRIPT_URL =
-  "https://script.google.com/macros/s/AKfycbwOvfz0SOEgLYNf26E2Sz8B4DPvxyNEU0LQwZbvmLl2gmIcDHE46LnA6nZMv2PQ8qxV/exec";
+  "https://script.google.com/a/macros/globaledulab.com/s/AKfycbwFWaaFqS7pIyVDntxvE7aBjmbk3T3VdSnURITnYyiSsJAydbx-_dIIo77MPuIvk2MMbg/exec";
 
 // Fires a form submission to the LIP Apps Script backend.
 // Uses no-cors + urlencoded body so it works without any CORS setup on the Apps Script side.

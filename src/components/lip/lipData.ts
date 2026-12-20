@@ -393,7 +393,7 @@ export const PARTICIPATION_FAQS = [
 ];
 
 const WEB_APP_URL =
-  "https://script.google.com/macros/s/AKfycbxDCEewBT8A4S7DDFk1BRq4ZKdU-6iv2TnWXqKBdNHsWbFsOqZCwiOg2ArCv3K3VudO/exec";
+  "https://script.google.com/a/macros/globaledulab.com/s/AKfycbwFWaaFqS7pIyVDntxvE7aBjmbk3T3VdSnURITnYyiSsJAydbx-_dIIo77MPuIvk2MMbg/exec";
 
 export interface LipInterestPayload {
   fullName: string;
