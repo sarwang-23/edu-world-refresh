@@ -424,8 +424,9 @@ export async function submitLipInterest(payload: LipInterestPayload): Promise<vo
   const firstName = nameParts[0] || payload.fullName.trim();
   const lastName = nameParts.slice(1).join(" ") || "-";
 
-  const response = await fetch(WEB_APP_URL, {
+  await fetch(WEB_APP_URL, {
     method: "POST",
+    mode: "no-cors",
     headers: { "Content-Type": "text/plain;charset=utf-8" },
     body: JSON.stringify({
       formType: "ApplyNow",
@@ -456,12 +457,4 @@ export async function submitLipInterest(payload: LipInterestPayload): Promise<vo
       sourcePage: `Leading Innovation Programme (${payload.sourceTab})`,
     }),
   });
-
-  if (!response.ok) {
-    throw new Error("Submission failed");
-  }
-  const result = await response.json();
-  if (result.result !== "success") {
-    throw new Error("Submission failed");
-  }
 }
