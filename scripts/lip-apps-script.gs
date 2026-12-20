@@ -14,6 +14,8 @@
  *          with "Join the cohort" button -> https://www.globaledulab.com/lip-delegate
  */
 
+var SPREADSHEET_ID = "1GVyTm6XDqChXn5kP9wH9m00PeH5flG6KzZ0UYkCkUrI";
+
 var ADMIN_EMAILS = [
   "admin@globaledulab.com",
   "Suyash@globaledulab.com",
@@ -28,6 +30,10 @@ var LIP_DELEGATE_URL = "https://www.globaledulab.com/lip-delegate";
 
 function escCsv_(v) {
   return '"' + String(v || "").replace(/"/g, '""') + '"';
+}
+
+function getSpreadsheet_() {
+  return SpreadsheetApp.getActiveSpreadsheet() || SpreadsheetApp.openById(SPREADSHEET_ID);
 }
 
 function getOrCreateSheet_(ss, name, headers) {
@@ -45,7 +51,7 @@ function getOrCreateSheet_(ss, name, headers) {
  * to create/fix the "Registrations" tab and add the Column C Tickbox column immediately.
  */
 function setupRegistrationsSheet() {
-  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var ss = getSpreadsheet_();
   var headers = [
     "Full Name", "Email", "Approve (Send Mail)", "Approval Sent At",
     "Submitted At", "Phone Code", "Mobile Number", "Organisation",
@@ -53,9 +59,10 @@ function setupRegistrationsSheet() {
   ];
   var sheet = getOrCreateSheet_(ss, "Registrations", headers);
   sheet.getRange(1, 1, 1, headers.length).setValues([headers]).setFontWeight("bold");
-  var maxRows = Math.max(sheet.getLastRow(), 2);
-  sheet.getRange(2, 3, maxRows - 1, 1).insertCheckboxes();
+  var numRows = Math.max(sheet.getLastRow() - 1, 50);
+  sheet.getRange(2, 3, numRows, 1).insertCheckboxes();
   SpreadsheetApp.flush();
+  Logger.log("Open this Google Sheet: " + ss.getUrl() + "#gid=" + sheet.getSheetId());
 }
 
 function doPost(e) {
@@ -69,7 +76,7 @@ function doPost(e) {
       data = e.parameter || {};
     }
 
-    var ss = SpreadsheetApp.getActiveSpreadsheet();
+    var ss = getSpreadsheet_();
     var formType = String(data.formType || "ApplyNow");
 
     if (formType === "delegate") {
