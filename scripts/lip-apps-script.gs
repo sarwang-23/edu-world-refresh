@@ -40,6 +40,24 @@ function getOrCreateSheet_(ss, name, headers) {
   return sheet;
 }
 
+/**
+ * Run this function ONCE from the Apps Script toolbar (Run -> setupRegistrationsSheet)
+ * to create/fix the "Registrations" tab and add the Column C Tickbox column immediately.
+ */
+function setupRegistrationsSheet() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var headers = [
+    "Full Name", "Email", "Approve (Send Mail)", "Approval Sent At",
+    "Submitted At", "Phone Code", "Mobile Number", "Organisation",
+    "Current Role", "Country", "Challenge / Notes", "1:1 Discussion", "Source Page"
+  ];
+  var sheet = getOrCreateSheet_(ss, "Registrations", headers);
+  sheet.getRange(1, 1, 1, headers.length).setValues([headers]).setFontWeight("bold");
+  var maxRows = Math.max(sheet.getLastRow(), 2);
+  sheet.getRange(2, 3, maxRows - 1, 1).insertCheckboxes();
+  SpreadsheetApp.flush();
+}
+
 function doPost(e) {
   try {
     var data = {};
@@ -145,11 +163,14 @@ function handleInterestSubmission_(ss, data) {
       "</td><td style='padding:6px 10px;border:1px solid #ddd;'>" + (csvRow[i] || "-") + "</td></tr>";
   }).join("");
 
+  var sheetUrl = ss.getUrl() + "#gid=" + sheet.getSheetId();
+
   MailApp.sendEmail({
     to: recipients,
     subject: "New LIP Registration: " + fullName + " (" + (data.organisation || "N/A") + ")",
     htmlBody:
       "<p>A new <strong>Leading Innovation Programme (LIP)</strong> registration has been submitted:</p>" +
+      "<p style='margin:14px 0;'><a href='" + sheetUrl + "' style='display:inline-block;background:#0b4629;color:#ffffff;text-decoration:none;font-weight:bold;padding:10px 18px;border-radius:5px;'>Open Google Sheet &amp; Tick Checkbox &rarr;</a></p>" +
       "<table style='border-collapse:collapse;font-family:Arial,sans-serif;font-size:13px;'>" +
       htmlRows + "</table>",
     attachments: [csvBlob]
