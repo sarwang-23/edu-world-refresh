@@ -210,6 +210,8 @@ function LipDelegatePage() {
         feeOption: form.feeOption,
         partnerName: form.partnerName,
         brochureRead: form.brochureRead ? "Yes" : "No",
+        notifyEmails:
+          "admin@globaledulab.com,Suyash@globaledulab.com,akshay@globaledulab.com,khushboo@globaledulab.com",
         ...filePayload,
       }).catch(console.error);
 

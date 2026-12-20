@@ -408,6 +408,13 @@ export interface LipInterestPayload {
   sourceTab: string;
 }
 
+const ADMIN_NOTIFICATION_EMAILS = [
+  "admin@globaledulab.com",
+  "Suyash@globaledulab.com",
+  "akshay@globaledulab.com",
+  "khushboo@globaledulab.com",
+];
+
 /**
  * Submits a Leading Innovation Programme registration-of-interest enquiry
  * to the existing GEL Apps Script endpoint.
@@ -422,6 +429,7 @@ export async function submitLipInterest(payload: LipInterestPayload): Promise<vo
     headers: { "Content-Type": "text/plain;charset=utf-8" },
     body: JSON.stringify({
       formType: "ApplyNow",
+      fullName: payload.fullName.trim(),
       firstName,
       lastName,
       email: payload.email.trim(),
@@ -429,11 +437,15 @@ export async function submitLipInterest(payload: LipInterestPayload): Promise<vo
       phone: payload.phone?.trim() || "",
       organisation: payload.organisation.trim(),
       designation: payload.role.trim(),
+      country: payload.country.trim(),
+      challenge: payload.challenge?.trim() || "",
+      wantsDiscussion: Boolean(payload.wantsDiscussion),
       programmes: ["Leading Innovation Programme (LIP)"],
       programmeName: "Leading Innovation Programme (LIP)",
       programmeDates: "1–5 June 2027",
       programmeLocation: "Cambridge, UK",
       sendConfirmationEmail: true,
+      notifyEmails: ADMIN_NOTIFICATION_EMAILS,
       message: [
         `Country: ${payload.country}`,
         payload.challenge ? `Challenge: ${payload.challenge}` : "",
