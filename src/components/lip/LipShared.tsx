@@ -245,11 +245,11 @@ interface LipSubNavProps {
 export function LipSubNav({ activeTab, onSelectTab }: LipSubNavProps) {
   return (
     <nav
-      className="bg-white border-b border-[#E5E2DA]"
+      className="bg-[#F7F5EF] border-y border-[#E2DDD2] py-3"
       aria-label="Leading Innovation Programme sections"
     >
       <div className="mx-auto max-w-[1180px] px-5 sm:px-8">
-        <div className="flex items-center justify-start sm:justify-center gap-6 sm:gap-9 overflow-x-auto no-scrollbar">
+        <div className="flex items-center justify-start sm:justify-center gap-2.5 sm:gap-3 overflow-x-auto no-scrollbar">
           {LIP_TABS.map((tab) => {
             const isActive = tab.id === activeTab;
             return (
@@ -257,10 +257,11 @@ export function LipSubNav({ activeTab, onSelectTab }: LipSubNavProps) {
                 key={tab.id}
                 type="button"
                 onClick={() => onSelectTab(tab.id)}
-                className={`py-4 text-[13px] whitespace-nowrap border-b-2 transition-colors cursor-pointer ${
+                aria-current={isActive ? "page" : undefined}
+                className={`px-4 py-2 rounded-full text-[13.5px] whitespace-nowrap transition-all duration-200 cursor-pointer ${
                   isActive
-                    ? "border-[#0B4629] text-[#1A221E] font-semibold"
-                    : "border-transparent text-[#4A544E] hover:text-[#1A221E] font-medium"
+                    ? "bg-[#0B4629] text-white font-semibold shadow-sm"
+                    : "bg-white text-[#1A221E] border border-[#DDD8CC] font-medium hover:border-[#0B4629]/50 hover:text-[#0B4629] hover:bg-[#0B4629]/[0.05]"
                 }`}
               >
                 {tab.label}
@@ -458,12 +459,6 @@ export function LipInlineRegistrationForm({
                 </>
               )}
             </button>
-
-            {footnoteInsideCard && (
-              <p className="text-[11px] text-[#5D6761] pt-0.5">
-                Registration of interest does not guarantee admission.
-              </p>
-            )}
           </form>
         )}
       </div>

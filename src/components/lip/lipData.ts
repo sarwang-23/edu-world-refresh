@@ -2,12 +2,12 @@ import { COUNTRY_CODES } from "@/data/countryCodes";
 
 import heroOverviewImg from "@/assets/lip/lip-hero-overview.jpg";
 import heroLectureImg from "@/assets/lip/lip-hero-lecture.jpg";
-import heroRegistrationImg from "@/assets/gilp-gallery-11.jpg";
-import heroWhoAttendsImg from "@/assets/lip/lip-hero-who-attends.jpg";
+import heroRegistrationImg from "@/assets/lip/lip-hero-registration.jpg";
+import heroWhoAttendsImg from "@/assets/gilp_cohort_11.jpg";
 import heroDetailsImg from "@/assets/lip/lip-hero-details.jpg";
 import heroTestimonialsImg from "@/assets/gilp_cohort_1.jpg";
 import windowRoomImg from "@/assets/lip/lip-window-room.jpg";
-import peerGroupImg from "@/assets/lip/lip-peer-group.jpg";
+import peerGroupImg from "@/assets/gilp-gallery-6.jpg";
 
 import cambridgeChapelImg from "@/assets/cambridge_7.jpg";
 import cambridgeCourtyardImg from "@/assets/cohort_building.jpg";
@@ -19,7 +19,7 @@ import guyDozaImg from "@/assets/gilp_guy_doza_session.jpg";
 import day04LordsImg from "@/assets/gilp_day04_lords.jpg";
 import day05DinnerImg from "@/assets/gilp_day05_dinner.jpg";
 import notebookActionImg from "@/assets/gilp_welcome_pack_table.jpg";
-import quoteParticipantImg from "@/assets/people/tendai_nzonzo.jpg";
+import quoteParticipantImg from "@/assets/people/fatin_al_zadjali.jpg";
 
 import facultyJaideepImg from "@/assets/faculty-jaideep.jpg";
 import facultyLionelImg from "@/assets/faculty-lionel.jpg";

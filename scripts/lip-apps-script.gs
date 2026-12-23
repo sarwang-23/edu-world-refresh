@@ -171,13 +171,32 @@ function handleInterestSubmission_(ss, data) {
   }).join("");
 
   var sheetUrl = ss.getUrl() + "#gid=" + sheet.getSheetId();
+  var webAppUrl = "";
+  try {
+    webAppUrl = ScriptApp.getService().getUrl() || "";
+  } catch (ignore) {}
+
+  var approveUrl = webAppUrl
+    ? webAppUrl +
+      "?action=approve&row=" + lastRow +
+      "&email=" + encodeURIComponent(data.email || "") +
+      "&name=" + encodeURIComponent(fullName)
+    : "";
+
+  var actionButtons =
+    "<p style='margin:16px 0;'>" +
+    (approveUrl
+      ? "<a href='" + approveUrl + "' style='display:inline-block;background:#0b4629;color:#ffffff;text-decoration:none;font-weight:bold;padding:11px 20px;border-radius:5px;margin-right:10px;'>Approve &amp; Send Invite to User &rarr;</a>"
+      : "") +
+    "<a href='" + sheetUrl + "' style='display:inline-block;background:#f4efe6;color:#0b4629;border:1px solid #0b4629;text-decoration:none;font-weight:bold;padding:10px 18px;border-radius:5px;'>Open Google Sheet</a>" +
+    "</p>";
 
   MailApp.sendEmail({
     to: recipients,
     subject: "New LIP Registration: " + fullName + " (" + (data.organisation || "N/A") + ")",
     htmlBody:
       "<p>A new <strong>Leading Innovation Programme (LIP)</strong> registration has been submitted:</p>" +
-      "<p style='margin:14px 0;'><a href='" + sheetUrl + "' style='display:inline-block;background:#0b4629;color:#ffffff;text-decoration:none;font-weight:bold;padding:10px 18px;border-radius:5px;'>Open Google Sheet &amp; Tick Checkbox &rarr;</a></p>" +
+      actionButtons +
       "<table style='border-collapse:collapse;font-family:Arial,sans-serif;font-size:13px;'>" +
       htmlRows + "</table>",
     attachments: [csvBlob]
@@ -220,26 +239,12 @@ function handleInterestSubmission_(ss, data) {
 }
 
 /* ─────────────────────────────────────────────────────────────────────────────
-   STAGE 2: Admin Ticks Checkbox -> "You've Secured Your Place at Cambridge!"
-   (Attach Installable On-Edit Trigger to `onAdminCheckboxTick`)
+   STAGE 2: Admin Approval — 3 Ways (1-Click Email Link, Checkbox Tick, or Sheet Menu)
+   1) Click "Approve & Send Invite to User" in Admin email -> calls `doGet(e)`
+   2) Tick Checkbox in Google Sheet -> calls `onAdminCheckboxTick(e)`
+   3) Sheet Menu: LIP Admin -> Send Invite for Selected Row
 ───────────────────────────────────────────────────────────────────────────── */
-function onAdminCheckboxTick(e) {
-  if (!e || !e.range) return;
-
-  var sheet = e.range.getSheet();
-  if (sheet.getName() !== "Registrations") return;
-
-  var row = e.range.getRow();
-  var col = e.range.getColumn();
-
-  if (col !== 3 || row < 2) return;
-  if (e.range.getValue() !== true) return;
-  if (sheet.getRange(row, 4).getValue()) return; // Already sent
-
-  var userName = String(sheet.getRange(row, 1).getValue() || "Delegate").trim();
-  var userEmail = String(sheet.getRange(row, 2).getValue() || "").trim();
-  if (!userEmail) return;
-
+function sendSecuredPlaceEmail_(userName, userEmail) {
   var htmlBody =
     '<div style="background:#f5f2eb;padding:28px 16px;font-family:Arial,Helvetica,sans-serif;color:#1a221e;">' +
       '<div style="max-width:580px;margin:0 auto;background:#ffffff;border:1px solid #1a221e;border-radius:4px;overflow:hidden;">' +
@@ -273,8 +278,110 @@ function onAdminCheckboxTick(e) {
     subject: "You've Secured Your Place at Cambridge! — Leading Innovation Programme (LIP)",
     htmlBody: htmlBody
   });
+}
 
-  sheet.getRange(row, 4).setValue(new Date());
+function findColumn_(headers, keywords, fallbackIndex) {
+  for (var i = 0; i < headers.length; i++) {
+    var h = String(headers[i] || "").toLowerCase();
+    for (var k = 0; k < keywords.length; k++) {
+      if (h.indexOf(keywords[k]) !== -1) return i + 1;
+    }
+  }
+  return fallbackIndex;
+}
+
+function doGet(e) {
+  var params = (e && e.parameter) || {};
+  if (params.action === "approve" && params.email) {
+    var email = String(params.email).trim();
+    var name = String(params.name || "Delegate").trim();
+    var row = Number(params.row || 0);
+
+    sendSecuredPlaceEmail_(name, email);
+
+    try {
+      var ss = getSpreadsheet_();
+      var sheet = ss.getSheetByName("Registrations") || ss.getSheets()[0];
+      if (row >= 2 && row <= sheet.getLastRow()) {
+        var headers = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0];
+        var approveCol = findColumn_(headers, ["approve", "tick", "checkbox"], 3);
+        var sentCol = findColumn_(headers, ["sent at", "approval sent"], 4);
+        sheet.getRange(row, approveCol).setValue(true);
+        sheet.getRange(row, sentCol).setValue(new Date());
+      }
+    } catch (ignore) {}
+
+    return HtmlService.createHtmlOutput(
+      "<div style='font-family:Arial,sans-serif;max-width:480px;margin:60px auto;padding:28px;border:1px solid #d8d4ca;border-radius:8px;text-align:center;'>" +
+      "<h2 style='color:#0b4629;margin-top:0;'>Approved &amp; Invite Sent!</h2>" +
+      "<p><strong>" + name + "</strong> (" + email + ") has been sent the <em>You've Secured Your Place at Cambridge!</em> email.</p>" +
+      "</div>"
+    );
+  }
+  return HtmlService.createHtmlOutput("LIP Apps Script is running.");
+}
+
+function onAdminCheckboxTick(e) {
+  if (!e || !e.range) return;
+
+  var sheet = e.range.getSheet();
+  var row = e.range.getRow();
+  var col = e.range.getColumn();
+  if (row < 2) return;
+
+  var val = e.range.getValue();
+  if (val !== true && String(val).toUpperCase() !== "TRUE") return;
+
+  var headers = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0];
+  var approveCol = findColumn_(headers, ["approve", "tick", "checkbox"], 3);
+  if (col !== approveCol) return;
+
+  var sentCol = findColumn_(headers, ["sent at", "approval sent"], 4);
+  if (sheet.getRange(row, sentCol).getValue()) return; // Already sent
+
+  var nameCol = findColumn_(headers, ["full name", "name"], 1);
+  var emailCol = findColumn_(headers, ["email"], 2);
+
+  var userName = String(sheet.getRange(row, nameCol).getValue() || "Delegate").trim();
+  var userEmail = String(sheet.getRange(row, emailCol).getValue() || "").trim();
+  if (!userEmail) return;
+
+  sendSecuredPlaceEmail_(userName, userEmail);
+  sheet.getRange(row, sentCol).setValue(new Date());
+}
+
+function onOpen() {
+  SpreadsheetApp.getUi()
+    .createMenu("LIP Admin")
+    .addItem("Setup Checkboxes", "setupRegistrationsSheet")
+    .addItem("Send Invite for Selected Row", "sendInviteForSelectedRow")
+    .addToUi();
+}
+
+function sendInviteForSelectedRow() {
+  var sheet = SpreadsheetApp.getActiveSheet();
+  var row = sheet.getActiveRange().getRow();
+  if (row < 2) {
+    SpreadsheetApp.getUi().alert("Please select a user row (Row 2 or below).");
+    return;
+  }
+  var headers = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0];
+  var nameCol = findColumn_(headers, ["full name", "name"], 1);
+  var emailCol = findColumn_(headers, ["email"], 2);
+  var approveCol = findColumn_(headers, ["approve", "tick", "checkbox"], 3);
+  var sentCol = findColumn_(headers, ["sent at", "approval sent"], 4);
+
+  var userName = String(sheet.getRange(row, nameCol).getValue() || "Delegate").trim();
+  var userEmail = String(sheet.getRange(row, emailCol).getValue() || "").trim();
+  if (!userEmail) {
+    SpreadsheetApp.getUi().alert("No email found in row " + row);
+    return;
+  }
+
+  sendSecuredPlaceEmail_(userName, userEmail);
+  sheet.getRange(row, approveCol).setValue(true);
+  sheet.getRange(row, sentCol).setValue(new Date());
+  SpreadsheetApp.getUi().alert("Invite email sent to " + userEmail);
 }
 
 /* ─────────────────────────────────────────────────────────────────────────────

@@ -142,12 +142,6 @@ export function Nav() {
                   <div className="absolute top-0 left-[95%] hidden w-80 flex-col group-hover/executives:flex pl-2 z-50">
                     <div className="flex flex-col rounded-xl border border-forest/10 bg-white p-2 shadow-lg">
                       <Link
-                        to="/indialeadership"
-                        className="rounded-lg px-4 py-2.5 text-[15px] font-medium text-forest/75 transition-colors hover:bg-forest/5 hover:text-forest"
-                      >
-                        Global India Leadership Programme
-                      </Link>
-                      <Link
                         to="/programmes/lip"
                         className="rounded-lg px-4 py-2.5 text-[15px] font-medium text-forest/75 transition-colors hover:bg-forest/5 hover:text-forest"
                       >
@@ -399,13 +393,6 @@ export function Nav() {
                     <ChevronDown className="h-4 w-4 transition-transform group-open/execs:rotate-180" />
                   </summary>
                   <div className="pl-4 flex flex-col gap-1 mt-1">
-                    <Link
-                      onClick={() => setIsMobileMenuOpen(false)}
-                      to="/indialeadership"
-                      className="p-3 text-[14px] font-medium text-forest/80 hover:bg-forest/5 rounded-lg"
-                    >
-                      Global India Leadership Programme
-                    </Link>
                     <Link
                       onClick={() => setIsMobileMenuOpen(false)}
                       to="/programmes/lip"

@@ -26,6 +26,7 @@ import zeroToOneImg from "@/assets/zero-to-one.png";
 import graduateSummerImg from "@/assets/campus-life-2.jpg";
 import youngLeadersImg from "@/assets/young-leaders.png";
 import cambridgeRealImg from "@/assets/cambridge_7.jpg";
+import lipHeroLectureImg from "@/assets/lip/lip-hero-lecture.jpg";
 import finlandImg from "@/assets/finland_1.jpg";
 import baliImg from "@/assets/bali_new_1.jpg";
 import gilpImg from "@/assets/gilp-dinner.png";
@@ -54,15 +55,15 @@ type Filter = (typeof FILTERS)[number];
 
 const upcomingProgrammes = [
   {
-    img: cambridgeRealImg,
-    tag: "FOR BUSINESS PROFESSIONALS",
-    title: "America Forward Programme",
-    desc: "An experiential programme connecting business leaders, founders and innovators to the UK and European innovation ecosystem.",
+    img: lipHeroLectureImg,
+    tag: "FOR EXECUTIVES & ENTREPRENEURS",
+    title: "Leading Innovation Programme",
+    desc: "Explore frugal innovation, AI and strategic leadership for senior executives and entrepreneurs in emerging markets.",
     quote:
-      "Cambridge connects you to ideas, people and opportunities that can shape the future of your business.",
-    location: "Cambridge, UK & London",
-    link: "/programmes/america-forward",
-    category: "For Business Professionals",
+      "Frugality must move from being an afterthought or constraint to a design principle that shapes innovation from day one.",
+    location: "Cambridge, UK • 1–5 June 2027",
+    link: "/programmes/lip",
+    category: "For Executives",
   },
   {
     img: gilpImg,

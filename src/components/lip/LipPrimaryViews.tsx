@@ -5,7 +5,7 @@ import jaideepPrabhuImg from "@/assets/faculty-jaideep.jpg";
 import businessSimulationImg from "@/assets/business_simulation_session.jpg";
 import samTullyImg from "@/assets/people/sam_tully.jpg";
 import lipCohortCollageImg from "@/assets/lip/lip-cohort-collage.png";
-import cambridgeJbsNav from "@/assets/cambridge-jbs-nav.png";
+import cambridgeJbsWhiteHero from "@/assets/lip/cambridge-jbs-white-hero.png";
 import gilpGallery1Img from "@/assets/gilp-gallery-1.jpg";
 import gilpGallery2Img from "@/assets/gilp-gallery-2.jpg";
 import gilpGallery3Img from "@/assets/gilp-gallery-3.jpg";
@@ -132,7 +132,7 @@ export function OverviewView({ onSelectTab }: ViewProps) {
               </span>
               <span className="hidden sm:inline-block h-7 w-px bg-white/20" aria-hidden="true" />
               <img
-                src={cambridgeJbsNav}
+                src={cambridgeJbsWhiteHero}
                 alt="University of Cambridge Judge Business School"
                 className="h-[34px] sm:h-[38px] w-auto object-contain"
               />
@@ -441,7 +441,7 @@ export function OverviewView({ onSelectTab }: ViewProps) {
       <section className="bg-white py-12 sm:py-14 border-y border-[#E5E2DA] overflow-hidden">
         <div className="mx-auto max-w-[1180px] px-5 sm:px-8 flex flex-col items-center gap-8">
           <span className="font-sans text-[11px] sm:text-[12px] font-bold tracking-[0.2em] text-[#7A827C] uppercase text-center w-full">
-            A selection of organisations represented
+            Organisations represented in past programmes
           </span>
 
           <style>{`
@@ -568,8 +568,10 @@ export function OverviewView({ onSelectTab }: ViewProps) {
       {/* Section: Build what comes next. */}
       <LipRegistrationSection sourceTab="Overview" />
 
-      {/* Section: Programme Gallery — Moments from GILP */}
-      <section className="bg-white py-16 sm:py-20 lg:py-24 border-t border-[#E5E2DA]">
+      <LipSubNav activeTab="overview" onSelectTab={onSelectTab} />
+
+      {/* Section: Programme Gallery — Moments from previous programmes */}
+      <section className="bg-white py-16 sm:py-20 lg:py-24">
         <div className="mx-auto max-w-[1180px] px-5 sm:px-8">
           <div className="flex flex-col items-center text-center">
             <div className="mb-4 inline-flex items-center rounded-full bg-[#F5F2E9] px-4 py-1.5">
@@ -578,7 +580,7 @@ export function OverviewView({ onSelectTab }: ViewProps) {
               </span>
             </div>
             <h2 className="font-sans text-[2rem] sm:text-[2.6rem] lg:text-[3rem] font-bold text-[#0E2B14] leading-tight tracking-tight mb-10 sm:mb-12">
-              Moments from LIP
+              Moments from previous programmes
             </h2>
           </div>
 
@@ -1030,7 +1032,8 @@ export function WhoAttendsView({ onSelectTab }: ViewProps) {
         title="Who attends"
         subtitle="For senior executives and entrepreneurs building growth, transformation and innovation in emerging markets."
         image={LIP_IMAGES.heroWhoAttends}
-        imageAlt="Senior executives collaborating at Cambridge"
+        imageAlt="Senior executives and entrepreneurs dining together at Cambridge"
+        imageCaption="Executive cohort dinner at Cambridge"
         onBreadcrumbClick={handleBreadcrumb}
       />
 
@@ -1130,8 +1133,8 @@ export function WhoAttendsView({ onSelectTab }: ViewProps) {
               <div className="aspect-[16/10] w-full overflow-hidden">
                 <img
                   src={LIP_IMAGES.peerGroup}
-                  alt="Diverse senior leaders discussing in Cambridge courtyard"
-                  className="h-full w-full object-cover"
+                  alt="Senior leaders from Global Education Lab cohort gathered in a historic hall"
+                  className="h-full w-full object-cover object-center"
                 />
               </div>
             </div>
@@ -1147,21 +1150,26 @@ export function WhoAttendsView({ onSelectTab }: ViewProps) {
               <div className="aspect-[4/3] w-full overflow-hidden">
                 <img
                   src={LIP_IMAGES.quoteParticipant}
-                  alt="GILP participant"
+                  alt="Dr. Fatin Al Zadjali, L&D Head"
                   className="h-full w-full object-cover object-top"
                 />
               </div>
             </div>
 
             <div className="lg:col-span-8 lg:pl-6">
-              <blockquote className="font-serif font-medium text-[1.45rem] sm:text-[1.72rem] leading-[1.32] tracking-[-0.01em] text-[#111A15] text-balance">
-                “One of the richest parts of the experience was learning from leaders facing very
-                different realities, but asking many of the same strategic questions.”
+              <blockquote className="font-serif font-medium text-[1.35rem] sm:text-[1.58rem] leading-[1.34] tracking-[-0.01em] text-[#111A15] text-balance">
+                “An enriching experience that combined frugal innovation, AI, governance, and
+                storytelling into actionable leadership insights. The diverse cohort and engaging
+                discussions made learning deeply practical. I left with new strategies, and renewed
+                clarity on leading with purpose and impact.”
               </blockquote>
               <div className="mt-4 text-[12.5px] italic text-[#4A544E] space-y-0.5">
                 <div className="w-4 h-px bg-[#1A221E] mb-2 not-italic" />
-                <p>GILP participant</p>
-                <p>Senior Executive, Financial Services</p>
+                <p className="not-italic font-semibold text-[#111A15]">Dr. Fatin Al Zadjali</p>
+                <p>L&amp;D Head</p>
+                <p className="not-italic text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#095330] pt-1">
+                  September 2026 Cohort
+                </p>
               </div>
             </div>
           </div>
@@ -1198,37 +1206,26 @@ export function WhoAttendsView({ onSelectTab }: ViewProps) {
         </div>
       </section>
 
-      {/* Section: Join a cohort CTA + Inline Form */}
+      {/* Section: Join a cohort CTA */}
       <section className="bg-[#0B4629] py-14 sm:py-16 text-white">
         <div className="mx-auto max-w-[1180px] px-5 sm:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            <div className="lg:col-span-6">
-              <h2 className="font-serif font-semibold text-[2.35rem] sm:text-[2.75rem] leading-[1.06] tracking-[-0.02em] text-white">
-                Join a cohort that will challenge your thinking.
-              </h2>
-              <p className="mt-4 font-serif italic text-[1.1rem] sm:text-[1.18rem] leading-snug text-white/85 max-w-md">
-                For senior leaders and entrepreneurs from the global south and emerging markets who
-                are ready to turn insight into impact.
-              </p>
-              <div className="mt-7">
-                <button
-                  type="button"
-                  onClick={() => onSelectTab("registration")}
-                  className="inline-flex items-center gap-3 bg-[#F4EFE6] hover:bg-[#EAE3D5] text-[#0B4629] text-[13px] font-medium px-6 py-3 rounded-[2px] transition-colors cursor-pointer"
-                >
-                  <span>Register your interest</span>
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </button>
-              </div>
-            </div>
-
-            <div className="lg:col-span-6">
-              <LipInlineRegistrationForm
-                sourceTab="Who attends"
-                countryAsSelect={true}
-                footnoteInsideCard={false}
-                outsideFootnote="By submitting this form, you agree to be contacted about the Leading Innovation Programme."
-              />
+          <div className="max-w-2xl">
+            <h2 className="font-serif font-semibold text-[2.35rem] sm:text-[2.75rem] leading-[1.06] tracking-[-0.02em] text-white">
+              Join a cohort that will challenge your thinking.
+            </h2>
+            <p className="mt-4 font-serif italic text-[1.1rem] sm:text-[1.18rem] leading-snug text-white/85 max-w-xl">
+              For senior leaders and entrepreneurs from the global south and emerging markets who
+              are ready to turn insight into impact.
+            </p>
+            <div className="mt-7">
+              <button
+                type="button"
+                onClick={() => onSelectTab("registration")}
+                className="inline-flex items-center gap-3 bg-[#F4EFE6] hover:bg-[#EAE3D5] text-[#0B4629] text-[13px] font-medium px-6 py-3 rounded-[2px] transition-colors cursor-pointer"
+              >
+                <span>Register your interest</span>
+                <ArrowRight className="h-3.5 w-3.5" />
+              </button>
             </div>
           </div>
         </div>

@@ -1,5 +1,21 @@
 import { Link, useNavigate } from "@tanstack/react-router";
-import { ArrowRight, CheckCircle2, Loader2, X } from "lucide-react";
+import {
+  ArrowRight,
+  Award,
+  Calendar,
+  Check,
+  CheckCircle2,
+  ChevronRight,
+  Clock,
+  ExternalLink,
+  GraduationCap,
+  Landmark,
+  Loader2,
+  MapPin,
+  Target,
+  Users,
+  X,
+} from "lucide-react";
 import { useState } from "react";
 import { COUNTRY_CODES } from "@/data/countryCodes";
 import jaideepPrabhuImg from "@/assets/faculty-jaideep.jpg";
@@ -13,62 +29,88 @@ import newElizabethImg from "@/assets/faculty-elizabeth.jpg";
 import newSerishImg from "@/assets/faculty-serish.jpg";
 import newGuyImg from "@/assets/faculty-guy.jpg";
 import newThomasImg from "@/assets/faculty-thomas-roulet.jpg";
-import samTullyImg from "@/assets/people/sam_tully.jpg";
-import alumniSnigdhaImg from "@/assets/alumni-snigdha.jpg";
-import alumniBidishaImg from "@/assets/alumni-bidisha.jpg";
-import alumniRamashankarImg from "@/assets/alumni-ramashankar.jpg";
-import alumniAnandImg from "@/assets/alumni-anand.jpg";
-import alumniParagImg from "@/assets/alumni-parag.jpg";
+import formalDinnerImg from "@/assets/gilp-dinner.png";
+import alumniSamImg from "@/assets/alumni-sam.jpg";
+import alumniFatinImg from "@/assets/alumni-fatin.jpg";
+import alumniHershImg from "@/assets/alumni-hersh.jpg";
 import alumniAashishImg from "@/assets/alumni-aashish.jpg";
+import alumniGhanshyamImg from "@/assets/alumni-ghanshyam.png";
+import alumniSamwerImg from "@/assets/alumni-samwer.jpg";
+import alumniAshwiniImg from "@/assets/alumni-ashwini.jpg";
+import alumniMarioImg from "@/assets/alumni-mario.jpg";
 
 const LIP_TESTIMONIALS = [
   {
-    name: "Snigdha Manchanda",
-    role: "Founder, TeaTrunk (India)",
-    cohort: "Executive Cohort Delegate",
-    img: alumniSnigdhaImg,
+    name: "Sam Tully",
+    role: "Trustee",
+    org: "Pratham (UK)",
+    cohort: "September 2026 Cohort",
+    img: alumniSamImg,
     quote:
-      "This programme helped articulate something critical: leadership is also about language. It equips founders to translate their journey into frameworks that resonate with investors and stakeholders.",
+      "A week of intensive, high-quality learning across innovation, AI, governance, and strategy. Structure, faculty expertise, and diverse perspectives made it deeply impactful. It provided both big-picture insights and practical takeaways for navigating global business. It felt like a Rolls Royce.",
   },
   {
-    name: "Bidisha Bannerjee",
-    role: "Partner, TalentElement (India)",
-    cohort: "Executive Cohort Delegate",
-    img: alumniBidishaImg,
+    name: "Dr. Fatin Al Zadjali",
+    role: "L&D Head",
+    org: "Bank Dhofar (Oman)",
+    cohort: "September 2026 Cohort",
+    img: alumniFatinImg,
     quote:
-      "Beyond classroom learning, the programme transformed how I see leadership. The real impact came through conversations, diverse perspectives, and shared curiosity.",
+      "An enriching experience that combined frugal innovation, AI, governance, and storytelling into actionable leadership insights. The diverse cohort and engaging discussions made learning deeply practical. I left with new strategies, and renewed clarity on leading with purpose and impact.",
   },
   {
-    name: "Ramashankar Pandey",
-    role: "MD, Work With Dignity (India)",
-    cohort: "Executive Cohort Delegate",
-    img: alumniRamashankarImg,
+    name: "Hersh Shah",
+    role: "CEO",
+    org: "IRM India Affiliate",
+    cohort: "September 2026 Cohort",
+    img: alumniHershImg,
     quote:
-      "Walking through Cambridge's historic corridors is a humbling reminder of the power of ideas and lifelong learning. The programme reinforced that true leadership comes from curiosity and purpose-driven collaboration.",
+      "Great meeting industry leaders, government officials, leading academicians from Cambridge University and entrepreneurs. A deeply enriching week at the prestigious University of Cambridge. Honoured to be invited to the 'Global India Leadership Programme' by Global Education Lab and Cambridge Judge Business School.",
   },
   {
-    name: "Anand Rao",
-    role: "Partner, Tiger Analytics (UK)",
-    cohort: "Executive Cohort Delegate",
-    img: alumniAnandImg,
-    quote:
-      "The programme offered a powerful lens on leadership shaped by AI, sustainability, and geopolitics. Future leaders must blend technological fluency with disciplined capital stewardship.",
-  },
-  {
-    name: "Parag Bawdekar",
-    role: "MD, Pacific Blue Cargo Pvt Ltd",
-    cohort: "Executive Cohort Delegate",
-    img: alumniParagImg,
-    quote:
-      "The programme strengthened the leadership and AI capabilities needed to succeed in a fast-changing global business environment, equipping me to lead with greater confidence.",
-  },
-  {
-    name: "Dr Aashish Chaudhry",
-    role: "Managing Director, Aakash Healthcare, India",
-    cohort: "Executive Cohort Delegate",
+    name: "Dr. Aashish Chaudhry",
+    role: "MD",
+    org: "Aakash Healthcare (India)",
+    cohort: "September 2026 Cohort",
     img: alumniAashishImg,
     quote:
-      "Frugal innovation came alive during the programme as a practical necessity, not theory — offering actionable frameworks we could take straight back to our organisation.",
+      "Frugal innovation came alive during the programme as a practical necessity, not theory. It reinforced that sustainable impact lies in affordable, last-mile solutions. Seeing 'jugaad' discussed at Cambridge affirmed that frugal innovation is globally relevant, and that the programme sets exactly the right foundation.",
+  },
+  {
+    name: "Ghanshyam Tiwari",
+    role: "Founder & Chief Business Officer",
+    org: "Samajwadi Party | GoodEd Technologies",
+    cohort: "September 2026 Cohort",
+    img: alumniGhanshyamImg,
+    quote:
+      "It was a privilege to meet professors with thought leadership and professionals with global experience at the University of Cambridge. The opportunity to learn from diverse perspectives and engage with such accomplished leaders made the week truly enriching and memorable.",
+  },
+  {
+    name: "Johannes Samwer",
+    role: "MD",
+    org: "Rhenus Lub (Germany)",
+    cohort: "September 2026 Cohort",
+    img: alumniSamwerImg,
+    quote:
+      "The programme offered insights into leadership communication and influence. Sessions on rhetoric and group discussions were particularly impactful, providing practical tools used by global leaders. A highly engaging experience that I would strongly recommend to anyone looking to enhance leadership effectiveness.",
+  },
+  {
+    name: "Ashwini Ramakrishna",
+    role: "Associate Director - Amazon (eCommerce), EMEA",
+    org: "Kao Corporation",
+    cohort: "September 2026 Cohort",
+    img: alumniAshwiniImg,
+    quote:
+      "What happens when academia, entrepreneurship and corporate leadership come together in one room? I got to experience exactly that through the Global India Leadership Programme at Cambridge Judge Business School. I was thrilled to be accepted and invited to the Executive Programme, and the five days were a wonderful opportunity to step away from the day-to-day, challenge my thinking and learn alongside an inspiring group of leaders.",
+  },
+  {
+    name: "Dr. Johannes Mario Schmidt",
+    role: "MD",
+    org: "Lingel Windows and Doors Technologies (India)",
+    cohort: "September 2026 Cohort",
+    img: alumniMarioImg,
+    quote:
+      "A dynamic and engaging programme that brings together like-minded global leaders. The blend of sessions and discussion creates continuous learning opportunities. Even early into the programme, the value of connections and insights is clear, highly recommend joining if you get the chance.",
   },
 ];
 
@@ -157,8 +199,6 @@ const GILP_FACULTY_SHOWCASE = [
 import {
   LIP_COUNTRIES,
   LIP_IMAGES,
-  PARTICIPATION_FAQS,
-  PROGRAMME_SPECS,
   submitLipInterest,
   type LipTabId,
 } from "./lipData";
@@ -432,6 +472,17 @@ export function FacultyView({ onSelectTab }: ViewProps) {
                 <strong>LeanSpark</strong> — Resource-efficient growth and transformation
               </li>
             </ul>
+            <div className="mt-5 border-t border-[#E5E2DA] pt-4">
+              <a
+                href="https://www.jbs.cam.ac.uk/people/jaideep-prabhu/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 text-[13px] font-semibold text-[#0B4629] underline underline-offset-4 hover:text-[#083820] transition-colors"
+              >
+                <span>View full profile at Cambridge Judge Business School</span>
+                <ExternalLink className="h-3.5 w-3.5 shrink-0" />
+              </a>
+            </div>
             <div className="mt-6 flex justify-end gap-3">
               <button
                 type="button"
@@ -469,6 +520,78 @@ export function DetailsView({ onSelectTab }: ViewProps) {
     else if (crumb === "Leading Innovation Programme") onSelectTab("overview");
   };
 
+  const glanceItems = [
+    { icon: Calendar, label: "Duration", value: "5 days" },
+    { icon: MapPin, label: "Location", value: "Cambridge,\nUnited Kingdom" },
+    { icon: Users, label: "Format", value: "In-person\nexecutive\nprogramme" },
+    { icon: Clock, label: "Programme hours", value: "9.00 am – 5.00 pm\n(typically)" },
+    { icon: Award, label: "Certification", value: "Cambridge Judge\nBusiness School" },
+    { icon: GraduationCap, label: "Programme Director", value: "Professor\nJaideep Prabhu" },
+  ];
+
+  const feeIncludesLeft = [
+    "Tuition and academic sessions",
+    "All programme learning materials",
+    "Cambridge Judge certification",
+    "Accommodation for the programme",
+  ];
+
+  const feeIncludesRight = [
+    "Daily breakfast",
+    "Daily lunch",
+    "Refreshments and snacks during breaks",
+    "One Cambridge formal dinner",
+    "Guided Cambridge tour",
+  ];
+
+  const structuredPillars = [
+    {
+      icon: Users,
+      title: "Academic Sessions",
+      description:
+        "Research-led perspectives and frameworks on frugal innovation, AI, strategy and leadership.",
+    },
+    {
+      icon: Award,
+      title: "Executive Workshops",
+      description: "Hands-on, interactive sessions to apply ideas to real business challenges.",
+    },
+    {
+      icon: GraduationCap,
+      title: "Peer Learning",
+      description:
+        "Curated discussions with senior executives and entrepreneurs across markets and sectors.",
+    },
+    {
+      icon: Landmark,
+      title: "Site Visits & External Engagement",
+      description: "Selected visits and conversations within the Cambridge innovation ecosystem.",
+    },
+    {
+      icon: Target,
+      title: "Reflection & Application",
+      description:
+        "Time to connect the learning and consider implications for your organisation or venture.",
+    },
+  ];
+
+  const typicalDay = [
+    { time: "08.00 – 09.00", text: "Breakfast" },
+    {
+      time: "09.00 – 12.30",
+      text: "Academic sessions, workshops or facilitated discussion",
+    },
+    { time: "12.30 – 13.30", text: "Lunch" },
+    {
+      time: "13.30 – 17.00",
+      text: "Academic sessions, workshops, site visits or applied learning",
+    },
+    {
+      time: "Evening",
+      text: "Selected networking, reflection or programme activities",
+    },
+  ];
+
   return (
     <div>
       <LipHero
@@ -483,114 +606,433 @@ export function DetailsView({ onSelectTab }: ViewProps) {
         }
         subtitle="A focused Cambridge experience, built around the challenges you bring."
         image={LIP_IMAGES.heroDetails}
-        imageAlt="Historic Cambridge oak-panelled boardroom"
-        imageCaption="Illustrative Cambridge setting"
+        imageAlt="Executive participants conversing at Cambridge Judge Business School"
+        imageCaption="Programme participants at Cambridge"
         onBreadcrumbClick={handleBreadcrumb}
       />
 
       <LipSubNav activeTab="details" onSelectTab={onSelectTab} />
 
-      {/* Section: Plan your next step. */}
-      <section className="bg-white py-12 sm:py-16">
+      {/* Section: Programme at a Glance strip */}
+      <section className="relative z-10 bg-white pt-10 sm:pt-14 pb-6">
         <div className="mx-auto max-w-[1180px] px-5 sm:px-8">
-          <h2 className="font-serif font-semibold text-[1.95rem] sm:text-[2.35rem] leading-[1.12] tracking-[-0.02em] text-[#111A15]">
-            Plan your next step.
-          </h2>
-          <p className="mt-3 text-[13.5px] leading-relaxed text-[#4A544E] max-w-2xl">
-            The programme is being developed for senior executives and entrepreneurs in emerging
-            markets. Register your interest to receive the final prospectus and application details.
-          </p>
-
-          <div className="mt-8 border-t border-[#E5E2DA]">
-            {PROGRAMME_SPECS.map((spec) => (
-              <div
-                key={spec.label}
-                className="grid grid-cols-1 sm:grid-cols-12 border-b border-[#E5E2DA] py-3.5 items-baseline"
-              >
-                <div className="sm:col-span-4 text-[13px] font-semibold text-[#1A221E]">
-                  {spec.label}
-                </div>
-                <div className="sm:col-span-8 sm:border-l sm:border-[#E5E2DA] sm:pl-6 font-serif text-[1.2rem] sm:text-[1.28rem] text-[#1A221E] mt-1 sm:mt-0">
-                  {spec.value}
-                </div>
+          <div className="overflow-hidden rounded-[14px] border border-[#E5E2DA] bg-white shadow-[0_22px_50px_-24px_rgba(11,70,41,0.22)]">
+            <div className="grid grid-cols-1 lg:grid-cols-12">
+              <div className="lg:col-span-3 relative overflow-hidden bg-gradient-to-br from-[#0B4629] via-[#0E5130] to-[#08351F] px-7 py-7 flex flex-col justify-center">
+                <span className="h-[2px] w-8 bg-[#D4AF37] mb-3" aria-hidden="true" />
+                <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.2em] text-[#E4C87F] mb-1.5">
+                  Executive Summary
+                </p>
+                <h2 className="font-serif font-semibold text-[1.75rem] leading-[1.08] text-white">
+                  Programme
+                  <br />
+                  at a Glance
+                </h2>
               </div>
-            ))}
+
+              <div className="lg:col-span-9 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 divide-y sm:divide-y-0 sm:divide-x divide-[#ECE8DF] bg-[#FAF8F4]">
+                {glanceItems.map((item) => {
+                  const Icon = item.icon;
+                  return (
+                    <div
+                      key={item.label}
+                      className="group flex flex-col items-center text-center px-3.5 py-6 justify-start transition-colors duration-200 hover:bg-white"
+                    >
+                      <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-[#0B4629]/[0.08] text-[#0B4629] ring-1 ring-[#0B4629]/15 transition-transform duration-200 group-hover:scale-105">
+                        <Icon className="h-[18px] w-[18px]" strokeWidth={1.7} />
+                      </div>
+                      <span className="font-sans text-[10px] font-semibold uppercase tracking-[0.08em] text-[#66706A] leading-tight">
+                        {item.label}
+                      </span>
+                      <span className="mt-1.5 font-sans text-[12px] font-semibold text-[#111A15] leading-[1.35] whitespace-pre-line">
+                        {item.value}
+                      </span>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Section: A proposed five-day learning journey. */}
-      <section className="bg-[#F5F2EB] py-12 sm:py-16 border-y border-[#E5E2DA]">
+      {/* Section: The Programme */}
+      <section className="bg-white py-14 sm:py-18">
         <div className="mx-auto max-w-[1180px] px-5 sm:px-8">
-          <h2 className="font-serif font-semibold text-[1.95rem] sm:text-[2.35rem] leading-[1.12] tracking-[-0.02em] text-[#111A15]">
-            A proposed five-day learning journey.
-          </h2>
-
-          <div className="mt-7 grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-0">
-            <div className="md:pr-10">
-              <div className="font-serif font-semibold text-[2.95rem] sm:text-[3.35rem] leading-none tracking-[-0.02em] text-[#095330]">
-                3 days
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-start">
+            <div className="lg:col-span-4">
+              <div className="flex items-center gap-2.5 mb-3">
+                <span className="h-[2px] w-7 bg-[#C9A227]" aria-hidden="true" />
+                <span className="font-sans text-[11px] font-semibold uppercase tracking-[0.18em] text-[#0B4629]">
+                  Overview
+                </span>
               </div>
-              <h3 className="mt-3 text-[14px] font-semibold text-[#1A221E]">Academic learning</h3>
-              <p className="mt-2 text-[13px] leading-relaxed text-[#4A544E] max-w-md">
-                Frugal innovation, practical AI adoption, governance, stakeholder negotiation and
-                the culture of innovation.
-              </p>
+              <h2 className="font-serif font-semibold text-[2.2rem] sm:text-[2.6rem] leading-[1.08] tracking-[-0.02em] text-[#111A15]">
+                The Programme
+              </h2>
             </div>
 
-            <div className="md:border-l md:border-[#D8D4CA] md:pl-10">
-              <div className="font-serif font-semibold text-[2.95rem] sm:text-[3.35rem] leading-none tracking-[-0.02em] text-[#095330]">
-                2 days
-              </div>
-              <h3 className="mt-3 text-[14px] font-semibold text-[#1A221E]">
-                GEL-curated engagement
-              </h3>
-              <p className="mt-2 text-[13px] leading-relaxed text-[#4A544E] max-w-md">
-                Proposed business roundtables, site visits, peer discussion and reflection within
-                Cambridge’s innovation environment.
+            <div className="lg:col-span-8 space-y-4 font-sans text-[15px] leading-[1.78] text-[#3F4843]">
+              <p className="font-serif text-[1.35rem] sm:text-[1.48rem] leading-[1.45] text-[#111A15] font-medium">
+                The Leading Innovation Programme is a five-day, intensive learning experience that
+                brings together Cambridge Judge faculty, practical workshops, peer discussion, site
+                visits and access to the wider Cambridge innovation ecosystem.
               </p>
+              <p className="text-[14.5px] leading-[1.75] text-[#4A544E]">
+                Throughout the programme, a dedicated programme expert will support the cohort,
+                connect insights across sessions and help participants apply the learning to their
+                own leadership and business challenges.
+              </p>
+
+              <div className="pt-4 grid grid-cols-1 sm:grid-cols-3 gap-4">
+                {[
+                  { stat: "5 Days", label: "Immersive residential format" },
+                  { stat: "Cambridge", label: "Ecosystem & faculty access" },
+                  { stat: "1-on-1", label: "Dedicated expert support" },
+                ].map((chip) => (
+                  <div
+                    key={chip.stat}
+                    className="rounded-[10px] border border-[#E5E2DA] bg-[#FAF8F4] px-4 py-3.5"
+                  >
+                    <p className="font-serif font-semibold text-[1.35rem] text-[#0B4629] leading-none">
+                      {chip.stat}
+                    </p>
+                    <p className="mt-1.5 font-sans text-[11.5px] text-[#566059]">{chip.label}</p>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
-
-          <p className="mt-7 text-[11.5px] italic text-[#5D6761]">
-            Illustrative structure. Final sessions, teaching arrangements, venues and visits will be
-            confirmed in the prospectus.
-          </p>
         </div>
       </section>
 
-      {/* Section: Planning your participation */}
-      <section className="bg-white py-12 sm:py-16">
+      {/* Section: Programme Fee */}
+      <section className="bg-[#FAF8F4] py-14 sm:py-18 border-y border-[#E5E2DA]">
         <div className="mx-auto max-w-[1180px] px-5 sm:px-8">
-          <h2 className="font-serif font-semibold text-[1.95rem] sm:text-[2.35rem] leading-[1.12] tracking-[-0.02em] text-[#111A15]">
-            Planning your participation
+          <div className="flex items-center gap-2.5 mb-3">
+            <span className="h-[2px] w-7 bg-[#C9A227]" aria-hidden="true" />
+            <span className="font-sans text-[11px] font-semibold uppercase tracking-[0.18em] text-[#0B4629]">
+              Investment
+            </span>
+          </div>
+          <h2 className="font-serif font-semibold text-[2.15rem] sm:text-[2.55rem] leading-[1.1] tracking-[-0.02em] text-[#111A15]">
+            Programme Fee
           </h2>
 
-          <div className="mt-7 border-t border-[#E5E2DA]">
-            {PARTICIPATION_FAQS.map((faq) => (
-              <div
-                key={faq.question}
-                className="grid grid-cols-1 sm:grid-cols-12 border-b border-[#E5E2DA] py-4 items-start"
-              >
-                <div className="sm:col-span-4 pr-4 text-[13.5px] font-semibold text-[#1A221E]">
-                  {faq.question}
+          <div className="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-8 items-stretch">
+            <div className="lg:col-span-4">
+              <div className="relative h-full overflow-hidden rounded-[16px] bg-gradient-to-br from-[#0B4629] via-[#0F5232] to-[#072F1B] p-8 sm:p-9 text-center text-white shadow-[0_24px_50px_-20px_rgba(11,70,41,0.5)] flex flex-col justify-center">
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -top-14 -right-14 h-40 w-40 rounded-full bg-[#D4AF37]/15 blur-2xl"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -bottom-16 -left-16 h-44 w-44 rounded-full bg-white/5 blur-2xl"
+                />
+                <p className="relative font-sans text-[10.5px] font-semibold uppercase tracking-[0.22em] text-[#E4C87F]">
+                  All-Inclusive Fee
+                </p>
+                <div className="relative mt-3 font-serif font-semibold text-[3.85rem] sm:text-[4.25rem] leading-none tracking-[-0.02em] text-white">
+                  £6,800
                 </div>
-                <div className="sm:col-span-8 sm:border-l sm:border-[#E5E2DA] sm:pl-6 text-[13px] leading-relaxed text-[#4A544E] mt-1 sm:mt-0">
-                  {faq.answer}
+                <div className="relative mx-auto my-5 h-px w-12 bg-[#D4AF37]/60" />
+                <p className="relative font-sans text-[12.5px] leading-relaxed text-white/80">
+                  Covers tuition, materials, accommodation, dining, formal dinner and guided tour.
+                </p>
+              </div>
+            </div>
+
+            <div className="lg:col-span-8">
+              <div className="h-full rounded-[16px] border border-[#E5E2DA] bg-white p-7 sm:p-9 shadow-[0_14px_34px_-22px_rgba(17,26,21,0.18)] flex flex-col justify-between">
+                <div>
+                  <h3 className="font-sans text-[13px] font-bold uppercase tracking-[0.14em] text-[#0B4629]">
+                    The fee includes
+                  </h3>
+                  <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-2.5">
+                    <ul className="space-y-2.5">
+                      {feeIncludesLeft.map((item) => {
+                        const isHighlighted = item === "Accommodation for the programme";
+                        return (
+                          <li
+                            key={item}
+                            className={`flex items-start gap-3 font-sans text-[13.5px] ${
+                              isHighlighted
+                                ? "rounded-[8px] border border-[#C9A227]/45 bg-[#FBF6E6] px-3 py-2 font-semibold text-[#0B4629] -mx-3"
+                                : "px-0 py-0.5 text-[#222B26]"
+                            }`}
+                          >
+                            <span
+                              className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full ${
+                                isHighlighted
+                                  ? "bg-[#0B4629] text-[#E4C87F]"
+                                  : "bg-[#0B4629]/10 text-[#0B4629]"
+                              }`}
+                            >
+                              <Check className="h-3 w-3" strokeWidth={2.6} />
+                            </span>
+                            <span>{item}</span>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                    <ul className="space-y-2.5">
+                      {feeIncludesRight.map((item) => {
+                        const isHighlighted = item === "One Cambridge formal dinner";
+                        return (
+                          <li
+                            key={item}
+                            className={`flex items-start gap-3 font-sans text-[13.5px] ${
+                              isHighlighted
+                                ? "rounded-[8px] border border-[#C9A227]/45 bg-[#FBF6E6] px-3 py-2 font-semibold text-[#0B4629] -mx-3"
+                                : "px-0 py-0.5 text-[#222B26]"
+                            }`}
+                          >
+                            <span
+                              className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full ${
+                                isHighlighted
+                                  ? "bg-[#0B4629] text-[#E4C87F]"
+                                  : "bg-[#0B4629]/10 text-[#0B4629]"
+                              }`}
+                            >
+                              <Check className="h-3 w-3" strokeWidth={2.6} />
+                            </span>
+                            <span>{item}</span>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </div>
+                </div>
+
+                <div className="mt-7 border-t border-[#ECE8DF] pt-4 flex flex-wrap items-center justify-between gap-3">
+                  <p className="font-sans text-[12px] italic text-[#5D6761]">
+                    International travel to and from Cambridge and personal expenses are not
+                    included.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => onSelectTab("registration")}
+                    className="inline-flex items-center gap-1.5 font-sans text-[12.5px] font-semibold text-[#0B4629] hover:text-[#083820] transition-colors cursor-pointer"
+                  >
+                    <span>Register interest</span>
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </button>
                 </div>
               </div>
-            ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Section: Accommodation in Cambridge */}
+      <section className="bg-white py-14 sm:py-20">
+        <div className="mx-auto max-w-[1180px] px-5 sm:px-8 space-y-16 sm:space-y-22">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            <div className="lg:col-span-5">
+              <div className="relative">
+                <div
+                  aria-hidden="true"
+                  className="hidden sm:block absolute -bottom-3 -left-3 inset-0 rounded-[14px] border border-[#C9A227]/35 bg-[#F5F2EB]"
+                />
+                <div className="relative aspect-[16/11] w-full overflow-hidden rounded-[12px] border border-[#E5E2DA] shadow-[0_22px_45px_-22px_rgba(17,26,21,0.3)]">
+                  <img
+                    src={LIP_IMAGES.cambridgeSkyline}
+                    alt="Historic Cambridge college architecture"
+                    className="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
+                    loading="lazy"
+                  />
+                  <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/55 to-transparent" />
+                  <span className="absolute bottom-3.5 left-4 font-sans text-[10.5px] font-semibold uppercase tracking-[0.16em] text-white/95">
+                    Cambridge, UK
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <div className="lg:col-span-7">
+              <div className="flex items-center gap-2.5 mb-3">
+                <span className="h-[2px] w-7 bg-[#C9A227]" aria-hidden="true" />
+                <span className="font-sans text-[11px] font-semibold uppercase tracking-[0.18em] text-[#0B4629]">
+                  Your Stay
+                </span>
+              </div>
+              <h2 className="font-serif font-semibold text-[2.05rem] sm:text-[2.4rem] leading-[1.1] tracking-[-0.02em] text-[#111A15]">
+                Accommodation in Cambridge
+              </h2>
+              <p className="mt-3.5 font-sans text-[14.5px] leading-[1.72] text-[#3F4843]">
+                The programme fee includes accommodation in a{" "}
+                <strong className="font-semibold text-[#111A15]">4-star hotel</strong> or equivalent
+                accommodation provided by a Cambridge College, depending on availability at the time
+                of confirmation.
+              </p>
+
+              <div className="mt-6 rounded-[12px] border border-[#E5E2DA] bg-[#FAF8F4] p-5 sm:p-6 flex items-start gap-4">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#0B4629] text-[#E4C87F] shadow-sm">
+                  <Landmark className="h-5 w-5" strokeWidth={1.7} />
+                </div>
+                <div>
+                  <h3 className="font-sans text-[14px] font-semibold text-[#111A15]">
+                    What does Cambridge College accommodation mean?
+                  </h3>
+                  <p className="mt-1.5 font-sans text-[13px] leading-[1.68] text-[#4A544E]">
+                    The University of Cambridge is made up of a community of individual colleges,
+                    many of which have been part of Cambridge life for centuries. Where available,
+                    participants may stay within accommodation operated by one of these colleges,
+                    providing a distinctive Cambridge experience in a historic and inspiring
+                    setting. Accommodation varies between colleges and rooms and is arranged based
+                    on availability and programme requirements.
+                  </p>
+                </div>
+              </div>
+            </div>
           </div>
 
-          <div className="mt-10 pt-2">
-            <h3 className="font-serif font-semibold text-[1.6rem] sm:text-[1.85rem] tracking-[-0.015em] text-[#111A15]">
-              A clear business case for your time.
-            </h3>
-            <p className="mt-2 text-[12.5px] italic text-[#4A544E]">
-              Consider the organisational challenge you want to address, the decisions ahead and the
-              value you want to bring back to your team.
+          {/* Alternating row: Formal Dinner */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center pt-4 border-t border-[#ECE8DF]">
+            <div className="lg:col-span-7 order-2 lg:order-1">
+              <div className="flex items-center gap-2.5 mb-3">
+                <span className="h-[2px] w-7 bg-[#C9A227]" aria-hidden="true" />
+                <span className="font-sans text-[11px] font-semibold uppercase tracking-[0.18em] text-[#0B4629]">
+                  Signature Evening
+                </span>
+              </div>
+              <h2 className="font-serif font-semibold text-[2.05rem] sm:text-[2.4rem] leading-[1.1] tracking-[-0.02em] text-[#111A15]">
+                What is a Cambridge Formal Dinner?
+              </h2>
+              <div className="mt-4 space-y-3.5 font-sans text-[14.5px] leading-[1.72] text-[#3F4843]">
+                <p>
+                  Formal dinners are a distinctive part of Cambridge collegiate life. Traditionally
+                  held within a college dining hall, they bring together members of the community
+                  and invited guests in a setting that encourages conversation, reflection and
+                  exchange beyond the classroom.
+                </p>
+                <p>
+                  For the Leading Innovation Programme, the formal dinner will be a special evening
+                  with a distinguished guest who will amplify the learning. It offers an intimate,
+                  premium setting for meaningful conversation and high-quality networking with
+                  fellow participants across industries and markets.
+                </p>
+              </div>
+            </div>
+
+            <div className="lg:col-span-5 order-1 lg:order-2">
+              <div className="relative">
+                <div
+                  aria-hidden="true"
+                  className="hidden sm:block absolute -bottom-3 -right-3 inset-0 rounded-[14px] border border-[#C9A227]/35 bg-[#F5F2EB]"
+                />
+                <div className="relative aspect-[16/11] w-full overflow-hidden rounded-[12px] border border-[#E5E2DA] shadow-[0_22px_45px_-22px_rgba(17,26,21,0.3)]">
+                  <img
+                    src={formalDinnerImg}
+                    alt="Candlelit Cambridge formal dinner in a historic college dining hall"
+                    className="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
+                    loading="lazy"
+                  />
+                  <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/55 to-transparent" />
+                  <span className="absolute bottom-3.5 left-4 font-sans text-[10.5px] font-semibold uppercase tracking-[0.16em] text-white/95">
+                    College Dining Hall
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Section: A Structured Five-Day Experience — Dark Luxury Band */}
+      <section className="relative overflow-hidden bg-gradient-to-br from-[#0B2316] via-[#0F311F] to-[#081A10] py-16 sm:py-20 text-white">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-24 right-0 h-80 w-80 rounded-full bg-[#D4AF37]/10 blur-3xl"
+        />
+        <div className="relative mx-auto max-w-[1180px] px-5 sm:px-8">
+          <div className="max-w-2xl">
+            <div className="flex items-center gap-2.5 mb-3">
+              <span className="h-[2px] w-7 bg-[#D4AF37]" aria-hidden="true" />
+              <span className="font-sans text-[11px] font-semibold uppercase tracking-[0.18em] text-[#E4C87F]">
+                Programme Architecture
+              </span>
+            </div>
+            <h2 className="font-serif font-semibold text-[2.15rem] sm:text-[2.6rem] leading-[1.08] tracking-[-0.02em] text-white">
+              A Structured Five-Day Experience
+            </h2>
+            <p className="mt-3 font-sans text-[14px] leading-relaxed text-white/75">
+              A connected learning journey that combines academic insights with real-world
+              application and rich engagement.
             </p>
           </div>
+
+          <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+            {structuredPillars.map((pillar, idx) => {
+              const Icon = pillar.icon;
+              return (
+                <div
+                  key={pillar.title}
+                  className="group rounded-[12px] border border-white/12 bg-white/[0.04] p-5 backdrop-blur-[2px] transition-all duration-300 hover:border-[#D4AF37]/45 hover:bg-white/[0.08] hover:-translate-y-0.5"
+                >
+                  <div className="flex items-center justify-between mb-4">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#D4AF37]/15 text-[#E4C87F] ring-1 ring-[#D4AF37]/30">
+                      <Icon className="h-[18px] w-[18px]" strokeWidth={1.7} />
+                    </div>
+                    <span className="font-serif text-[1.15rem] font-medium text-white/35">
+                      0{idx + 1}
+                    </span>
+                  </div>
+                  <h3 className="font-sans text-[14px] font-semibold text-white leading-snug">
+                    {pillar.title}
+                  </h3>
+                  <p className="mt-2 font-sans text-[12.5px] leading-[1.6] text-white/70">
+                    {pillar.description}
+                  </p>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* Section: Typical Programme Day */}
+      <section className="bg-[#FAF8F4] py-14 sm:py-20 border-b border-[#E5E2DA]">
+        <div className="mx-auto max-w-[1180px] px-5 sm:px-8">
+          <div className="max-w-2xl">
+            <div className="flex items-center gap-2.5 mb-3">
+              <span className="h-[2px] w-7 bg-[#C9A227]" aria-hidden="true" />
+              <span className="font-sans text-[11px] font-semibold uppercase tracking-[0.18em] text-[#0B4629]">
+                Daily Rhythm
+              </span>
+            </div>
+            <h2 className="font-serif font-semibold text-[2.15rem] sm:text-[2.5rem] leading-[1.1] tracking-[-0.02em] text-[#111A15]">
+              Typical Programme Day
+            </h2>
+          </div>
+
+          <div className="mt-9 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 items-stretch">
+            {typicalDay.map((slot, idx) => (
+              <div key={slot.time} className="relative flex items-stretch">
+                <div className="group flex w-full flex-col justify-center rounded-[14px] border border-[#E5E2DA] bg-white px-5 py-7 text-center shadow-[0_12px_30px_-20px_rgba(17,26,21,0.16)] transition-all duration-300 hover:border-[#0B4629]/35 hover:-translate-y-0.5 hover:shadow-[0_18px_36px_-18px_rgba(11,70,41,0.22)]">
+                  <span className="inline-block mx-auto rounded-full bg-[#0B4629]/[0.08] px-3.5 py-1.5 font-sans text-[11.5px] font-bold tracking-[0.02em] text-[#0B4629]">
+                    {slot.time}
+                  </span>
+                  <p className="mt-4 font-sans text-[13px] leading-[1.55] text-[#2F3833]">
+                    {slot.text}
+                  </p>
+                </div>
+                {idx < typicalDay.length - 1 && (
+                  <ChevronRight
+                    aria-hidden="true"
+                    className="hidden lg:block absolute -right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[#0B4629]/60 z-10"
+                  />
+                )}
+              </div>
+            ))}
+          </div>
+
+          <p className="mt-7 font-sans text-[12px] italic text-[#5D6761] text-center lg:text-left">
+            The schedule above is illustrative. The precise timetable, faculty sessions, site visits
+            and evening activities may vary according to the final programme design and
+            availability.
+          </p>
         </div>
       </section>
 
@@ -608,6 +1050,9 @@ export function DetailsView({ onSelectTab }: ViewProps) {
  */
 export function TestimonialsView({ onSelectTab }: ViewProps) {
   const navigate = useNavigate();
+  const [activeTestimonial, setActiveTestimonial] = useState<(typeof LIP_TESTIMONIALS)[number] | null>(
+    null,
+  );
 
   const handleBreadcrumb = (crumb: string) => {
     if (crumb === "Programmes") navigate({ to: "/programmes" });
@@ -635,81 +1080,17 @@ export function TestimonialsView({ onSelectTab }: ViewProps) {
 
       <LipSubNav activeTab="testimonials" onSelectTab={onSelectTab} />
 
-      {/* Featured Testimonial */}
-      <section className="bg-white py-14 sm:py-18">
-        <div className="mx-auto max-w-[1180px] px-5 sm:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center rounded-[8px] border border-[#E7E3DA] bg-[#FAF8F4] px-6 py-10 sm:px-12 sm:py-14 shadow-[0_18px_50px_-24px_rgba(17,26,21,0.16)]">
-            <div className="lg:col-span-7">
-              <div className="mb-5 flex items-center gap-2.5">
-                <span className="h-[2px] w-6 bg-[#095330]" aria-hidden="true" />
-                <span className="font-sans text-[11px] font-semibold uppercase tracking-[0.16em] text-[#095330]">
-                  Featured Perspective
-                </span>
-              </div>
-
-              <span
-                aria-hidden="true"
-                className="block font-serif text-[4.5rem] leading-[0.55] text-[#095330]/18 select-none mb-2"
-              >
-                “
-              </span>
-
-              <blockquote className="font-serif font-medium text-[1.45rem] sm:text-[1.78rem] leading-[1.36] tracking-[-0.015em] text-[#111A15] text-balance">
-                I was privileged to attend the Global Education Lab’s Global India Leadership
-                Programme at the Cambridge Judge Business School… Somewhere everyone should visit at
-                least once, you will not be disappointed. That is why I called it a{" "}
-                <span className="italic text-[#095330]">Rolls Royce</span>.
-              </blockquote>
-
-              <div className="mt-7 flex flex-wrap items-center justify-between gap-5 border-t border-[#E0DCD2] pt-6">
-                <div className="flex items-center gap-4">
-                  <span className="h-10 w-[2.5px] rounded-full bg-[#095330] shrink-0" aria-hidden="true" />
-                  <div className="font-sans">
-                    <p className="text-[14.5px] font-semibold text-[#111A15] leading-snug">
-                      Sam Tully
-                    </p>
-                    <p className="text-[12.5px] text-[#525C56] leading-snug">
-                      Trustee, Pratham UK
-                    </p>
-                  </div>
-                </div>
-
-                <span className="inline-flex items-center rounded-full border border-[#095330]/20 bg-[#095330]/[0.06] px-3 py-1 font-sans text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#095330]">
-                  GILP Delegate
-                </span>
-              </div>
-            </div>
-
-            <div className="lg:col-span-5 flex justify-center lg:justify-end">
-              <div className="relative w-full max-w-[390px]">
-                <div
-                  aria-hidden="true"
-                  className="hidden sm:block absolute -bottom-3 -right-3 inset-0 rounded-[8px] border border-[#C9A227]/40 bg-[#EFEBE0]"
-                />
-                <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[6px] bg-[#D9DCE0] shadow-[0_20px_45px_-18px_rgba(17,26,21,0.3)] ring-1 ring-black/5">
-                  <img
-                    src={samTullyImg}
-                    alt="Sam Tully, Trustee, Pratham UK"
-                    className="h-full w-full object-cover object-top"
-                  />
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* Delegate Perspectives Grid */}
-      <section className="bg-[#FAF8F4] py-14 sm:py-18 border-t border-[#E5E2DA]">
-        <div className="mx-auto max-w-[1180px] px-5 sm:px-8">
-          <div className="max-w-2xl mb-10">
+      <section className="bg-white py-14 sm:py-20">
+        <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
+          <div className="max-w-2xl mb-10 sm:mb-12">
             <div className="mb-3 flex items-center gap-2.5">
               <span className="h-[2px] w-6 bg-[#095330]" aria-hidden="true" />
               <span className="font-sans text-[11px] font-semibold uppercase tracking-[0.16em] text-[#095330]">
                 Alumni Voices
               </span>
             </div>
-            <h2 className="font-serif font-semibold text-[1.95rem] sm:text-[2.35rem] leading-[1.12] tracking-[-0.02em] text-[#111A15]">
+            <h2 className="font-serif font-semibold text-[1.95rem] sm:text-[2.45rem] leading-[1.12] tracking-[-0.02em] text-[#111A15]">
               Reflections from past cohorts
             </h2>
             <p className="mt-2.5 font-sans text-[13.5px] leading-relaxed text-[#4A544E]">
@@ -718,36 +1099,49 @@ export function TestimonialsView({ onSelectTab }: ViewProps) {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {LIP_TESTIMONIALS.map((item) => (
               <article
                 key={item.name}
-                className="flex flex-col justify-between rounded-[6px] border border-[#E5E2DA] bg-white p-6 shadow-[0_10px_30px_-18px_rgba(17,26,21,0.16)]"
+                onClick={() => setActiveTestimonial(item)}
+                className="group cursor-pointer flex overflow-hidden rounded-[22px] bg-[#FAF8F4] border border-[#E5E2DA] text-[#111A15] shadow-[0_10px_28px_-16px_rgba(17,26,21,0.18)] hover:shadow-[0_16px_36px_-16px_rgba(9,83,48,0.22)] hover:border-[#095330]/35 transition-all duration-300 hover:-translate-y-1 min-h-[250px]"
               >
-                <div>
-                  <span
-                    aria-hidden="true"
-                    className="block font-serif text-[2.5rem] leading-[0.6] text-[#095330]/25 select-none mb-3"
-                  >
-                    “
-                  </span>
-                  <p className="font-serif font-medium text-[1.15rem] leading-[1.45] text-[#111A15]">
-                    {item.quote}
-                  </p>
-                </div>
-
-                <div className="mt-6 pt-4 border-t border-[#ECE8DF] flex items-center gap-3.5">
+                <div className="w-[42%] shrink-0 overflow-hidden bg-[#ECE8DF]">
                   <img
                     src={item.img}
                     alt={item.name}
-                    className="h-11 w-11 rounded-full object-cover object-top border border-[#E5E2DA] shrink-0"
+                    className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
                     loading="lazy"
                   />
-                  <div className="font-sans">
-                    <p className="text-[13.5px] font-semibold text-[#111A15] leading-snug">
+                </div>
+
+                <div className="flex flex-1 flex-col justify-between p-4 min-w-0">
+                  <div>
+                    <span
+                      aria-hidden="true"
+                      className="block font-serif text-[2.2rem] leading-[0.7] text-[#C9A227] select-none mb-2"
+                    >
+                      “
+                    </span>
+                    <p className="font-sans italic text-[12.5px] leading-[1.5] text-[#4A544E] line-clamp-4">
+                      {item.quote}
+                    </p>
+                  </div>
+
+                  <div className="mt-4 pt-2">
+                    <p className="font-sans text-[13px] font-bold text-[#111A15] leading-snug">
                       {item.name}
                     </p>
-                    <p className="text-[12px] text-[#566059] leading-snug">{item.role}</p>
+                    <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.04em] text-[#5D6761] leading-snug mt-0.5">
+                      {item.role}
+                    </p>
+                    <p className="font-sans text-[10.5px] text-[#6B746E] leading-snug mt-0.5">
+                      {item.org}
+                    </p>
+                    <span className="mt-3 inline-flex items-center gap-1 font-sans text-[11.5px] font-semibold text-[#C9A227] group-hover:text-[#0B4629] transition-colors">
+                      <span>Read more</span>
+                      <ArrowRight className="h-3 w-3 transition-transform duration-200 group-hover:translate-x-0.5" />
+                    </span>
                   </div>
                 </div>
               </article>
@@ -765,6 +1159,52 @@ export function TestimonialsView({ onSelectTab }: ViewProps) {
           </div>
         </div>
       </section>
+
+      {activeTestimonial && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-[2px]"
+          onClick={() => setActiveTestimonial(null)}
+        >
+          <div
+            className="relative w-full max-w-xl rounded-[20px] bg-white p-6 sm:p-8 shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              type="button"
+              onClick={() => setActiveTestimonial(null)}
+              aria-label="Close modal"
+              className="absolute right-5 top-5 flex h-9 w-9 items-center justify-center rounded-full bg-[#F5F2EB] text-[#4A544E] hover:bg-[#E5E2DA] transition-colors cursor-pointer"
+            >
+              <X className="h-4 w-4" />
+            </button>
+
+            <div className="flex items-center gap-4 pr-10">
+              <img
+                src={activeTestimonial.img}
+                alt={activeTestimonial.name}
+                className="h-16 w-16 rounded-full object-cover object-top border border-[#E5E2DA] shrink-0"
+              />
+              <div>
+                <h3 className="font-sans text-[1.2rem] font-bold text-[#111A15] leading-tight">
+                  {activeTestimonial.name}
+                </h3>
+                <p className="font-sans text-[13px] font-medium text-[#095330] mt-0.5">
+                  {activeTestimonial.role} · {activeTestimonial.org}
+                </p>
+                <span className="mt-1.5 inline-flex items-center rounded-full bg-[#FBF4DE] px-2.5 py-0.5 font-sans text-[10px] font-bold uppercase tracking-[0.08em] text-[#9A7418]">
+                  {activeTestimonial.cohort}
+                </span>
+              </div>
+            </div>
+
+            <div className="mt-5 rounded-[12px] border border-[#ECE8DF] bg-[#FAF8F4] p-5">
+              <p className="font-sans text-[14px] leading-[1.7] text-[#3A433E]">
+                “{activeTestimonial.quote}”
+              </p>
+            </div>
+          </div>
+        </div>
+      )}
 
       <LipBottomCtaBand
         heading="Experience Cambridge for yourself."
@@ -855,8 +1295,8 @@ export function LipRegistrationSection({ sourceTab = "Registration" }: { sourceT
                 {[
                   {
                     num: "01",
-                    title: "Programme announcements",
-                    desc: "Receive the confirmed prospectus, dates and fee information as they become available.",
+                    title: "Programme details",
+                    desc: "Receive the confirmed prospectus, dates and fee information.",
                   },
                   {
                     num: "02",
@@ -906,7 +1346,9 @@ export function LipRegistrationSection({ sourceTab = "Registration" }: { sourceT
                 </div>
                 <div>
                   <dt className="text-white/60 text-[11px]">Certified by</dt>
-                  <dd className="mt-0.5 font-semibold text-white">Cambridge JBS</dd>
+                  <dd className="mt-0.5 font-semibold text-white">
+                    Cambridge Judge Business School
+                  </dd>
                 </div>
               </dl>
             </div>
@@ -1132,10 +1574,6 @@ export function LipRegistrationSection({ sourceTab = "Registration" }: { sourceT
                     )}
                   </button>
                 </div>
-
-                <p className="font-sans text-[11px] text-white/65 text-center sm:text-left">
-                  Registration of interest is not an application and does not guarantee admission.
-                </p>
               </form>
             )}
           </div>

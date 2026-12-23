@@ -156,7 +156,6 @@ function LipDelegatePage() {
     funding: "",
     invoiceName: "",
     invoiceAddress: "",
-    feeOption: "",
     partnerName: "",
     brochureRead: false,
   });
@@ -207,7 +206,6 @@ function LipDelegatePage() {
         funding: form.funding,
         invoiceName: form.invoiceName,
         invoiceAddress: form.invoiceAddress,
-        feeOption: form.feeOption,
         partnerName: form.partnerName,
         brochureRead: form.brochureRead ? "Yes" : "No",
         notifyEmails:
@@ -577,26 +575,6 @@ function LipDelegatePage() {
                         onChange={update("invoiceAddress")}
                         className={inputCls}
                       />
-                    </div>
-
-                    <div>
-                      <label className="block text-[12.5px] font-semibold text-forest/70 mb-1.5">
-                        Programme fee option *
-                      </label>
-                      <div className={selectWrapCls}>
-                        <select
-                          required
-                          value={form.feeOption}
-                          onChange={update("feeOption")}
-                          className={selectCls}
-                        >
-                          <option value="">Select...</option>
-                          <option>Round 1 - Package 1 - £5100</option>
-                          <option>Round 1 - Package 2 - £6300</option>
-                          <option>Round 1 - Package 3 - £6500</option>
-                        </select>
-                        <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-forest/70 pointer-events-none" />
-                      </div>
                     </div>
 
                     <div>

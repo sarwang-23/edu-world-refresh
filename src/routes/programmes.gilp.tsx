@@ -426,7 +426,7 @@ function Hero({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 items-center">
 
           {/* Left Column: Narrative & Stats */}
-          <div className="lg:col-span-7">
+          <div className="lg:col-span-8">
 
 
 
@@ -487,30 +487,16 @@ function Hero({
             </div>
           </div>
 
-          {/* Right Column: Embedded Video */}
-          <div className="lg:col-span-5 relative lg:flex lg:justify-end mt-6 sm:mt-8 lg:mt-0">
-            <div className="relative aspect-video w-full lg:w-[115%] xl:w-[125%] max-w-[700px] overflow-hidden rounded-xl sm:rounded-2xl shadow-[0_0_40px_rgba(0,0,0,0.6)] sm:shadow-[0_0_60px_rgba(0,0,0,0.6)] border border-white/10 bg-black lg:origin-right transform transition-all duration-700 hover:shadow-[0_0_80px_rgba(212,175,55,0.15)] hover:border-white/20">
-              <video
-                src="/Globalindialeadershipprogramme.mp4"
-                className="h-full w-full object-cover"
-                controls
-                playsInline
-                preload="none"
-                poster={gilpHeroImg}
-              />
-            </div>
-
-            {/* Editorial Tag — desktop only */}
-            <div className="absolute -bottom-12 right-0 lg:-right-4 z-10 hidden lg:block text-right">
-              <p className="font-serif italic text-[18px] text-white/95 mb-1.5 drop-shadow-lg">
-                Ideas. People. Possibilities.
+          {/* Editorial Tag — desktop only */}
+          <div className="lg:col-span-4 hidden lg:flex lg:flex-col lg:items-end lg:self-end text-right">
+            <p className="font-serif italic text-[18px] text-white/95 mb-1.5 drop-shadow-lg">
+              Ideas. People. Possibilities.
+            </p>
+            <div className="flex items-center justify-end gap-3">
+              <div className="h-px w-8 bg-[#D4AF37]" />
+              <p className="text-[13px] text-stone-300 font-serif tracking-wide drop-shadow-md">
+                A stronger India. A more connected world.
               </p>
-              <div className="flex items-center justify-end gap-3">
-                <div className="h-px w-8 bg-[#D4AF37]" />
-                <p className="text-[13px] text-stone-300 font-serif tracking-wide drop-shadow-md">
-                  A stronger India. A more connected world.
-                </p>
-              </div>
             </div>
           </div>
 
