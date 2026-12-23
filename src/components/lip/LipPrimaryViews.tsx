@@ -185,7 +185,7 @@ export function OverviewView({ onSelectTab }: ViewProps) {
             <span className="hidden sm:inline-block h-4 w-px bg-[#D0CCC2]" />
             <span className="px-4 sm:px-8">Cambridge, UK</span>
             <span className="hidden sm:inline-block h-4 w-px bg-[#D0CCC2]" />
-            <span className="px-4 sm:px-8">five-day format</span>
+            <span className="px-4 sm:px-8">Five-day residential</span>
           </div>
         </div>
       </section>
