@@ -39,6 +39,12 @@ export function buildMeta(
   const imageUrl = imagePath.startsWith("http")
     ? imagePath
     : `${SITE_URL}${imagePath.startsWith("/") ? imagePath : `/${imagePath}`}`;
+  const cleanImagePath = imagePath.split("?")[0].toLowerCase();
+  const imageMimeType = cleanImagePath.endsWith(".png")
+    ? "image/png"
+    : cleanImagePath.endsWith(".webp")
+      ? "image/webp"
+      : "image/jpeg";
 
   // Clean up URL construction
   const cleanPath = urlPath.startsWith("/") ? urlPath : `/${urlPath}`;
@@ -57,6 +63,10 @@ export function buildMeta(
     { property: "og:url", content: url },
     { property: "og:site_name", content: SITE_NAME },
     { property: "og:image", content: imageUrl },
+    { property: "og:image:secure_url", content: imageUrl },
+    { property: "og:image:type", content: imageMimeType },
+    { property: "og:image:width", content: "1200" },
+    { property: "og:image:height", content: "720" },
     { name: "twitter:card", content: "summary_large_image" },
     { name: "twitter:title", content: socialTitle },
     { name: "twitter:description", content: description },

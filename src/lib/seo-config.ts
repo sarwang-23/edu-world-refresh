@@ -244,7 +244,7 @@ export const seoConfig: Record<string, SeoEntry> = {
     socialTitle: "Leading Innovation Programme | Global Education Lab Executive Education",
     description:
       "For senior executives and entrepreneurs in emerging markets. Explore frugal innovation, AI and strategic leadership at Cambridge, UK.",
-    image: "/images/lip-seo.jpg",
+    image: "/images/lip-seo.jpg?v=2",
     indexable: true,
   },
   "/programmes/llp": {
